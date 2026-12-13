@@ -1411,10 +1411,6 @@ songs:[],bases:[]},
 {id:'guarania',name:'GUARÂNIA',lvl:'m',beats:3,bars:1,sub:2,bpm:80,p:'T D T D T -',
 tip:'Compasso 3/4: polegar (P) em cada tempo e ↓ no "e" do 1 e do 2. O 3 é acentuado e fica soando. Conte "1 e 2 e 3".',
 songs:[],bases:[]},
-{id:'pop',name:'POP',lvl:'i',beats:4,bars:1,sub:2,bpm:90,p:'D - D U - U D -',sil:['','','','','','','',''],
-tip:'A mão nunca para: desce nos tempos e sobe nos contratempos. Os pontos são movimentos no ar, sem tocar as cordas.',
-songs:['O Sol','Dias Melhores','Chamego Meu'],
-bases:[['Balada 55 BPM','160CeFXiv5GW4QVDGQWNwEXhx5PXRdKRJ'],['Balada 60 BPM','1Yvih0FW95NY3asWpy9RKORe9YhsqWjNF'],['Balada 70 BPM','1-pKbou_vbxlnyFOryCLc9f7WRwtGJ28v'],['Balada 75 BPM','12VFuRvGFH3LhDqlADxaqVppwZF0f7RQh']]},
 {id:'rock',name:'ROCK',lvl:'i',beats:4,bars:1,sub:2,bpm:100,p:'D - D U - U D U',sil:['','','','','','','',''],
 tip:'↓ no 1, ↓ no 2, ↑ no "e" do 2, ↑ no "e" do 3, ↓ no 4 e ↑ no "e" do 4. A mão segue o movimento contínuo ↓↑ e passa no ar onde há ponto. Conte "1 e 2 e 3 e 4 e".',
 songs:['Era um Garoto que Como Eu','Tempo Perdido','Revolution'],
@@ -1463,7 +1459,7 @@ const parse=s=>String(s).trim().split(/\s+/).map(t=>({s:t.replace('>',''),a:t.in
 const toStr=arr=>arr.map(t=>t.s+(t.a?'>':'')).join(' ');
 R.forEach(r=>{r.orig=r.p;r.pat=parse(r.p)});
 
-let grp='rit';const inG=r=>(r.g||'rit')===grp;let cur=R.find(r=>r.id===store.get('r','pop'))||R[1];
+let grp='rit';const inG=r=>(r.g||'rit')===grp;let cur=R.find(r=>r.id===store.get('r','fox'))||R[1];
 let bpm=store.get('bpm_'+cur.id,cur.bpm);
 let canEdit=false,db=null,assets=null,editing=false;
 const custom={},videos={};
@@ -1702,7 +1698,7 @@ renderVideo();
 /* ---------- abas ---------- */
 function tab(t){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));const v0=t==='arpejo'?'ritmos':t;['ritmos','acordes','pestanas','escalas','inicio'].forEach(v=>$('#v-'+v).hidden=v!==v0);stop();dstop();estop();store.set('tab',t);curTab=t;document.documentElement.dataset.vt=t;
 const side=t==='ritmos'||t==='arpejo';$('#rcap').hidden=true;
-if(side){const g=t==='arpejo'?'arp':'rit';if(g!==grp||(cur.g||'rit')!==g){grp=g;const last=store.get('r_'+g,g==='arp'?'arpejo4':'pop');cur=R.find(r=>r.id===last&&inG(r))||R.find(inG);renderList();renderStage()}}
+if(side){const g=t==='arpejo'?'arp':'rit';if(g!==grp||(cur.g||'rit')!==g){grp=g;const last=store.get('r_'+g,g==='arp'?'arpejo4':'fox');cur=R.find(r=>r.id===last&&inG(r))||R.find(inG);renderList();renderStage()}}
 renderSide();if(t==='escalas')drawNeck()}
 const HEV=[{date:'2026-12-15',end:'2027-01-20',title:'Férias de Final/Início do ano.'},{date:'2027-07-03',title:'Recital - Sarau Prof. Rafael Fagundes',time:'09:00',place:'Opera Café Bistro'}];
 const MES=['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
@@ -1998,7 +1994,7 @@ const PRE=[
 {l:'Am · Dm · E7 · Am',bar:[0,1,3],c:[['Em',5],['Am',5],['A7',7],['Em',5]]},
 {l:'Gm · Cm · D7 · Gm',bar:[0,1,3],c:[['Em',3],['Am',3],['A7',5],['Em',3]]}];
 let dCust=null,dOff=store.get('doff',0),dLastCi=0;const dBase=()=>{if(dCust)return 48+chParse(dCust.ton).pc;const p=PRE[dpre]||PRE[0],[id,n]=p.c[0],sh=SH.find(x=>x.id===id);return OPEN[sh.rel[0]===null?1:0]+n};const PCc=()=>(PRE[dpre]||PRE[0]).c.map(([id,n])=>[id,((n-1+dOff)%12+12)%12+1]);
-let dSty=store.get('dsty','pop'),dS=0;let dpre=store.get('dpre',0),dplaying=false,dtimer=0,dbeat=0,dnextT=0,dq=[],draf=0,dbpm=store.get('dbpm',60);
+let dSty=store.get('dsty','fox');if(dSty==='pop')dSty='fox';let dS=0;let dpre=store.get('dpre',0),dplaying=false,dtimer=0,dbeat=0,dnextT=0,dq=[],draf=0,dbpm=store.get('dbpm',60);
 $('#drbpm').value=dbpm;$('#dobpm').textContent=dbpm;
 const STYLE={0:'Rock',1:'Pop',2:'Pop',3:'Rock',4:'Country',5:'Pop',6:'Rock',7:'Pop',8:'Pop',9:'Rock',10:'Pop'};if(!(dpre<PRE.length))dpre=0;
 function chordHTML(c){const m=String(c).match(/^([A-G])([#b♭♯]?)(.*)$/);if(!m)return esc(c);const acc=m[2]==='#'||m[2]==='♯'?'♯':m[2]?'♭':'';return '<span class="cs" data-ch="'+esc(c)+'">'+m[1]+(acc?'<sup>'+acc+'</sup>':'')+(m[3]?(m[3][0]==='°'||m[3][0]==='+'?'<sup class="cdeg'+(m[3][0]==='+'?' cplus':'')+'">'+m[3][0]+'</sup>'+(m[3].length>1?'<sub>'+esc(m[3].slice(1))+'</sub>':''):'<sub>'+esc(m[3])+'</sub>'):'')+'</span>'}
@@ -2618,7 +2614,7 @@ const CHF=[["Gostava Tanto de Você","Tim Maia","bossa",1],["Sampa","Caetano Vel
 (()=>{const nk=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\(.*?\)/g,'').replace(/[^a-z0-9]/g,'');const ix={};MUS.forEach(m=>{(ix[nk(m.t)]=ix[nk(m.t)]||[]).push(m)});
  CHF.forEach(([t,a,r,f])=>{const h=ix[nk(t)];if(h){if(f)h.forEach(m=>m.r=r);return}const m={t,a,lv:2,r,chf:1};MUS.push(m);ix[nk(t)]=[m]})})();
 /* ritmo corrigido pelo Rafael (12/12) */
-const RFIX={'Trem Bala':'baiao','Trevo (Tu)':'baiao','Evidências':'funk','Gostava Tanto de Você':'bossa','Anunciação':'baiao'};MUS.forEach(m=>{if(m.r==='funksoul')m.r='funk';if(RFIX[m.t])m.r=RFIX[m.t]});
+const RFIX={'Trem Bala':'baiao','Trevo (Tu)':'baiao','Evidências':'funk','Gostava Tanto de Você':'bossa','Anunciação':'baiao'};MUS.forEach(m=>{if(m.r==='funksoul')m.r='funk';if(m.r==='pop')m.r='fox';if(RFIX[m.t])m.r=RFIX[m.t]});
 window.rvMUS=MUS;
 const LV=['Todas','Iniciante','Intermediário','Avançado'];
 const RIT=[['','TODOS']].concat(R.filter(r=>(r.g||'rit')==='rit').map(r=>[r.id,r.name]));
@@ -2722,7 +2718,6 @@ window.TRILHAS=[
  {id:'country',cat:'Ritmos',t:'Country',d:'Baixo e batida em 2 tempos, o ritmo mais simples para começar.',g:'T ↓',tab:'ritmos',r:'country'},
  {id:'valsa',cat:'Ritmos',t:'Valsa',d:'Ritmo em 3 tempos: baixo no 1 e duas batidas.',g:'3/4',tab:'ritmos',r:'valsa'},
  {id:'guarania',cat:'Ritmos',t:'Guarânia',d:'Ritmo em 3 tempos com o balanço da música paraguaia e sertaneja.',g:'3/4',tab:'ritmos',r:'guarania'},
- {id:'pop',cat:'Ritmos',t:'Pop',d:'A batida ↓ ↓↑ ↑↓↑ que serve para a maioria das músicas.',g:'↓↑',tab:'ritmos',r:'pop'},
  {id:'afinador',cat:'Ferramentas',t:'Afinador',d:'Afine o violão pelo microfone antes de cada estudo.',g:'♪',tab:'afinador'},
  {id:'metronomo',cat:'Ferramentas',t:'Metrônomo',d:'Estude no tempo e aumente o andamento aos poucos.',g:'♩=60',tab:'metronomo'},
  {id:'rep-i',cat:'Repertório',t:'Músicas do nível Iniciante',d:'Músicas com os acordes e ritmos deste nível para praticar.',g:'♫',tab:'repertorio'}]},
@@ -2796,7 +2791,7 @@ if(store.get('tab','')==='trilhas')tab('trilhas');
 /* cor do nível dentro do próprio conteúdo, discreta (Rafael 12/12): um selo "● Iniciante" acima do título */
 function lvNow(){const t=store.get('tab','');if(t==='trilhas'||t==='inicio')return -1;const A=all();
  const pn=(t==='acordes'||t==='pestanas')?((secPanels(t)[store.get('sec_'+t,0)]||{}).firstElementChild||{}).textContent:null;
- const m=A.filter(x=>{if(x.tab!==t)return false;if(x.p)return t==='pestanas'||x.p===pn;if(x.r)return t==='arpejo'||x.r===store.get('r_rit','pop');if(x.e)return x.e===store.get('esc2','M');return true});
+ const m=A.filter(x=>{if(x.tab!==t)return false;if(x.p)return t==='pestanas'||x.p===pn;if(x.r)return t==='arpejo'||x.r===store.get('r_rit','fox');if(x.e)return x.e===store.get('esc2','M');return true});
  if(!m.length)return -1;const pref=store.get('trl_lv',-1);return m.some(x=>x.j===pref)?pref:m[0].j}
 function lvPaint(){const j=lvNow(),vw=[...document.querySelectorAll('main.content > .view')].find(x=>!x.hidden);
  document.querySelectorAll('.lvtag').forEach(x=>{if(!vw||!vw.contains(x)||j<0)x.remove()});const R0=document.documentElement;R0.classList.toggle('haslv',!!vw&&j>=0);if(!vw||j<0)return;R0.style.setProperty('--lvc',NVC[j%3]);
@@ -2813,7 +2808,7 @@ const lkMax=()=>{const a=window.RV_AUTH,n=a&&a.nivel?a.nivel():null;return n==nu
 const tabLv=t=>all().filter(x=>x.tab===t&&x.cat!=='Ferramentas').map(x=>x.j);const okLv=(js,n)=>n==null||!js.length||js.includes(n);
 function lvMin(){const t=store.get('tab','');if(t==='trilhas'||t==='inicio')return [];const A=all();
  const pn=(t==='acordes'||t==='pestanas')?((secPanels(t)[store.get('sec_'+t,0)]||{}).firstElementChild||{}).textContent:null;
- const m=A.filter(x=>{if(x.tab!==t)return false;if(x.p)return t==='pestanas'||x.p===pn;if(x.r)return t==='arpejo'||x.r===store.get('r_rit','pop');if(x.e)return x.e===store.get('esc2','M');return true});
+ const m=A.filter(x=>{if(x.tab!==t)return false;if(x.p)return t==='pestanas'||x.p===pn;if(x.r)return t==='arpejo'||x.r===store.get('r_rit','fox');if(x.e)return x.e===store.get('esc2','M');return true});
  return m.filter(x=>x.cat!=='Ferramentas').map(x=>x.j)}
 function lkPaint(){const n=lkMax();
  document.querySelectorAll('.tabs button[data-tab]').forEach(b=>{b.classList.toggle('lk',!okLv(tabLv(b.dataset.tab),n))});
