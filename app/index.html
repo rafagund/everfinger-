@@ -1415,8 +1415,8 @@ songs:[],bases:[]},
 tip:'↓ no 1, ↓ no 2, ↑ no "e" do 2, ↑ no "e" do 3, ↓ no 4 e ↑ no "e" do 4. A mão segue o movimento contínuo ↓↑ e passa no ar onde há ponto. Conte "1 e 2 e 3 e 4 e".',
 songs:['Era um Garoto que Como Eu','Tempo Perdido','Revolution'],
 bases:[['80 BPM','1dr4jQ0wqRVQ1xigDBXa4Us_AqR7KpCad'],['100 BPM','1Fc78iGy_c7G75vZLyY-nWtA9peddZqX2'],['115 BPM','1mehtSLeqsOHUhxjqV3i6wi0eNo2hzfxA']]},
-{id:'funk',name:'FUNK',lvl:'a',beats:4,bars:1,sub:4,bpm:90,p:'D - - - D - U - U - U - D - - -',sil:Array(16).fill(''),
-tip:'Funk americano: mão em semicolcheias constantes (↓↑↓↑ em cada tempo), mesmo nas pausas. Solte a pressão da mão esquerda entre os golpes para o som seco e percussivo.',
+{id:'funk',name:'FUNK',lvl:'a',beats:4,bars:1,sub:2,bpm:90,p:'D U D U D U D U',sil:Array(8).fill(''),
+tip:'Funk: ↓↑ em cada um dos 4 tempos, mão sempre em movimento. Solte a pressão da mão esquerda entre os golpes para o som seco e percussivo.',
 songs:['Superstition','Get Lucky','Le Freak'],
 bases:[['75 BPM','1X9WBwm5tHPoXV-EMUiEBsMUMev79jvld'],['85 BPM','1kXxQDGcjYDtx34hW8BvwSFmZH3Q_NNuP'],['95 BPM','16ArD3qCaC3-DgkXTyqim4VDuYtRWSyHv'],['100 BPM','184IKxnIGNoyiU8FvzKBjhYaI2-Cacr1w'],['Pasta','F:1m-jXuYznhY-lmDpyOaI0iaqOqkeh44Gn']]},
 {id:'fox',name:'POP',lvl:'i',beats:4,bars:1,sub:2,bpm:90,p:'D U D U D U D U',sil:['','','','','','','',''],
@@ -3266,7 +3266,7 @@ const YTX={fox:[{t:'Dias Melhores',a:'Jota Quest'}],reggae:[{t:'O Nosso Santo Ba
  document.addEventListener('click',e=>{if(e.target.closest('#mpick .chip,.tabs [data-tab=ritmos]'))setTimeout(go,60)})})();
 /* Letra de apoio (Rafael, item 5): sílabas embaixo do quadro das setas, fora dele, só com o botão Letra armado; a sílaba da vez acende no andamento */
 /* LETRA[rid] ou LETRA['rid@n'] para o áudio fix-rid-n.mp3 (Baião tem Letra 1 = @2 e Letra 2 = @3) */
-const LETRA={rock:['Bom','xi','Bom','xi','Bom','Bom'],reggae:['Ca-','ra-','me-','lo','A-','ma-','re-','lo'],'baiao@2':['Me-','ni-','na'],guarania:['To','co','vi-','o-','lão'],valsa:['Pão','quem','quer'],country:['Pin-','gue','Pon-','gue'],balada:['E-','u','tô','co','vi-','o-','lão','lão','lão','lão','lão','lão']};
+const LETRA={rock:['Bom','xi','Bom','xi','Bom','Bom'],reggae:['Ca-','ra-','me-','lo','A-','ma-','re-','lo'],'baiao@2':['Me-','ni-','na'],guarania:['To','co','vi-','o-','lão'],valsa:['Pão','quem','quer'],country:['Pin-','gue','Pon-','gue'],funk:['ba','ta','tinh','ha','cho','co','la','te'],balada:['E-','u','tô','co','vi-','o-','lão','lão','lão','lão','lão','lão']};
 (function(){const el=document.createElement('div');el.id='ltrow';el.className='ltrow';el.hidden=true;let key='',lastI=-2;
  function build(r,n){const L=LETRA[r.id+'@'+n]||LETRA[r.id],toks=(r.p||'').trim().split(/\s+/);key=r.id+'|'+r.p+'|'+n;lastI=-2;
   if(!L){el.innerHTML='<span class="ltsoon">Letra de apoio em breve</span>';el.classList.add('soon');return}
