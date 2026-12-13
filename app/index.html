@@ -3270,7 +3270,7 @@ const LETRA={rock:['Bom','xi','Bom','xi','Bom','Bom'],reggae:['Ca-','ra-','me-',
  function build(r,n){const L=LETRA[r.id+'@'+n]||LETRA[r.id],toks=(r.p||'').trim().split(/\s+/);key=r.id+'|'+r.p+'|'+n;lastI=-2;
   if(!L){el.innerHTML='<span class="ltsoon">Letra de apoio em breve</span>';el.classList.add('soon');return}
   el.classList.remove('soon');let k=0;el.innerHTML=toks.map((t,i)=>{const rest=/^[-–]$/.test(t);const w=rest?'':(L[k++]||'');const acc=/>/.test(t);
-   return '<span class="lts'+(acc?' acc':'')+(rest?' rest':'')+'" data-i="'+i+'">'+(w?'<b>'+esc(w.replace(/-$/,''))+'</b>'+(/-$/.test(w)?'<i>-</i>':''):'')+'</span>'}).join('')}
+   return '<span class="lts'+(acc?' acc':'')+(rest?' rest':'')+'" data-i="'+i+'">'+(w?'<b>'+esc(w.replace(/-$/,'').toLocaleUpperCase('pt-BR'))+'</b>'/* letra sempre em caixa alta (Rafael 13/12) */+(/-$/.test(w)?'<i>-</i>':''):'')+'</span>'}).join('')}
  function fit(bar){const cs=getComputedStyle(bar);if(el.classList.contains('soon')){el.style.gridTemplateColumns='';el.style.width='';return}
   el.style.gridTemplateColumns=cs.gridTemplateColumns;el.style.columnGap=cs.columnGap;el.style.width=bar.getBoundingClientRect().width+'px'}
  function setOn(i){if(i===lastI)return;lastI=i;el.querySelectorAll('.lts').forEach(s=>{const n=+s.dataset.i;s.classList.toggle('on',n===i);s.classList.toggle('past',i>=0&&n<i)})}
