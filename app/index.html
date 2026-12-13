@@ -1221,7 +1221,7 @@ section.view>.head .hdesc{margin-left:auto;margin-right:auto}
 <symbol id="dn" viewBox="0 0 24 60"><path d="M12 2v46" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" fill="none"/><path d="M3 42l9 16 9-16z" fill="currentColor"/></symbol>
 <symbol id="up" viewBox="0 0 24 60"><path d="M12 58V12" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" fill="none"/><path d="M3 18l9-16 9 16z" fill="currentColor"/></symbol>
 <symbol id="mx" viewBox="0 0 24 60"><path d="M4 20l16 20M20 20L4 40" stroke="#a8323a" stroke-width="3.8" stroke-linecap="round"/></symbol>
-<symbol id="rs" viewBox="0 0 24 60"><circle cx="12" cy="30" r="2.8" fill="currentColor"/></symbol>
+<symbol id="dno" viewBox="0 0 24 60"><path d="M8.5 3h7v37h6.5L12 57 2 40h6.5z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" fill="none"/></symbol><symbol id="rs" viewBox="0 0 24 60"><circle cx="12" cy="30" r="2.8" fill="currentColor"/></symbol>
 </svg>
 
 <div class="app">
@@ -1437,8 +1437,8 @@ bases:[['60 BPM','16Y4VPDCo7s7p0UVwgomVuQ4K9EZaAUFQ'],['75 BPM','1zpOAANYMB0aebP
 tip:'Ritmo gaúcho animado. O x é a batida abafada: encoste a palma da mão nas cordas logo depois de tocar, para cortar o som.',
 songs:[],
 bases:[]},
-{id:'arrocha',name:'ARROCHA',lvl:'m',beats:4,bars:1,sub:2,bpm:60,p:'D - U x D U x -',sil:['','','','','','','',''],
-tip:'Ritmo romântico e lento. O x é a batida abafada: encoste a palma da mão nas cordas logo depois de tocar, para cortar o som.',
+{id:'arrocha',name:'ARROCHA',lvl:'m',beats:4,bars:1,sub:2,bpm:60,p:'D - U x o U x U',sil:['','','','','','','',''],
+tip:'Ritmo romântico e lento. O x é a batida abafada: encoste a palma da mão nas cordas logo depois de tocar, para cortar o som. Na seta vazada a mão desce sem tocar as cordas, para manter o movimento.',
 songs:[],
 bases:[['50 BPM','1jU4d4GSfOrS8z7VFP3Qe73dU_JcR9goS'],['60 BPM','1pX3FTs-_9EhRyK0ple-F7C0vMGzLZ4Uz'],['Pasta','F:1h4MkCSkk_AuOQ5PPUSiDXFT9w5sp6EQL']]},
 {id:'bossa',name:'BOSSA NOVA',lvl:'a',beats:4,bars:1,sub:2,bpm:70,p:'B - F - T F - -',sil:['','','','','','','',''],
@@ -1462,7 +1462,7 @@ bases:[['Balada 60 BPM','1Yvih0FW95NY3asWpy9RKORe9YhsqWjNF'],['Balada 70 BPM','1
 ];
 const LV={i:'INICIANTE',m:'INTERMEDIÁRIO',a:'AVANÇADO'};
 const FINGER=new Set(['p','i','m','a','T','F','B']);
-const OK=new Set(['-','D','U','x','p','i','m','a','T','F','B']);
+const OK=new Set(['-','D','U','x','o','p','i','m','a','T','F','B']);
 const parse=s=>String(s).trim().split(/\s+/).map(t=>({s:t.replace('>',''),a:t.includes('>')})).filter(t=>OK.has(t.s));
 const toStr=arr=>arr.map(t=>t.s+(t.a?'>':'')).join(' ');
 R.forEach(r=>{r.orig=r.p;r.pat=parse(r.p)});
@@ -1477,6 +1477,7 @@ function symHTML(t){
 if(t.s==='D')return '<svg viewBox="0 0 24 60"><use href="#dn"/></svg>';
 if(t.s==='U')return '<svg viewBox="0 0 24 60"><use href="#up"/></svg>';
 if(t.s==='x')return '<svg viewBox="0 0 24 60"><use href="#mx"/></svg>';
+if(t.s==='o')return '<svg viewBox="0 0 24 60"><use href="#dno"/></svg>';/* seta vazada: a mão desce sem tocar (Arrocha, Rafael 13/12) */
 if(t.s==='-')return '<svg viewBox="0 0 24 60"><use href="#rs"/></svg>';
 if(t.s==='B')return '<span class="vstk"><span class="fing bass">P</span><span class="fing">I</span><span class="fing">M</span><span class="fing">A</span></span>';
 if(t.s==='F')return '<span class="vstk"><span class="fing">I</span><span class="fing">M</span><span class="fing">A</span></span>';
@@ -1491,13 +1492,13 @@ $('#mpick').innerHTML=R.filter(inG).map(r=>'<button class="chip" data-id="'+r.id
 }
 function renderBar(){
 const r=cur,n=r.pat.length,bar=$('#bar');
-bar.style.setProperty('--n',n);bar.classList.toggle('n16',n===16);bar.classList.toggle('strumbar',r.g!=='arp'&&r.pat.some(t=>'DUx'.includes(t.s)));bar.classList.toggle('editing',editing);
+bar.style.setProperty('--n',n);bar.classList.toggle('n16',n===16);bar.classList.toggle('strumbar',r.g!=='arp'&&r.pat.some(t=>'DUxo'.includes(t.s)));bar.classList.toggle('editing',editing);
 bar.innerHTML=r.pat.map((t,i)=>{const [c,b]=count(r,i);const cls=['slot'];if(i%r.sub===0)cls.push('beat');if(i%(r.sub*r.beats)===0)cls.push('bar1');if(t.s==='-')cls.push('rest');if(t.a)cls.push('accd');
 return '<button class="'+cls.join(' ')+'" data-i="'+i+'" tabindex="'+(editing?0:-1)+'" aria-label="'+t.s+'"><span class="acc">'+(t.a?'&gt;':'')+'</span><span class="sym">'+symHTML(t)+'</span>'+(r.g!=='arp'?'<span class="sil'+(t.a?' b':'')+'">'+esc(r.sil?(r.sil[i]||''):autoSil(t))+'</span>':'')+'<span class="cnt'+(b?' b':'')+'">'+c+'</span></button>'}).join('');
-const fing=r.pat.some(t=>FINGER.has(t.s)),strum=r.pat.some(t=>'DUx'.includes(t.s)),hasT=r.pat.some(t=>t.s==='T');
+const fing=r.pat.some(t=>FINGER.has(t.s)),strum=r.pat.some(t=>'DUxo'.includes(t.s)),hasT=r.pat.some(t=>t.s==='T');
 $('#legend').innerHTML=(strum&&hasT?'<span><b style="color:#e08a90">P</b> polegar no baixo</span>':'')+(fing&&!strum?
 '<span><b>P</b> polegar</span><span><b>I</b> indicador</span><span><b>M</b> médio</span><span><b>A</b> anelar</span>'+(r.pat.some(t=>t.s==='F'||t.s==='B')?'<span><b>IMA</b> dedos juntos (pinçado)</span>':''):
-'<span><b>↓</b> para baixo</span><span><b>↑</b> para cima</span>'+(r.pat.some(t=>t.s==='x')?'<span><b style="color:#e08a90">✕</b> abafado</span>':'')+'<span>espaço vazio: mão passa sem tocar</span>'+(r.pat.some(t=>t.a)?'<span><b style="color:#e08a90">&gt;</b> acento</span>':''));
+'<span><b>↓</b> para baixo</span><span><b>↑</b> para cima</span>'+(r.pat.some(t=>t.s==='x')?'<span><b style="color:#e08a90">✕</b> abafado</span>':'')+(r.pat.some(t=>t.s==='o')?'<span><b>⇩</b> seta vazada: a mão desce sem tocar</span>':'')+'<span>espaço vazio: mão passa sem tocar</span>'+(r.pat.some(t=>t.a)?'<span><b style="color:#e08a90">&gt;</b> acento</span>':''));
 }
 function renderStage(){
 const r=cur;
@@ -3269,7 +3270,7 @@ const LETRA={rock:['Bom','xi','Bom','xi','Bom','Bom'],reggae:['Ca-','ra-','me-',
 (function(){const el=document.createElement('div');el.id='ltrow';el.className='ltrow';el.hidden=true;let key='',lastI=-2;
  function build(r,n){const L=LETRA[r.id+'@'+n]||LETRA[r.id],toks=(r.p||'').trim().split(/\s+/);key=r.id+'|'+r.p+'|'+n;lastI=-2;
   if(!L){el.innerHTML='<span class="ltsoon">Letra de apoio em breve</span>';el.classList.add('soon');return}
-  el.classList.remove('soon');let k=0;el.innerHTML=toks.map((t,i)=>{const rest=/^[-–]$/.test(t);const w=rest?'':(L[k++]||'');const acc=/>/.test(t);
+  el.classList.remove('soon');let k=0;el.innerHTML=toks.map((t,i)=>{const rest=/^[-–o]$/.test(t);const w=rest?'':(L[k++]||'');const acc=/>/.test(t);
    return '<span class="lts'+(acc?' acc':'')+(rest?' rest':'')+'" data-i="'+i+'">'+(w?'<b>'+esc(w.replace(/-$/,'').toLocaleUpperCase('pt-BR'))+'</b>'/* letra sempre em caixa alta (Rafael 13/12) */+(/-$/.test(w)?'<i>-</i>':''):'')+'</span>'}).join('')}
  function fit(bar){const cs=getComputedStyle(bar);if(el.classList.contains('soon')){el.style.gridTemplateColumns='';el.style.width='';return}
   el.style.gridTemplateColumns=cs.gridTemplateColumns;el.style.columnGap=cs.columnGap;el.style.width=bar.getBoundingClientRect().width+'px'}
