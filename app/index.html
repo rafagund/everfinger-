@@ -3222,7 +3222,7 @@ function fitPg(pg){const f=pg.closest('.fixbox');if(!f)return;const c=[...f.quer
 addEventListener('resize',()=>document.querySelectorAll('.fixbox .aprog:not([hidden])').forEach(fitPg));
 /* Contagem da Fixação: acende o quadradinho do número que está sendo falado (Rafael 12/12).
    Grade medida em cada áudio: a = um tempo 1 (s), P = intervalo entre batidas da grade (s), C = batidas da grade por compasso, k = batidas da grade por número falado, s = início da contagem falada (s) */
-const CNTSYNC={rock:{a:3.4190,P:.85716,C:4,k:1,s:6.6},funk:{a:3.1896,P:.80003,C:4,k:1,s:6.2},baiao:{a:6.8467,P:.42858,C:4,k:2,s:6.6},balada:{a:2.5650,P:.42859,C:6,k:1,s:2.4},
+const CNTSYNC={rock:{a:3.4190,P:.85716,C:4,k:1,s:6.6},funk:{a:3.1896,P:.80003,C:4,k:1,s:6.2},baiao:{a:6.8467,P:.42858,C:4,k:2,L:0,s:6.6},balada:{a:2.5650,P:.42859,C:6,k:1,s:2.4},
  valsa:{a:0,P:.74997,C:3,k:1,s:0},guarania:{a:2.1084,P:.70588,C:3,k:1,s:0},reggae:{a:2.993,P:.75,C:4,k:1,s:0},country:{a:1.9876,P:1.00004,C:2,k:1,s:0},pop:{a:3.4190,P:.85716,C:4,k:1,s:6.6},fox:{a:5.347,P:.6665,C:4,k:1,s:5.2}};
 /* Gravações da Fixação em outros andamentos (Rafael 12/12, pasta "Gravaçao Ritmo 2027"): FXV['rid-n'][bpm] = grade {a,P,s} medida em audio/fix-rid-n-bpm.mp3.
    O andamento de cada arquivo é 60/(P*k). Pop usa as gravações do Rock. FXB corrige a grade do arquivo base quando ele não tem o andamento do CNTSYNC (Letra da Guarânia é 70). */
@@ -3273,8 +3273,8 @@ const LETRA={rock:['Bom','xi','Bom','xi','Bom','Bom'],reggae:['Ca-','ra-','me-',
   const bar=document.querySelector('#rstudy #bar');if(!bar)return;if(el.previousElementSibling!==bar)bar.after(el);
   let r;try{r=cur}catch(e){return}if(!r)return;const fn=(/-(\d+)\.mp3/.exec(ch.dataset.asrc||'')||[])[1]||'2';if(key!==r.id+'|'+r.p+'|'+fn)build(r,fn);if(el.hidden)el.hidden=false;fit(bar);
   const au=window.rvFixAu;let i=-1;const g=au&&!au.paused&&window.rvFixG;
-  if(g&&g.n>=2&&g.rid===r.id&&(au.src||'').endsWith(g.src)){const sub=r.sub||2,n=(r.p||'').trim().split(/\s+/).length,t=au.currentTime,st=Math.max(g.s||0,g.a+g.C*g.P-.15);
-   if(t>=st){const pos=(t-g.a)/(g.P*(g.k||1))*sub+.08;i=((Math.floor(pos)%n)+n)%n}}
+  if(g&&g.n>=2&&g.rid===r.id&&(au.src||'').endsWith(g.src)){const sub=r.sub||2,n=(r.p||'').trim().split(/\s+/).length,t=au.currentTime,st=Math.max(g.L!=null?0:(g.s||0),g.a+(g.L!=null?g.L:g.C*g.P)-.15);
+   if(t>=st){const pos=(t+.09-g.a)/(g.P*(g.k||1))*sub;i=((Math.floor(pos)%n)+n)%n}}
   if(i>=0){const sp=el.querySelectorAll('.lts');while(i>0&&sp[i]&&sp[i].classList.contains('rest'))i--}
   else{const on=bar.querySelector('.slot.on');if(on)i=[...bar.querySelectorAll('.slot')].indexOf(on)}
   setOn(i)}
