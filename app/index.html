@@ -3274,7 +3274,7 @@ const LETRA={rock:['Bom','xi','Bom','xi','Bom','Bom'],reggae:['Ca-','ra-','me-',
   let r;try{r=cur}catch(e){return}if(!r)return;const fn=(/-(\d+)\.mp3/.exec(ch.dataset.asrc||'')||[])[1]||'2';if(key!==r.id+'|'+r.p+'|'+fn)build(r,fn);if(el.hidden)el.hidden=false;fit(bar);
   const au=window.rvFixAu;let i=-1;const g=au&&!au.paused&&window.rvFixG;
   if(g&&g.n>=2&&g.rid===r.id&&(au.src||'').endsWith(g.src)){const sub=r.sub||2,n=(r.p||'').trim().split(/\s+/).length,t=au.currentTime,st=Math.max(g.s||0,g.a+g.C*g.P-.15);
-   if(t>=st){const pos=(t-g.a)/g.P*sub+.08;i=((Math.floor(pos)%n)+n)%n}}
+   if(t>=st){const pos=(t-g.a)/(g.P*(g.k||1))*sub+.08;i=((Math.floor(pos)%n)+n)%n}}
   if(i>=0){const sp=el.querySelectorAll('.lts');while(i>0&&sp[i]&&sp[i].classList.contains('rest'))i--}
   else{const on=bar.querySelector('.slot.on');if(on)i=[...bar.querySelectorAll('.slot')].indexOf(on)}
   setOn(i)}
