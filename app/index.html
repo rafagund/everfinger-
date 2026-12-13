@@ -2626,7 +2626,7 @@ const DL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path 
 const v=document.createElement('section');v.className='view tlv';v.id='v-repertorio';v.hidden=true;
 v.innerHTML='<div class="head"><div style="display:grid;gap:8px"><h2>Repertório</h2><p class="hdesc">Músicas do professor, por ritmo e nível. Escolha o ritmo e toque na música para abrir no Chordify.</p></div><button type="button" class="rp-new" title="Adicionar uma música à lista"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Cadastrar nova música</button></div>'+
 '<div class="rp-filt"><div class="chips rp-rit" id="rp-rit">'+RIT.map(r=>'<button class="chip" data-r="'+r[0]+'" aria-pressed="false">'+r[1]+'</button>').join('')+'</div>'+
-'<div class="rp-bar"><div class="chips" id="rp-lv">'+LV.map((l,i)=>'<button class="chip" data-l="'+i+'" aria-pressed="'+(i===0)+'">'+l+'</button>').join('')+'</div>'+
+'<div class="chips rp-all" id="rp-all"><button class="chip" data-l="0" aria-pressed="true">'+LV[0]+'</button></div><div class="rp-bar"><div class="chips" id="rp-lv">'+LV.map((l,i)=>i?'<button class="chip" data-l="'+i+'" aria-pressed="'+(i===0)+'">'+l+'</button>':'').join('')+'</div>'+
 '<input class="rp-search" id="rp-q" type="search" placeholder="Buscar música ou artista" autocomplete="off"></div></div>'+
 '<div id="rp-out"></div><div class="rp-empty" id="rp-empty" hidden><b>Nenhuma música encontrada</b><p class="muted">O professor ainda vai indicar músicas para este filtro.</p></div>';
 main.appendChild(v);
@@ -2635,13 +2635,13 @@ const CHD=m=>'https://chordify.net/search/'+encodeURIComponent((m.t.replace(/\s*
 const card=m=>'<a class="rp-card'+(m.cid?' rp-mine':'')+'" href="'+esc(m.url&&/chordify\.net\/chords\//.test(m.url)?m.url:CHD(m))+'" target="_blank" rel="noopener" title="Abrir no Chordify"'+(m.cid?' data-cid="'+esc(m.cid)+'"':'')+'><div><b>'+esc(m.t)+'</b>'+(m.a||m.md?'<small>'+esc(m.a||'')+(m.md?(m.a?' · ':'')+'Apostila '+(m.md==='M2'?'Módulo 2':'Módulo 3'):'')+'</small>':'')+'</div><span class="rp-dl rp-chd"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span></a>';
 function render(){window.rvRpRender=render;const qs=q.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
  const L=MUS.concat(window.rvExtraSongs||[]).filter(m=>m.t&&(!top||m.top)&&(!ap||m.ap)&&(!lv||m.lv===lv)&&(!rit||m.r===rit)&&(!qs||(m.t+' '+m.a).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').includes(qs))).sort((a,b)=>top?a.top-b.top:a.t.localeCompare(b.t,'pt'));
-v.querySelectorAll('#rp-lv .chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.l===lv));v.querySelectorAll('#rp-rit .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.r===rit));
+v.querySelectorAll('#rp-lv .chip,#rp-all .chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.l===lv));v.querySelectorAll('#rp-rit .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.r===rit));
  const groups=lv?[lv]:[1,2,3];let h='';
  if(ap){const LN=['','Lista I','Lista II','Lista III','Outros acordes'],LD=['','A · E · D · Em','+ C · G · Am · A7 · D7 · C9 · F · Bm','+ Dm · G7 · E7 · B7','F7M e outros'];[1,2,3,4].forEach(g=>{const G=L.filter(m=>m.ap===g);if(!G.length)return;h+='<section class="rp-grp rp-apg" data-g="'+Math.min(g,3)+'"><h3>'+LN[g]+':<span>'+G.length+(G.length===1?' música':' músicas')+' · '+LD[g]+'</span></h3><div class="rp-grid2">'+G.map(card).join('')+'</div></section>'})}
  else groups.forEach(g=>{const G=L.filter(m=>m.lv===g);if(!G.length)return;const T=MUS.concat(window.rvExtraSongs||[]).filter(m=>m.t&&(!rit||m.r===rit)&&(!top||m.top)).length,RN=rit?((RIT.find(x=>x[0]===rit)||[])[1]||''):'';h+='<section class="rp-grp" data-g="'+g+'"><h3>'+LV[g]+':<span>'+G.length+(G.length===1?' música':' músicas')+'</span>'+(h?'':'<b class="rp-tot">'+(RN?'Total '+RN:'Total geral')+':<span>'+T+(T===1?' música':' músicas')+'</span></b>')+'</h3><div class="rp-grid2">'+G.map(card).join('')+'</div></section>'});
  v.querySelector('#rp-out').innerHTML=h;v.querySelector('#rp-empty').hidden=!!h}
 v.querySelector('#rp-rit').onclick=e=>{const x=e.target.closest('[data-r]');if(!x)return;rit=x.dataset.r;store.set('rp_rit',rit);render()};
-v.querySelector('#rp-lv').onclick=e=>{const x=e.target.closest('[data-l]');if(!x)return;lv=+x.dataset.l;store.set('rp_lv',lv);render()};
+v.querySelector('#rp-lv').onclick=v.querySelector('#rp-all').onclick=e=>{const x=e.target.closest('[data-l]');if(!x)return;lv=+x.dataset.l;store.set('rp_lv',lv);render()};
 v.querySelector('#rp-q').oninput=e=>{q=e.target.value;render()};
 
 render();
@@ -3685,7 +3685,7 @@ h3.mmh{display:inline-block;padding:10px 26px;border:1px solid var(--mml);border
  addEventListener('resize',kick);document.addEventListener('click',()=>setTimeout(kick,60),true);addEventListener('scroll',kick,{passive:true});
  setInterval(draw,700);setTimeout(draw,300)})();
 </script>
-<style id="rpap">#v-repertorio .rp-ap{flex:none}#v-repertorio .rp-ap[aria-pressed=true]{background:#f2f2f2;color:#111;border-color:#f2f2f2}</style>
+<style id="rpall">#v-repertorio .rp-all{justify-content:center}#v-repertorio .rp-bar{flex-direction:column;justify-content:center}#v-repertorio .rp-bar>#rp-lv{justify-content:center}</style><style id="rpap">#v-repertorio .rp-ap{flex:none}#v-repertorio .rp-ap[aria-pressed=true]{background:#f2f2f2;color:#111;border-color:#f2f2f2}</style>
 <style id="ytexs">#aprc .arow.ayt{text-decoration:none;color:inherit}#aprc .arow.ayt .ai{border:0;background:none}#aprc .arow.ayt .ai svg{width:26px;height:26px}#aprc .arow.ayt small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;max-width:200px}</style>
 <style id="letra">.ltrow{display:grid;justify-items:center;align-items:start;margin:clamp(4px,1vh,12px) auto 0;min-height:clamp(34px,5vh,52px)}
 .ltrow.soon{display:flex;justify-content:center}.ltrow .ltsoon{font:500 15px Inter,system-ui,sans-serif;color:var(--muted)}
