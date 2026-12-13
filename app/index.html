@@ -1437,10 +1437,18 @@ bases:[['60 BPM','16Y4VPDCo7s7p0UVwgomVuQ4K9EZaAUFQ'],['75 BPM','1zpOAANYMB0aebP
 tip:'Ritmo gaúcho animado. O x é a batida abafada: encoste a palma da mão nas cordas logo depois de tocar, para cortar o som.',
 songs:[],
 bases:[]},
+{id:'arrocha',name:'ARROCHA',lvl:'m',beats:4,bars:1,sub:2,bpm:60,p:'D - U x D U x -',sil:['','','','','','','',''],
+tip:'Ritmo romântico e lento. O x é a batida abafada: encoste a palma da mão nas cordas logo depois de tocar, para cortar o som.',
+songs:[],
+bases:[['50 BPM','1jU4d4GSfOrS8z7VFP3Qe73dU_JcR9goS'],['60 BPM','1pX3FTs-_9EhRyK0ple-F7C0vMGzLZ4Uz'],['Pasta','F:1h4MkCSkk_AuOQ5PPUSiDXFT9w5sp6EQL']]},
 {id:'bossa',name:'BOSSA NOVA',lvl:'a',beats:4,bars:1,sub:2,bpm:70,p:'B - F - T F - -',sil:['','','','','','','',''],
 tip:'O polegar marca o baixo em todos os tempos, sem parar (tônica e quinta). Os dedos i, m e a pinçam juntos as três cordas agudas nas síncopes. Use acordes com sétima: Am7, Dm7, G7, C7M.',
 songs:['Garota de Ipanema','Chega de Saudade','Corcovado'],
 bases:[['60 BPM','1KTq43wOGAeGHJbDGyKjEGsLs8ftnq-9T'],['70 BPM','1WV0xK0kbjj2tcRsf-c2cBuzO2p-w0L_L'],['80 BPM','1v2x0EHmYImyuG5SjUHefsz1CTv9ItHV7'],['90 BPM','1PGoSx2MwenRUGIrMAiTiIGi5wZ7CJOXX'],['Pasta','F:1A-s6NHas3CFrfNmS5bP7roy9g8GehdAo']]},
+{id:'samba',name:'SAMBA',lvl:'a',beats:4,bars:1,sub:2,bpm:85,p:'B - F - T F - -',sil:['','','','','','','',''],
+tip:'O polegar marca o baixo em todos os tempos, sem parar (tônica e quinta). Os dedos i, m e a pinçam juntos as três cordas agudas nas síncopes.',
+songs:[],
+bases:[['75 BPM','1ykdUNH5ux5Mf1Os6zu4Wq-dtUzwTbO0V'],['85 BPM','1iFpdqkLuZZCT8HhBp-i9GjW4K_APi1G9'],['95 BPM','1JxOELAS1_tjeVEq1Gd2PGmbwNg-tNCaf'],['105 BPM','16qXzLz4BXUDkdbUS4hOmLjCN9zqvws7f'],['Pasta','F:1XVWJoKQwEJum_iJwR9VCF5EU4S-jN9ds']]},
 {id:'arpejo4',g:'arp',name:'Dedilhado P I M A',lvl:'i',beats:4,bars:1,sub:2,bpm:70,p:'p i m a p i m a',
 tip:'P no baixo do acorde, depois I, M e A em sequência nas cordas 3, 2 e 1. Repita sem pausa, mantendo o mesmo volume em todas as notas. Conte "1 e 2 e 3 e 4 e".',
 songs:[],bases:[]},
@@ -1595,7 +1603,7 @@ function drBar(t,bpm,rid,bar){const L=drPick(rid,bpm),P=60/bpm,Ps=60/L.bpm,T=L.b
   src.start(Math.max(st,ac.currentTime),Math.max(0,L.c0+o*Ps-PR),len+.002);DR.nodes.push(src);src.onended=()=>{const k=DR.nodes.indexOf(src);if(k>=0)DR.nodes.splice(k,1)}}}
 function drStop(){DR.nodes.forEach(n=>{try{n.stop()}catch(e){}});DR.nodes=[]}
 /* um tempo do metrônomo: com bateria ligada, no 1º tempo de cada compasso da bateria entra o compasso gravado; senão, o clique */
-/* Vanera e Funk: só violão por enquanto (Rafael 10/12); Bossa com a bateria gravada do Rafael (13/12) */const DR_MUTE={vanera:1,funk:1};
+/* Vanera: só violão por enquanto (Rafael 10/12); Bossa, Funk, Samba e Arrocha com a bateria gravada do Rafael (13/12) */const DR_MUTE={vanera:1};
 function tick(t,bt,rid,bpm,hi){if(!DR.busy)drPrep();if(DR.on&&DR_MUTE[rid])return;const r=drHas(rid)&&drRid(rid);if(r){const B=drPick(rid,bpm).beats;if(bt%B===0)drBar(t,bpm,rid,Math.floor(bt/B));return}click(t,hi)}
 function click(t,hi){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=hi?1600:1000;g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.05);o.connect(g).connect(master);o.start(t);o.stop(t+.06)}
 /* contagem de um compasso em branco antes de todo exercício */
@@ -2734,6 +2742,7 @@ window.TRILHAS=[
  {id:'balada',cat:'Ritmos',t:'Balada',d:'Ritmo em 6/8 para baladas e músicas lentas.',g:'6/8',tab:'ritmos',r:'balada'},
  {id:'baiao',cat:'Ritmos',t:'Baião',d:'O ritmo nordestino com baixo e batida sincopados.',g:'T ↓',tab:'ritmos',r:'baiao'},
  {id:'vanera',cat:'Ritmos',t:'Vanera',d:'O ritmo gaúcho, animado e dançante.',g:'2/4',tab:'ritmos',r:'vanera'},
+ {id:'arrocha',cat:'Ritmos',t:'Arrocha',d:'O ritmo romântico e lento, com batida abafada.',g:'↓x',tab:'ritmos',r:'arrocha'},
  {id:'dedilhado',cat:'Dedilhado',t:'Principais Fórmulas',d:'Os dedilhados mais usados, com polegar, indicador, médio e anelar.',g:'P I M A',tab:'arpejo',r:'dedilhado'},
  {id:'esc-M',cat:'Escalas',t:'Escala maior',d:'A base de toda a harmonia, no braço e no tempo.',g:'1 2 3',tab:'escalas',e:'M'},
  {id:'esc-pm',cat:'Escalas',t:'Pentatônica menor',d:'A escala mais usada em rock, blues e pop.',g:'5',tab:'escalas',e:'pm'},
@@ -2744,6 +2753,7 @@ window.TRILHAS=[
  {id:'caged',cat:'CAGED',t:'CAGED',d:'As cinco formas abertas pelo braço, em qualquer tom.',g:'C A G E D',tab:'caged'},
  {id:'campo',cat:'Harmonia',t:'Campo Harmônico',d:'Tríades e tétrades, tom maior e modos menores.',g:'I IV V',tab:'quintas'},
  {id:'bossa',cat:'Ritmos',t:'Bossa Nova',d:'A batida da bossa, com baixo e acordes separados.',g:'BOSSA NOVA',tab:'ritmos',r:'bossa'},
+ {id:'samba',cat:'Ritmos',t:'Samba',d:'Baixo no polegar e acordes sincopados, no balanço do samba.',g:'SAMBA',tab:'ritmos',r:'samba'},
  {id:'esc-m',cat:'Escalas',t:'Menor natural',d:'A relativa menor, com as mesmas notas da maior.',g:'♭3',tab:'escalas',e:'m'},
  {id:'esc-bl',cat:'Escalas',t:'Blues',d:'Pentatônica menor com a blue note.',g:'♭5',tab:'escalas',e:'bl'},
  {id:'rep-a',cat:'Repertório',t:'Músicas do nível Avançado',d:'Músicas com tétrades, ritmos avançados e transposição.',g:'♫',tab:'repertorio'}]}];
