@@ -2805,15 +2805,16 @@ window.EF_PLANOS=window.EF_PLANOS||'';
 const LKSVG='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V7a5 5 0 0110 0v3h1a1 1 0 011 1v9a1 1 0 01-1 1H6a1 1 0 01-1-1v-9a1 1 0 011-1zm2 0h6V7a3 3 0 00-6 0z"/></svg>';
 const lkMax=()=>{const a=window.RV_AUTH,n=a&&a.nivel?a.nivel():null;return n==null||n>=3?null:n};
 /* Ferramentas (afinador, metrônomo) ficam livres para todos */
-const tabLv=t=>all().filter(x=>x.tab===t&&x.cat!=='Ferramentas').map(x=>x.j);const okLv=(js,n)=>n==null||!js.length||js.includes(n);
-function lvMin(){const t=store.get('tab','');if(t==='trilhas'||t==='inicio')return [];const A=all();
+/* Repertório aberto para todos os níveis (Rafael 13/12) */
+const FREE_TAB={repertorio:1};const tabLv=t=>FREE_TAB[t]?[]:all().filter(x=>x.tab===t&&x.cat!=='Ferramentas').map(x=>x.j);const okLv=(js,n)=>n==null||!js.length||js.includes(n);
+function lvMin(){const t=store.get('tab','');if(t==='trilhas'||t==='inicio'||FREE_TAB[t])return [];const A=all();
  const pn=(t==='acordes'||t==='pestanas')?((secPanels(t)[store.get('sec_'+t,0)]||{}).firstElementChild||{}).textContent:null;
  const m=A.filter(x=>{if(x.tab!==t)return false;if(x.p)return t==='pestanas'||x.p===pn;if(x.r)return t==='arpejo'||x.r===store.get('r_rit','fox');if(x.e)return x.e===store.get('esc2','M');return true});
  return m.filter(x=>x.cat!=='Ferramentas').map(x=>x.j)}
 function lkPaint(){const n=lkMax();
  document.querySelectorAll('.tabs button[data-tab]').forEach(b=>{b.classList.toggle('lk',!okLv(tabLv(b.dataset.tab),n))});
  v.querySelectorAll('.trcols>.trcol').forEach((c,j)=>c.classList.toggle('inc',false));
- v.querySelectorAll('.trq[data-id]').forEach(c=>{const x=all().find(y=>y.id===c.dataset.id);c.classList.toggle('lk',n!=null&&!!x&&x.cat!=='Ferramentas'&&x.j!==n)});
+ v.querySelectorAll('.trq[data-id]').forEach(c=>{const x=all().find(y=>y.id===c.dataset.id);c.classList.toggle('lk',n!=null&&!!x&&x.cat!=='Ferramentas'&&!FREE_TAB[x.tab]&&x.j!==n)});
  const vw=[...document.querySelectorAll('main.content > .view')].find(x=>!x.hidden);
  document.querySelectorAll('.view.lvlk').forEach(x=>{if(x!==vw){x.classList.remove('lvlk');const c=x.querySelector(':scope>.lkcard');if(c)c.remove()}});
  if(!vw)return;const js=n==null?[]:lvMin(),lock=!okLv(js,n),j=js.length?Math.min(...js):-1;let card=vw.querySelector(':scope>.lkcard');
