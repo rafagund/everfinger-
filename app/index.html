@@ -1415,11 +1415,15 @@ songs:[],bases:[]},
 tip:'↓ no 1, ↓ no 2, ↑ no "e" do 2, ↑ no "e" do 3, ↓ no 4 e ↑ no "e" do 4. A mão segue o movimento contínuo ↓↑ e passa no ar onde há ponto. Conte "1 e 2 e 3 e 4 e".',
 songs:['Era um Garoto que Como Eu','Tempo Perdido','Revolution'],
 bases:[['80 BPM','1dr4jQ0wqRVQ1xigDBXa4Us_AqR7KpCad'],['100 BPM','1Fc78iGy_c7G75vZLyY-nWtA9peddZqX2'],['115 BPM','1mehtSLeqsOHUhxjqV3i6wi0eNo2hzfxA']]},
+{id:'worship',name:'WORSHIP',lvl:'a',beats:4,bars:1,sub:4,bpm:90,p:'D - - - D - U - U - U - D - - -',sil:Array(16).fill(''),
+tip:'Worship: mão em semicolcheias constantes (↓↑↓↑ em cada tempo), mesmo nas pausas; só toque nas setas. Mantenha o som aberto e cheio.',
+songs:['Não Mais Escravos','Para Sempre','Lugar Secreto'],
+bases:[['75 BPM','1X9WBwm5tHPoXV-EMUiEBsMUMev79jvld'],['85 BPM','1kXxQDGcjYDtx34hW8BvwSFmZH3Q_NNuP'],['95 BPM','16ArD3qCaC3-DgkXTyqim4VDuYtRWSyHv'],['100 BPM','184IKxnIGNoyiU8FvzKBjhYaI2-Cacr1w'],['Pasta','F:1m-jXuYznhY-lmDpyOaI0iaqOqkeh44Gn']]},
 {id:'funk',name:'FUNK',lvl:'a',beats:4,bars:1,sub:2,bpm:90,p:'D U D U D U D U',sil:Array(8).fill(''),
 tip:'Funk: ↓↑ em cada um dos 4 tempos, mão sempre em movimento. Solte a pressão da mão esquerda entre os golpes para o som seco e percussivo.',
 songs:['Superstition','Get Lucky','Le Freak'],
 bases:[['75 BPM','1X9WBwm5tHPoXV-EMUiEBsMUMev79jvld'],['85 BPM','1kXxQDGcjYDtx34hW8BvwSFmZH3Q_NNuP'],['95 BPM','16ArD3qCaC3-DgkXTyqim4VDuYtRWSyHv'],['100 BPM','184IKxnIGNoyiU8FvzKBjhYaI2-Cacr1w'],['Pasta','F:1m-jXuYznhY-lmDpyOaI0iaqOqkeh44Gn']]},
-{id:'fox',name:'WORSHIP',lvl:'i',beats:4,bars:1,sub:2,bpm:90,p:'D U D U D U D U',sil:['','','','','','','',''],
+{id:'fox',name:'FOX',lvl:'i',beats:4,bars:1,sub:2,bpm:90,p:'D U D U D U D U',sil:['','','','','','','',''],
 tip:'↓↑ contínuo em todas as colcheias, com a mesma sequência de setas do Reggae, mas sem acentuação: todos os golpes com a mesma força. Conte "1 e 2 e 3 e 4 e".',
 songs:[],bases:[]},
 {id:'reggae',name:'REGGAE',lvl:'i',beats:4,bars:1,sub:2,bpm:75,p:'D U D> U D U D> U',sil:['','','','','','','',''],
@@ -1589,7 +1593,7 @@ function noise(t,v=.5,freq=1800){const s=ac.createBufferSource(),f=ac.createBiqu
 /* Bateria real: loops gravados pelo Rafael, cortados em golpes; cada golpe é tocado no lugar certo do novo andamento, sem esticar o som (timbre fiel em qualquer BPM) */
 const MIX={g:+store.get('mixg',100),d:+store.get('mixd',100)};let GB=null;function gtrBus(){if(!GB){GB=ac.createGain();GB.gain.value=MIX.g/100;GB.connect(master)}return GB}
 function mixSet(k,v){MIX[k]=v;store.set(k==='g'?'mixg':'mixd',v);if(ac){if(k==='g'&&GB)GB.gain.setTargetAtTime(v/100,ac.currentTime,.03);if(k==='d'&&DR.g)DR.g.gain.setTargetAtTime(.9*v/100,ac.currentTime,.03)}}
-const DR={on:store.get('drum',true),L:{},busy:false,nodes:[],map:{pop:'rock'},pulse:{2:'country',3:'valsa',4:'rock',6:'balada'}};
+const DR={on:store.get('drum',true),L:{},busy:false,nodes:[],map:{pop:'rock',worship:'funk'},pulse:{2:'country',3:'valsa',4:'rock',6:'balada'}};
 function drPrep(){if(DR.busy||!ac||!window.DRUMS)return;DR.busy=true;const sr=ac.sampleRate;Object.keys(DRUMS).forEach(rid=>{DR.L[rid]=[];DRUMS[rid].forEach(L=>{const bin=atob(L.a),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
  ac.decodeAudioData(u.buffer).then(b=>{const d=b.getChannelData(0),lim=Math.min(d.length,Math.round(.19*b.sampleRate));let mi=0,mv=0;for(let i=0;i<lim;i++){const v=Math.abs(d[i]);if(v>mv){mv=v;mi=i}}
   const c0=mi/b.sampleRate+.1+L.pre,Ps=60/L.bpm,T=L.beats*L.bars,on=L.on.filter((o,i)=>o===0||(o*Ps>.03&&(T-o)*Ps>.03));DR.L[rid].push({bpm:L.bpm,beats:L.beats,bars:L.bars,on,buf:b,c0});DR.L[rid].sort((x,y)=>x.bpm-y.bpm)}).catch(()=>{})})})}
@@ -2737,8 +2741,8 @@ window.TRILHAS=[
  {id:'sus',cat:'Acordes',t:'Acordes Suspensos',d:'sus2 e sus4, e como resolver no acorde maior.',g:'sus4',tab:'acordes',p:'Acordes Suspensos'},
  {id:'pest',cat:'Pestanas',t:'Pestanas',d:'Formas móveis com pestana pelo braço, na forma de Mi e de Lá.',g:'I',tab:'pestanas'},
  {id:'rock',cat:'Ritmos',t:'Rock',d:'Batida firme em colcheias, com acentos.',g:'↓↓',tab:'ritmos',r:'rock'},
- {id:'funk',cat:'Ritmos',t:'Funk',d:'Semicolcheias e abafado para o groove.',g:'↓x',tab:'ritmos',r:'funk'},
- {id:'fox',cat:'Ritmos',t:'Worship',d:'Batidas alternadas ↓↑ em todo o compasso.',g:'↓↑↓↑',tab:'ritmos',r:'fox'},
+ {id:'worship',cat:'Ritmos',t:'Worship',d:'Semicolcheias com a mão sempre em movimento.',g:'↓↓↑',tab:'ritmos',r:'worship'},{id:'funk',cat:'Ritmos',t:'Funk',d:'Batidas ↓↑ nos 4 tempos, som seco e percussivo.',g:'↓↑',tab:'ritmos',r:'funk'},
+ {id:'fox',cat:'Ritmos',t:'Fox',d:'Batidas alternadas ↓↑ em todo o compasso.',g:'↓↑↓↑',tab:'ritmos',r:'fox'},
  {id:'reggae',cat:'Ritmos',t:'Reggae',d:'A batida no contratempo, característica do reggae.',g:'·↑',tab:'ritmos',r:'reggae'},
  {id:'balada',cat:'Ritmos',t:'Balada',d:'Ritmo em 6/8 para baladas e músicas lentas.',g:'6/8',tab:'ritmos',r:'balada'},
  {id:'baiao',cat:'Ritmos',t:'Baião',d:'O ritmo nordestino com baixo e batida sincopados.',g:'T ↓',tab:'ritmos',r:'baiao'},
@@ -3250,7 +3254,7 @@ function fxPick(rid,n,t){const r0=rid==='pop'?'rock':rid,L=[fxGrid(rid,n,0)].con
   if(lastEl)lastEl.classList.remove('cnton');if(!el)return;void el.offsetWidth;el.classList.add('cnton');lastEl=el}
  requestAnimationFrame(loop)})();
 /* Exemplos no YouTube por ritmo (item 4): músicas do Repertório (apostila primeiro, depois Iniciante); YTEX[rid] = [{t,a,url}] fixa vídeos escolhidos pelo professor */
-const YTEX={arrocha:[{t:'Infiel',a:'Marília Mendonça'},{t:'Na Hora da Raiva',a:'Henrique & Juliano'},{t:'Porque Homem Não Chora',a:'Pablo'}],fox:[{t:'Não Mais Escravos',a:'Fernandinho'},{t:'Para Sempre (Forever)',a:'Kari Jobe'},{t:'Lugar Secreto',a:'Gabriela Rocha'}],balada:[{t:'Ele é Exaltado',a:''},{t:'Pós',a:'Felipe Rodrigues'},{t:'Ousado Amor',a:'Isaías Saad'}],pop:[null,{t:'As It Was',a:'Harry Styles'},{t:'A Vida É Boa com Você',a:'Bryan Behr'}],rock:[null,null,{t:'Vou Deixar',a:'Skank'}]};/* null = escolha automática */
+const YTEX={arrocha:[{t:'Infiel',a:'Marília Mendonça'},{t:'Na Hora da Raiva',a:'Henrique & Juliano'},{t:'Porque Homem Não Chora',a:'Pablo'}],fox:[{t:'Deus e Eu no Sertão',a:'Victor & Leo'},{t:'As It Was',a:'Harry Styles'},{t:'A Vida É Boa com Você',a:'Bryan Behr'}],worship:[{t:'Não Mais Escravos',a:'Fernandinho'},{t:'Para Sempre (Forever)',a:'Kari Jobe'},{t:'Lugar Secreto',a:'Gabriela Rocha'}],balada:[{t:'Ele é Exaltado',a:''},{t:'Pós',a:'Felipe Rodrigues'},{t:'Ousado Amor',a:'Isaías Saad'}],pop:[null,{t:'As It Was',a:'Harry Styles'},{t:'A Vida É Boa com Você',a:'Bryan Behr'}],rock:[null,null,{t:'Vou Deixar',a:'Skank'}]};/* null = escolha automática */
 const YTX={fox:[{t:'Dias Melhores',a:'Jota Quest'}],reggae:[{t:'O Nosso Santo Bateu',a:'Matheus & Kauan'}]};/* exemplos do YouTube a mais, depois dos áudios da Apreciação */
 (function(){const YI='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="#e0262b"/><path d="M10 9.2v5.6l4.8-2.8z" fill="#fff"/></svg>';
  const yq=m=>'https://www.youtube.com/results?search_query='+encodeURIComponent((m.t.replace(/\s*\((vers[aã]o\s*\d+|facilitado)\)\s*/i,' ')+' '+(m.a&&!/Tradicional|Folclore/.test(m.a)?m.a:'')).replace(/\s+/g,' ').trim());
