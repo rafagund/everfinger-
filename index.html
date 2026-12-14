@@ -154,6 +154,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .lvrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-left:3px solid var(--lc);border-radius:12px;text-align:left}
 .lvn{font-weight:700;color:var(--lc)}.lvv{color:var(--mut);font-size:14px;white-space:nowrap}.lvv b{color:var(--ink);font-size:20px;margin-right:2px}
 .lvrow .btn{grid-column:1/-1;min-height:40px}
+.lvrow .lvy{grid-column:1/-1;color:var(--mut);font-size:13px;margin-top:-4px}.lvrow .lvy b{color:var(--ink)}
+.lvrow .lvbt{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.lvrow .lvbt .btn{padding:0 10px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 </head>
@@ -201,9 +203,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <span class="rib">Para quem quer Aprender</span>
       <div><div class="who">Aluno</div><h3>Everfinger por nível</h3></div>
       <div class="lvp">
-        <div class="lvrow" style="--lc:#6fdc8c"><span class="lvn">Iniciante</span><span class="lvv"><b>R$ 47,00</b>/mês</span><a class="btn pri" href="#checkout-iniciante">Assinar</a></div>
-        <div class="lvrow" style="--lc:#f5c542"><span class="lvn">Intermediário</span><span class="lvv"><b>R$ 57,00</b>/mês</span><a class="btn pri" href="#checkout-intermediario">Assinar</a></div>
-        <div class="lvrow" style="--lc:#e8606a"><span class="lvn">Avançado</span><span class="lvv"><b>R$ 67,00</b>/mês</span><a class="btn pri" href="#checkout-avancado">Assinar</a></div>
+        <div class="lvrow" style="--lc:#6fdc8c"><span class="lvn">Iniciante</span><span class="lvv"><b>R$ 47,00</b>/mês</span><span class="lvy">ou <b>R$ 470</b> no plano anual (2 meses grátis)</span><span class="lvbt"><a class="btn pri" href="#checkout-iniciante">Assinar mensal</a><a class="btn ghost" href="#checkout-iniciante-anual">Assinar anual</a></span></div>
+        <div class="lvrow" style="--lc:#f5c542"><span class="lvn">Intermediário</span><span class="lvv"><b>R$ 57,00</b>/mês</span><span class="lvy">ou <b>R$ 570</b> no plano anual (2 meses grátis)</span><span class="lvbt"><a class="btn pri" href="#checkout-intermediario">Assinar mensal</a><a class="btn ghost" href="#checkout-intermediario-anual">Assinar anual</a></span></div>
+        <div class="lvrow" style="--lc:#e8606a"><span class="lvn">Avançado</span><span class="lvv"><b>R$ 67,00</b>/mês</span><span class="lvy">ou <b>R$ 670</b> no plano anual (2 meses grátis)</span><span class="lvbt"><a class="btn pri" href="#checkout-avancado">Assinar mensal</a><a class="btn ghost" href="#checkout-avancado-anual">Assinar anual</a></span></div>
       </div>
       <ul><li>Acesso ao conteúdo do nível que você assinar</li><li>Materiais pensados para o seu nível</li><li>Teste de nivelamento para começar no ponto certo</li><li>Prática guiada com áudio, ritmos e bateria</li><li>Repertório adequado ao seu nível, em todos os níveis</li><li>Bônus: e-book Guia do Método</li></ul>
     </article>
