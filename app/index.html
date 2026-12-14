@@ -1268,18 +1268,19 @@ section.view>.head .hdesc{margin-left:auto;margin-right:auto}
 </section>
 
 <section class="view" id="v-inicio" hidden>
-<div class="hm-two"><div class="hm-left">
+<div class="hm-two qtg"><div class="hm-left">
 <div class="hm-hero">
-<div class="panel hm-text"><i class="hm-line"></i><h1>Rafael Fagundes</h1><div class="hm-role">Violão <i></i> Piano/Teclado <i></i> Educação Musical</div>
-<div class="hm-actions"><a class="hbtn pri" href="https://calendar.app.google/wFCp58vA7gLWtfPu7" target="_blank" rel="noopener">Agendar uma consultoria</a></div>
+<div class="panel hm-text"><i class="hm-line"></i><h1>Rafael Fagundes</h1><div class="hm-role">Professor de violão e criador do Everfinger</div>
+<p class="qtg-p">Criei o Everfinger com o que aprendi em mais de 12 anos ensinando violão em escolas, igrejas e aulas particulares. As trilhas seguem a ordem em que vejo os alunos evoluírem de verdade: do primeiro acorde ao repertório, no seu ritmo.</p>
+<div class="qtg-sel"><span><b>12+ anos</b> ensinando violão</span><span><b>UFG</b> Licenciado em Educação Musical</span><span><b>SBPC/GO</b> premiado em 2018 e 2019</span></div>
 </div>
 </div>
-<div class="panel hm-exp"><h2>Experiência Profissional e Acadêmica</h2><div class="tline">
+<details class="qtg-cv"><summary>Ver currículo completo</summary><div class="tline">
 <div><h3>Ensino Regular</h3><p>Mais de 12 anos trabalho com o Ensino Musical com o foco em Educação Musical e Ensino do Instrumento.</p></div>
 <div><h3>Escola de Música</h3><p>Mais de 12 anos ensinando instrumento em escolas, alunos particulares e igrejas.</p></div>
 <div><h3>Formação Acadêmica</h3><p>Licenciado em Educação Musical (UFG). Bacharelando em Violão Clássico - em curso.</p></div>
 <div><h3>Pesquisa e Pós-Graduação</h3><p>Aprimorando nos campos de Musicologia e Educação Musical, sendo premiado por dois anos seguidos no Prêmio de Popularização da Ciência - SBPC/GO 2018 e 2019 e Applicant Students para o PhD na FSU - Florida/USA.</p></div>
-</div></div>
+</div></details>
 </div>
 <div class="hm-photo" role="img" aria-label="Rafael Fagundes tocando violão clássico"></div>
 </div>
@@ -2339,7 +2340,7 @@ hx.innerHTML='<div class="head"><div style="display:grid;gap:10px"><div class="e
 vi.prepend(hx);
 {const sc=[...hx.querySelectorAll('.hx-sec')].find(x=>(x.querySelector('h3')||{}).textContent==='Seções do curso');const h0=hx.querySelector('.head');if(sc&&h0)h0.after(sc)}
 const prof=vi.querySelector('.hm-two');if(prof){const w=document.createElement('section');w.className='hx-sec hx-prof';w.innerHTML='<div class="hx-h"><div><h3>Seu professor</h3></div></div>';w.appendChild(prof);hx.appendChild(w)}
-[...hx.querySelectorAll(':scope > .hx-sec')].forEach(x=>{const h=x.querySelector('.hx-h h3');if(!h)return;if(h.textContent==='Seções do curso')h.textContent='TRILHAS DO CURSO';else if(h.textContent==='Seu professor')h.textContent='SOBRE O PROFESSOR';else x.remove()});
+[...hx.querySelectorAll(':scope > .hx-sec')].forEach(x=>{const h=x.querySelector('.hx-h h3');if(!h)return;if(h.textContent==='Seções do curso')h.textContent='TRILHAS DO CURSO';else if(h.textContent==='Seu professor')h.textContent='QUEM TE GUIA';/* Rafael 14/12: ligado ao método, sem consultoria */else x.remove()});
 hx.addEventListener('click',e=>{const s=e.target.closest('.shape[data-g]');if(s){const o=$('#v-acordes .shape[data-g="'+s.dataset.g+'"][data-i="'+s.dataset.i+'"]');if(o)o.click();return}
  const g=e.target.closest('[data-go]');if(g){subOpen=true;tab(g.dataset.go);window.scrollTo(0,0);return}
  const r=e.target.closest('[data-r]');if(r){subOpen=true;tab('ritmos');select(r.dataset.r);window.scrollTo(0,0);return}
@@ -3719,5 +3720,19 @@ html[data-vt=arpejo] #v-ritmos .panel.sub:has(.vapr){padding-top:clamp(0px,.8vh,
 html[data-vt=arpejo] #v-ritmos .vapr .drop{padding-top:clamp(8px,1.4vh,22px)!important;padding-bottom:clamp(8px,1.4vh,22px)!important}
 html[data-vt=arpejo] #v-ritmos .vapr .matrow{margin-top:8px!important}
 html[data-vt=arpejo] #v-ritmos .aprc .arow{padding-top:clamp(5px,.9vh,10px)!important;padding-bottom:clamp(5px,.9vh,10px)!important}}
+</style>
+<style id="qtg">/* Quem te guia (Rafael 14/12) */
+.hm-two.qtg{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start}
+.qtg .hm-photo{min-height:0;height:auto;aspect-ratio:4/5;max-height:420px}
+.qtg .hm-role{font-size:clamp(15px,1.4vw,18px);color:var(--muted)}
+.qtg-p{margin:14px 0 0;line-height:1.65;font-size:clamp(15px,1.3vw,17px);max-width:60ch}
+.qtg-sel{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.qtg-sel span{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;color:var(--muted)}
+.qtg-sel b{color:var(--fg,#f2f2f2);font-weight:600;margin-right:4px}
+.qtg-cv{margin-top:20px}.qtg-cv summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--muted);list-style:none;display:inline-flex;align-items:center;gap:8px}
+.qtg-cv summary::-webkit-details-marker{display:none}.qtg-cv summary::after{content:"";width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.qtg-cv[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+.qtg-cv .tline{margin-top:18px}
+@media (max-width:760px){.hm-two.qtg{grid-template-columns:minmax(0,1fr)}.qtg .hm-photo{aspect-ratio:auto;height:360px;max-height:none;width:100%}}
 </style>
 </body></html>
