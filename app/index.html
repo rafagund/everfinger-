@@ -966,6 +966,9 @@ main select.tb-bv,.study select.tb-bv{background:none!important;border:0!importa
 
 /* menus de escolha: mesma identidade do menu de Estilo */
 .tbmenu.tbm-grid{min-width:0}
+/* Toque no Pulso (só o acorde, no tempo forte) fica sempre visível no topo do menu Estilo (Rafael 14/12) */
+.tbmenu button.tbm-pin{position:sticky;top:-6px;z-index:1;background:#111;box-shadow:0 1px 0 rgba(255,255,255,.14);margin:-6px -6px 4px;padding:13px 20px;border-radius:12px 12px 0 0}
+.tbmenu button.tbm-pin[aria-checked=true]{background:#2a261f}
 .tbmenu.tbm-grid button{text-align:center;padding:9px 12px;font-variant-numeric:tabular-nums}
 .tbmenu.tbm-grid button[aria-checked=true]::after{content:''}
 .tbmenu.tbm-grid button[aria-checked=true]{box-shadow:inset 0 0 0 1px rgba(236,220,188,.5)}
@@ -2198,7 +2201,7 @@ function tbHTML(){return '<div class="tbar"><button class="tb-c tb-sty" aria-lab
 function tbMenuClose(){const m=document.getElementById('tbmenu');if(m)m.remove();document.removeEventListener('pointerdown',tbMenuOut,true);window.removeEventListener('scroll',tbMenuScroll,true);window.removeEventListener('resize',tbMenuClose)}
 function tbMenuOut(e){const m=document.getElementById('tbmenu');if(m&&!m.contains(e.target)&&!e.target.closest('.tb-sty,.ui-pick'))tbMenuClose()}
 function tbMenu(btn,names,cur,pick,cols){if(document.getElementById('tbmenu')){tbMenuClose();return}const m=document.createElement('div');m.id='tbmenu';m.className='tbmenu'+(cols?' tbm-grid':'');if(cols)m.style.gridTemplateColumns='repeat('+cols+',minmax(0,1fr))';m.setAttribute('role','menu');
-m.innerHTML=names.map((n,i)=>'<button role="menuitemradio" aria-checked="'+(i===cur)+'" data-i="'+i+'">'+esc(niceName(n))+'</button>').join('');document.body.appendChild(m);
+m.innerHTML=names.map((n,i)=>'<button role="menuitemradio" aria-checked="'+(i===cur)+'" data-i="'+i+'"'+(i===0&&n==='Toque no Pulso'?' class="tbm-pin"':'')+'>'+esc(niceName(n))+'</button>').join('');document.body.appendChild(m);
 const r=btn.getBoundingClientRect(),mw=m.offsetWidth,mh=m.offsetHeight;let x=Math.max(8,Math.min(innerWidth-mw-8,r.left+r.width/2-mw/2)),y=r.bottom+6;if(y+mh>innerHeight-8)y=Math.max(8,r.top-mh-6);m.style.left=x+'px';m.style.top=y+'px';const ck=m.querySelector('[aria-checked=true]');if(ck&&m.scrollHeight>m.clientHeight)m.scrollTop=ck.offsetTop-m.clientHeight/2+ck.offsetHeight/2;
 m.onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;tbMenuClose();pick(+b.dataset.i)};
 setTimeout(()=>{document.addEventListener('pointerdown',tbMenuOut,true);window.addEventListener('scroll',tbMenuScroll,true);window.addEventListener('resize',tbMenuClose)},0)}
