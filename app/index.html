@@ -1703,7 +1703,7 @@ async function loadStatic(){try{const r=await fetch('videos.json',{cache:'no-cac
 /* ---------- site próprio (everfinger.com.br): mesmo banco do app ----------
    dados.json = cópia do banco do app (músicas, ritmos editados, links) gerada a cada publicação.
    Conta do professor (ADM) edita como no app; as edições ficam neste navegador (rv_sdb). */
-const ADM='everfinger@noteyou.com.br';
+const ADM='admin@everfinger.com.br';
 function siteDb(){loadStatic();
  /* Banco compartilhado: Firestore do projeto everfinger-2674a (todos leem logados; só a conta ADM grava).
     Sem Firestore ativo, usa dados.json + edições neste navegador (rv_sdb). */
