@@ -1468,6 +1468,8 @@ tip:'p = polegar na corda do baixo (6ª, 5ª ou 4ª, conforme o acorde), i = 3ª
 songs:['Tocando em Frente','Flor e o Beija-Flor','Meu Abrigo'],
 bases:[['Balada 60 BPM','1Yvih0FW95NY3asWpy9RKORe9YhsqWjNF'],['Balada 70 BPM','1-pKbou_vbxlnyFOryCLc9f7WRwtGJ28v']]}
 ];
+/* Ritmos em ordem de nível: Iniciante, Intermediário, Avançado (Rafael 14/12) */
+(()=>{const O=['country','valsa','guarania','worship','fox','baiao','rock','funk','reggae','balada','vanera','arrocha','bossa','samba'],k=r=>{const j=O.indexOf(r.id);return j<0?1e3:j};const S=R.map((r,i)=>[r,i]).sort((a,b)=>(k(a[0])-k(b[0]))||(a[1]-b[1])).map(x=>x[0]);R.length=0;S.forEach(r=>R.push(r))})();
 const LV={i:'INICIANTE',m:'INTERMEDIÁRIO',a:'AVANÇADO'};
 const FINGER=new Set(['p','i','m','a','T','F','B']);
 const OK=new Set(['-','D','U','x','o','p','i','m','a','T','F','B']);
