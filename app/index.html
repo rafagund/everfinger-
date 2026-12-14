@@ -3807,4 +3807,16 @@ html[data-ui=light] .inibrand .ibic{filter:invert(1) hue-rotate(180deg)!importan
 </script>
 <style id="acsug">.acsug{margin-top:18px;background:var(--card)}.acsug .arow{text-decoration:none;color:inherit}.acsug .ai{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%}.acsug .ai svg{width:16px;height:16px}.acsug .at{min-width:0}.acsug .at small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(min-width:1050px){.acgrid:has(>.acsug)>.acmain{grid-row:1/span 2}.acgrid>.acsug{grid-column:2;margin-top:0;align-self:start}}</style>
+<script>
+/* Botão Voltar no canto superior esquerdo (Rafael 14/12): volta à seção anterior; sem histórico, vai ao Início. */
+(()=>{const H=[];let cur=document.documentElement.dataset.vt||null,back=false;const de=document.documentElement;
+ new MutationObserver(()=>{const t=de.dataset.vt||null;if(t===cur)return;if(!back&&cur){H.push(cur);if(H.length>40)H.shift()}back=false;cur=t;pos()}).observe(de,{attributes:true,attributeFilter:['data-vt']});
+ const b=document.createElement('button');b.type='button';b.className='rvback';b.setAttribute('aria-label','Voltar');b.title='Voltar';
+ b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
+ document.body.appendChild(b);
+ b.onclick=()=>{let t=H.pop();while(t&&t===cur)t=H.pop();back=true;(window.tab||tab)(t||'inicio')};
+ function pos(){const m=document.querySelector('main.content');const t=de.dataset.vt||'inicio';b.hidden=t==='inicio';if(!m)return;const r=m.getBoundingClientRect(),tb=document.querySelector('.topbar');let top=17;if(tb&&!tb.classList.contains('tbhide')){const q=tb.getBoundingClientRect();if(q.bottom>0)top=Math.max(17,q.bottom+10)}b.style.left=(r.left+6)+'px';b.style.top=top+'px'}
+ addEventListener('scroll',()=>requestAnimationFrame(pos),{passive:true});addEventListener('resize',pos);setInterval(pos,600);pos()})();
+</script>
+<style id="rvback">.rvback{position:fixed;z-index:29;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;padding:0;cursor:pointer;background:var(--card,#161616);color:var(--fg,#f2f2f2);border:1px solid var(--line,rgba(255,255,255,.14));box-shadow:0 6px 18px rgba(0,0,0,.35);transition:top .25s ease}.rvback:hover{border-color:#5a5a5a}.rvback svg{width:18px;height:18px}.rvback[hidden]{display:none}</style>
 </body></html>
