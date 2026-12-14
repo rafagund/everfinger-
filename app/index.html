@@ -3790,4 +3790,21 @@ html[data-ui=light] .inibrand .ibic{filter:invert(1) hue-rotate(180deg)!importan
 #v-inicio .mmsvg{zoom:calc(1 / var(--iz,1))}#v-inicio .qtg .hm-photo{margin-top:0!important;aspect-ratio:auto;height:auto;min-height:0;max-height:none;align-self:stretch;background-size:cover;background-position:center 30%}
 }
 </style>
+<script>
+/* Sugestões de músicas abaixo do vídeo das listas de acordes (Rafael 14/12): só músicas com os acordes da lista (e das anteriores); abrem no Chordify. */
+(()=>{const SUG={
+ 'ac-l1':[{t:'Trem Bala',a:'Ana Vilela',c:'A · D · E'},{t:'Wild Thing',a:'The Troggs',c:'A · D · E'},{t:'A Horse with No Name',a:'America',c:'Em · D'}],
+ 'ac-l2':[{t:'Let It Be',a:'The Beatles',c:'C · G · Am · F'},{t:"Knockin' on Heaven's Door",a:'Bob Dylan',c:'G · D · Am · C'},{t:'La Bamba',a:'Ritchie Valens',c:'C · F · G'},{t:'Brown Eyed Girl',a:'Van Morrison',c:'G · C · D · Em'}],
+ 'ac-l3':[{t:'Imagine',a:'John Lennon',c:'C · F · Am · Dm · G · E7'},{t:'Hallelujah',a:'Jeff Buckley',c:'C · Am · F · G · E7'},{t:"Ain't No Sunshine",a:'Bill Withers',c:'Am · Em · G · Dm'}],
+ 'ac-9':null,'ac-sus':null};
+ const NI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>';
+ const e=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const url=m=>'https://chordify.net/search/'+encodeURIComponent(m.t+' '+m.a);
+ document.querySelectorAll('.acp .acvid .video[data-vslot]').forEach(v=>{const k=v.dataset.vslot;if(!(k in SUG))return;const av=v.closest('.acvid');if(av.nextElementSibling&&av.nextElementSibling.classList.contains('acsug'))return;
+  const L=SUG[k],a=document.createElement('aside');a.className='aprc acsug';a.setAttribute('aria-label','Sugestões de músicas');
+  a.innerHTML='<div class="aph">Sugestões de músicas</div>'+(L?L.map(m=>'<a class="arow asug" href="'+e(url(m))+'" target="_blank" rel="noopener" title="Abrir no Chordify"><span class="ai">'+NI+'</span><span class="at"><b>'+e(m.t)+'</b><small>'+e(m.a)+' · '+e(m.c)+'</small></span></a>').join(''):[1,2,3].map(i=>'<span class="arow aoff"><span class="ai">'+NI+'</span><span class="at"><b>Música '+i+'</b><small>Em breve</small></span></span>').join(''));
+  av.after(a)})})();
+</script>
+<style id="acsug">.acsug{margin-top:18px;background:var(--card)}.acsug .arow{text-decoration:none;color:inherit}.acsug .ai{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%}.acsug .ai svg{width:16px;height:16px}.acsug .at{min-width:0}.acsug .at small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(min-width:1050px){.acgrid:has(>.acsug)>.acmain{grid-row:1/span 2}.acgrid>.acsug{grid-column:2;margin-top:0;align-self:start}}</style>
 </body></html>
