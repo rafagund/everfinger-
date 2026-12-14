@@ -1420,8 +1420,8 @@ bases:[['80 BPM','1dr4jQ0wqRVQ1xigDBXa4Us_AqR7KpCad'],['100 BPM','1Fc78iGy_c7G75
 tip:'Worship: mão em semicolcheias constantes (↓↑↓↑ em cada tempo), mesmo nas pausas; só toque nas setas. Mantenha o som aberto e cheio.',
 songs:['Não Mais Escravos','Para Sempre','Lugar Secreto'],
 bases:[['75 BPM','1X9WBwm5tHPoXV-EMUiEBsMUMev79jvld'],['85 BPM','1kXxQDGcjYDtx34hW8BvwSFmZH3Q_NNuP'],['95 BPM','16ArD3qCaC3-DgkXTyqim4VDuYtRWSyHv'],['100 BPM','184IKxnIGNoyiU8FvzKBjhYaI2-Cacr1w'],['Pasta','F:1m-jXuYznhY-lmDpyOaI0iaqOqkeh44Gn']]},
-{id:'funk',name:'FUNK',lvl:'a',beats:4,bars:1,sub:2,bpm:90,p:'D U D U D U D U',sil:Array(8).fill(''),
-tip:'Funk: ↓↑ em cada um dos 4 tempos, mão sempre em movimento. Solte a pressão da mão esquerda entre os golpes para o som seco e percussivo.',
+{id:'funk',name:'FUNK',lvl:'a',beats:4,bars:1,sub:4,bpm:90,p:'D U D U D U D U D U D U D U D U',sil:Array(16).fill(''),
+tip:'Funk: semicolcheias ↓↑↓↑ em cada tempo, mão sempre em movimento. Solte a pressão da mão esquerda entre os golpes para o som seco e percussivo.',
 songs:['Superstition','Get Lucky','Le Freak'],
 bases:[['75 BPM','1X9WBwm5tHPoXV-EMUiEBsMUMev79jvld'],['85 BPM','1kXxQDGcjYDtx34hW8BvwSFmZH3Q_NNuP'],['95 BPM','16ArD3qCaC3-DgkXTyqim4VDuYtRWSyHv'],['100 BPM','184IKxnIGNoyiU8FvzKBjhYaI2-Cacr1w'],['Pasta','F:1m-jXuYznhY-lmDpyOaI0iaqOqkeh44Gn']]},
 {id:'fox',name:'FOX',lvl:'i',beats:4,bars:1,sub:2,bpm:90,p:'D U D U D U D U',sil:['','','','','','','',''],
@@ -2742,7 +2742,7 @@ window.TRILHAS=[
  {id:'sus',cat:'Acordes',t:'Acordes Suspensos',d:'sus2 e sus4, e como resolver no acorde maior.',g:'sus4',tab:'acordes',p:'Acordes Suspensos'},
  {id:'pest',cat:'Pestanas',t:'Pestanas',d:'Formas móveis com pestana pelo braço, na forma de Mi e de Lá.',g:'I',tab:'pestanas'},
  {id:'rock',cat:'Ritmos',t:'Rock',d:'Batida firme em colcheias, com acentos.',g:'↓↓',tab:'ritmos',r:'rock'},
- {id:'worship',cat:'Ritmos',t:'Worship',d:'Semicolcheias com a mão sempre em movimento.',g:'↓↓↑',tab:'ritmos',r:'worship'},{id:'funk',cat:'Ritmos',t:'Funk',d:'Batidas ↓↑ nos 4 tempos, som seco e percussivo.',g:'↓↑',tab:'ritmos',r:'funk'},
+ {id:'worship',cat:'Ritmos',t:'Worship',d:'Semicolcheias com a mão sempre em movimento.',g:'↓↓↑',tab:'ritmos',r:'worship'},{id:'funk',cat:'Ritmos',t:'Funk',d:'Semicolcheias ↓↑ nos 4 tempos, som seco e percussivo.',g:'↓↑',tab:'ritmos',r:'funk'},
  {id:'fox',cat:'Ritmos',t:'Fox',d:'Batidas alternadas ↓↑ em todo o compasso.',g:'↓↑↓↑',tab:'ritmos',r:'fox'},
  {id:'reggae',cat:'Ritmos',t:'Reggae',d:'A batida no contratempo, característica do reggae.',g:'·↑',tab:'ritmos',r:'reggae'},
  {id:'balada',cat:'Ritmos',t:'Balada',d:'Ritmo em 6/8 para baladas e músicas lentas.',g:'6/8',tab:'ritmos',r:'balada'},
@@ -3271,9 +3271,9 @@ const YTX={fox:[{t:'Dias Melhores',a:'Jota Quest'}],reggae:[{t:'O Nosso Santo Ba
  document.addEventListener('click',e=>{if(e.target.closest('#mpick .chip,.tabs [data-tab=ritmos]'))setTimeout(go,60)})})();
 /* Letra de apoio (Rafael, item 5): sílabas embaixo do quadro das setas, fora dele, só com o botão Letra armado; a sílaba da vez acende no andamento */
 /* LETRA[rid] ou LETRA['rid@n'] para o áudio fix-rid-n.mp3 (Baião tem Letra 1 = @2 e Letra 2 = @3) */
-const LETRA={rock:['Bom','xi','Bom','xi','Bom','Bom'],reggae:['Ca-','ra-','me-','lo','A-','ma-','re-','lo'],'baiao@2':['Me-','ni-','na'],guarania:['To','co','vi-','o-','lão'],valsa:['Pão','quem','quer'],country:['Pin-','gue','Pon-','gue'],funk:['ba','ta','tinh','ha','cho','co','la','te'],fox:['Vem','co-','mi-','go','meu','a-','mi-','go'],balada:['E-','u','tô','co','vi-','o-','lão','lão','lão','lão','lão','lão']};
+const LETRA={rock:['Bom','xi','Bom','xi','Bom','Bom'],reggae:['Ca-','ra-','me-','lo','A-','ma-','re-','lo'],'baiao@2':['Me-','ni-','na'],guarania:['To','co','vi-','o-','lão'],valsa:['Pão','quem','quer'],country:['Pin-','gue','Pon-','gue'],funk:['ba','ta','tinh','ha','cho','co','la','te','ba','ta','tinh','ha','cho','co','la','te'],fox:['Vem','co-','mi-','go','meu','a-','mi-','go'],balada:['E-','u','tô','co','vi-','o-','lão','lão','lão','lão','lão','lão']};
 /* LTT[rid]: onde cada sílaba cai no áudio da Letra, em semicolcheias desde o 1 (medido na gravação). Funk: BA TA no 1, TINH no 2, HA no e do 2, CHO CO no 3, LA no 4, TE no e do 4 (13/12) */
-const LTT={funk:[0,1,4,6,8,9,12,14],/* Fox: voz em swing, sílaba do contratempo atrasada (medido) */fox:[0,2.8,4,6.8,8,10.5,12,14.5]};
+const LTT={/* Fox: voz em swing, sílaba do contratempo atrasada (medido) */fox:[0,2.8,4,6.8,8,10.5,12,14.5]};
 (function(){const el=document.createElement('div');el.id='ltrow';el.className='ltrow';el.hidden=true;let key='',lastI=-2;
  function build(r,n){const L=LETRA[r.id+'@'+n]||LETRA[r.id],toks=(r.p||'').trim().split(/\s+/);key=r.id+'|'+r.p+'|'+n;lastI=-2;
   if(!L){el.innerHTML='<span class="ltsoon">Letra de apoio em breve</span>';el.classList.add('soon');return}
