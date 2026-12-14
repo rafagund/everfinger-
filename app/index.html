@@ -1664,7 +1664,7 @@ const CYC_S=['-','D','D>','U','U>','x','x>','T'],CYC_F=['-','p','p>','i','m','a'
 $('#bar').addEventListener('click',e=>{if(editing||playing)return;const b=e.target.closest('.slot');if(!b)return;const t=cur.pat[+b.dataset.i];if(!t||t.s==='-')return;audio();ac.resume();hit(ac.currentTime+.02,t);b.classList.remove('tap');void b.offsetWidth;b.classList.add('tap')});
 $('#bar').addEventListener('click',e=>{if(!editing)return;const b=e.target.closest('.slot');if(!b)return;const i=+b.dataset.i,t=cur.pat[i];
 const fing=cur.pat.some(x=>FINGER.has(x.s)&&x.s!=='T');const cyc=fing?CYC_F:CYC_S;const k=cyc.indexOf(t.s+(t.a?'>':''));const n=cyc[(k+1)%cyc.length];cur.pat[i]={s:n.replace('>',''),a:n.includes('>')};renderBar();saveLater()});
-let saveT=0;function saveLater(){clearTimeout(saveT);$('#estatus').textContent='Salvando…';saveT=setTimeout(async()=>{try{await db.doc('patterns/'+cur.id).set({p:toStr(cur.pat)});custom[cur.id]=1;$('#estatus').textContent=window.claude?'Batida salva. Seus alunos já veem a versão nova.':'Batida salva neste navegador.'}catch(e){$('#estatus').textContent='Não consegui salvar ('+esc(e&&e.code||'erro')+').'}},700)}
+let saveT=0;function saveLater(){clearTimeout(saveT);$('#estatus').textContent='Salvando…';saveT=setTimeout(async()=>{try{await db.doc('patterns/'+cur.id).set({p:toStr(cur.pat)});custom[cur.id]=1;$('#estatus').textContent=window.claude?'Batida salva. Seus alunos já veem a versão nova.':(window.rvSiteDb&&rvSiteDb.status()==='firestore'?'Batida salva. Seus alunos já veem a versão nova.':'Batida salva neste navegador.')}catch(e){$('#estatus').textContent='Não consegui salvar ('+esc(e&&e.code||'erro')+').'}},700)}
 $('#bedit').onclick=e=>{editing=!editing;e.currentTarget.setAttribute('aria-pressed',editing);$('#breset').hidden=!(editing||custom[cur.id]);$('#estatus').textContent=editing?'Toque em cada tempo para trocar o símbolo.':'';renderBar()};
 $('#breset').onclick=async()=>{cur.pat=parse(cur.orig);delete custom[cur.id];renderBar();try{await db.doc('patterns/'+cur.id).delete();$('#estatus').textContent='Batida original restaurada.'}catch(e){}};
 
@@ -1705,21 +1705,36 @@ async function loadStatic(){try{const r=await fetch('videos.json',{cache:'no-cac
    Conta do professor (ADM) edita como no app; as edições ficam neste navegador (rv_sdb). */
 const ADM='everfinger@noteyou.com.br';
 function siteDb(){loadStatic();
- const K='rv_sdb',L={};let base={},ov={};try{ov=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){ov={}}
- const docs=n=>{const m=Object.assign({},base[n]||{},ov[n]||{});return Object.keys(m).filter(k=>m[k]).map(k=>({id:k,data:()=>m[k]}))};
+ /* Banco compartilhado: Firestore do projeto everfinger-2674a (todos leem logados; só a conta ADM grava).
+    Sem Firestore ativo, usa dados.json + edições neste navegador (rv_sdb). */
+ const K='rv_sdb',L={},CO=['patterns','songs','videos'],FS='https://firestore.googleapis.com/v1/projects/everfinger-2674a/databases/(default)/documents/';
+ let base={},ov={},fs=false;try{ov=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){ov={}}
+ const docs=n=>{const m=Object.assign({},base[n]||{},fs?{}:(ov[n]||{}));return Object.keys(m).filter(k=>m[k]).map(k=>({id:k,data:()=>m[k]}))};
  const fire=n=>(L[n]||[]).forEach(f=>{try{f({docs:docs(n)})}catch(e){}});
- const w=(n,id,v)=>{(ov[n]=ov[n]||{})[id]=v;try{localStorage.setItem(K,JSON.stringify(ov))}catch(e){}fire(n);return Promise.resolve()};
+ const dec=v=>v==null?null:'stringValue' in v?v.stringValue:'integerValue' in v?+v.integerValue:'doubleValue' in v?v.doubleValue:'booleanValue' in v?v.booleanValue:'mapValue' in v?decM((v.mapValue||{}).fields):'arrayValue' in v?((v.arrayValue||{}).values||[]).map(dec):null;
+ const decM=f=>{const o={};for(const k in f||{})o[k]=dec(f[k]);return o};
+ const enc=x=>x===null||x===undefined?{nullValue:null}:typeof x==='string'?{stringValue:x}:typeof x==='boolean'?{booleanValue:x}:typeof x==='number'?(Number.isInteger(x)?{integerValue:String(x)}:{doubleValue:x}):Array.isArray(x)?{arrayValue:{values:x.map(enc)}}:{mapValue:{fields:encM(x)}};
+ const encM=o=>{const f={};for(const k in o)f[k]=enc(o[k]);return f};
+ const tok=async()=>{try{return window.RV_AUTH&&RV_AUTH.token?await RV_AUTH.token():null}catch(e){return null}};
+ const req=async(path,opt)=>{const t=await tok();if(!t)throw new Error('auth');opt=opt||{};opt.headers=Object.assign({'Authorization':'Bearer '+t},opt.headers||{});const r=await fetch(FS+path,opt);if(!r.ok)throw new Error('fs'+r.status);return r.status===204?{}:r.json()};
+ const pull=async n=>{const out={};let pt='';do{const j=await req(n+'?pageSize=300'+(pt?'&pageToken='+encodeURIComponent(pt):''));(j.documents||[]).forEach(d=>{out[d.name.split('/').pop()]=decM(d.fields)});pt=j.nextPageToken||''}while(pt);return out};
+ const sync=async()=>{try{const got={};for(const n of CO)got[n]=await pull(n);
+   if(!fs&&adm()){/* primeira vez: leva para o Firestore o que só existia no dados.json e neste navegador */for(const n of CO){const m=Object.assign({},base[n]||{},ov[n]||{});for(const k in m)if(m[k]&&!got[n][k]){try{await req(n+'/'+encodeURIComponent(k),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:encM(m[k])})});got[n][k]=m[k]}catch(e){}}}}
+   fs=true;base=got;CO.forEach(fire)}catch(e){}};
+ const w=async(n,id,v)=>{if(fs){const pth=n+'/'+encodeURIComponent(id);if(v)await req(pth,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:encM(v)})});else await req(pth,{method:'DELETE'});(base[n]=base[n]||{})[id]=v;fire(n);return}
+  (ov[n]=ov[n]||{})[id]=v;try{localStorage.setItem(K,JSON.stringify(ov))}catch(e){}fire(n)};
  const dref=(n,id)=>({set:v=>w(n,id,JSON.parse(JSON.stringify(v))),delete:()=>w(n,id,null)});
  const d={collection:n=>({doc:id=>dref(n,id),onSnapshot:f=>{(L[n]=L[n]||[]).push(f);f({docs:docs(n)});return()=>{}}}),doc:pth=>{const i=pth.indexOf('/');return dref(pth.slice(0,i),pth.slice(i+1))}};
  const adm=()=>{try{return !!window.RV_AUTH&&RV_AUTH.user()===ADM}catch(e){return false}};
  const chk=()=>{canEdit=adm();const eb=$('#editbtns');if(eb)eb.hidden=!canEdit;document.documentElement.classList.toggle('rvadm',canEdit)};
+ window.rvSiteDb={sync,status:()=>fs?'firestore':'local'};
  fetch('dados.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>{base=j||{};
   for(const n in ov)if(base[n])for(const k in ov[n])if(JSON.stringify(ov[n][k])===JSON.stringify(base[n][k]))delete ov[n][k];
-  db=d;chk();addEventListener('rvauth',chk);addEventListener('load',chk);
+  db=d;chk();addEventListener('rvauth',()=>{chk();sync()});addEventListener('load',chk);
   d.collection('videos').onSnapshot(s=>{s.docs.forEach(x=>{const v=x.data();if(v&&typeof v.url==='string')videos[x.id]=v});renderVideo()});
   d.collection('patterns').onSnapshot(s=>{R.forEach(r=>{if(custom[r.id]&&!s.docs.find(x=>x.id===r.id)){r.pat=parse(r.orig);delete custom[r.id]}});
    s.docs.forEach(x=>{const r=R.find(y=>y.id===x.id),v=x.data();if(r&&v&&typeof v.p==='string'){const p=parse(v.p);if(p.length===r.beats*r.bars*r.sub){if(!(editing&&r===cur))r.pat=p;custom[r.id]=1}}});renderBar();$('#breset').hidden=!(editing||custom[cur.id])});
-  ['songs','videos'].forEach(fire)})}
+  ['songs','videos'].forEach(fire);sync();setInterval(()=>{if(!document.hidden&&!editing)sync()},45000)})}
 /* ---------- capacidades ---------- */
 (async()=>{try{
 const c=window.claude;if(!c||!c.use)return siteDb();
@@ -3566,6 +3581,7 @@ for(const k of ['r','s']){const el=k==='r'?rb:sb;if(el&&now-lt[k]>1.6&&!BQ.some(
    catch(e){return !navigator.onLine||!/TOKEN|USER|INVALID/.test(e.message)}},
   logout(){try{localStorage.removeItem(TK);sessionStorage.removeItem(TK)}catch(e){}location.hash='';location.reload()},
   user(){const d=get();return d&&d.e},
+  _t:'',_x:0,async token(){const d=get();if(!d||!d.r)return null;if(this._t&&Date.now()<this._x)return this._t;const j=await post('https://securetoken.googleapis.com/v1/token?key='+K,'grant_type=refresh_token&refresh_token='+encodeURIComponent(d.r),1);d.r=j.refresh_token||d.r;put(d,!!localStorage.getItem(TK));this._t=j.id_token;this._x=Date.now()+50*60e3;return this._t},
   nivel(){const d=get();return d&&d.n!=null?d.n:null}};
  window.rvLogout=()=>window.RV_AUTH.logout();
 })();
