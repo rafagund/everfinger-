@@ -1661,7 +1661,7 @@ const CYC_S=['-','D','D>','U','U>','x','x>','T'],CYC_F=['-','p','p>','i','m','a'
 $('#bar').addEventListener('click',e=>{if(editing||playing)return;const b=e.target.closest('.slot');if(!b)return;const t=cur.pat[+b.dataset.i];if(!t||t.s==='-')return;audio();ac.resume();hit(ac.currentTime+.02,t);b.classList.remove('tap');void b.offsetWidth;b.classList.add('tap')});
 $('#bar').addEventListener('click',e=>{if(!editing)return;const b=e.target.closest('.slot');if(!b)return;const i=+b.dataset.i,t=cur.pat[i];
 const fing=cur.pat.some(x=>FINGER.has(x.s)&&x.s!=='T');const cyc=fing?CYC_F:CYC_S;const k=cyc.indexOf(t.s+(t.a?'>':''));const n=cyc[(k+1)%cyc.length];cur.pat[i]={s:n.replace('>',''),a:n.includes('>')};renderBar();saveLater()});
-let saveT=0;function saveLater(){clearTimeout(saveT);$('#estatus').textContent='Salvando…';saveT=setTimeout(async()=>{try{await db.doc('patterns/'+cur.id).set({p:toStr(cur.pat)});custom[cur.id]=1;$('#estatus').textContent='Batida salva. Seus alunos já veem a versão nova.'}catch(e){$('#estatus').textContent='Não consegui salvar ('+esc(e&&e.code||'erro')+').'}},700)}
+let saveT=0;function saveLater(){clearTimeout(saveT);$('#estatus').textContent='Salvando…';saveT=setTimeout(async()=>{try{await db.doc('patterns/'+cur.id).set({p:toStr(cur.pat)});custom[cur.id]=1;$('#estatus').textContent=window.claude?'Batida salva. Seus alunos já veem a versão nova.':'Batida salva neste navegador.'}catch(e){$('#estatus').textContent='Não consegui salvar ('+esc(e&&e.code||'erro')+').'}},700)}
 $('#bedit').onclick=e=>{editing=!editing;e.currentTarget.setAttribute('aria-pressed',editing);$('#breset').hidden=!(editing||custom[cur.id]);$('#estatus').textContent=editing?'Toque em cada tempo para trocar o símbolo.':'';renderBar()};
 $('#breset').onclick=async()=>{cur.pat=parse(cur.orig);delete custom[cur.id];renderBar();try{await db.doc('patterns/'+cur.id).delete();$('#estatus').textContent='Batida original restaurada.'}catch(e){}};
 
@@ -1697,9 +1697,29 @@ catch(e){const b2=vidEl(rid),s2=b2&&b2.querySelector('.vstat');if(s2)s2.textCont
 
 /* ---------- vídeos fixos (site próprio): videos.json {"pop":"videos/pop.mp4" ou link do YouTube} ---------- */
 async function loadStatic(){try{const r=await fetch('videos.json',{cache:'no-cache'});if(!r.ok)return;const j=await r.json();for(const k in j){const u=j[k];if(typeof u==='string'&&u&&(/^https:\/\//.test(u)||/^[\w\/.-]+$/.test(u)))videos[k]={url:u}}renderVideo()}catch(e){}}
+/* ---------- site próprio (everfinger.com.br): mesmo banco do app ----------
+   dados.json = cópia do banco do app (músicas, ritmos editados, links) gerada a cada publicação.
+   Conta do professor (ADM) edita como no app; as edições ficam neste navegador (rv_sdb). */
+const ADM='everfinger@noteyou.com.br';
+function siteDb(){loadStatic();
+ const K='rv_sdb',L={};let base={},ov={};try{ov=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){ov={}}
+ const docs=n=>{const m=Object.assign({},base[n]||{},ov[n]||{});return Object.keys(m).filter(k=>m[k]).map(k=>({id:k,data:()=>m[k]}))};
+ const fire=n=>(L[n]||[]).forEach(f=>{try{f({docs:docs(n)})}catch(e){}});
+ const w=(n,id,v)=>{(ov[n]=ov[n]||{})[id]=v;try{localStorage.setItem(K,JSON.stringify(ov))}catch(e){}fire(n);return Promise.resolve()};
+ const dref=(n,id)=>({set:v=>w(n,id,JSON.parse(JSON.stringify(v))),delete:()=>w(n,id,null)});
+ const d={collection:n=>({doc:id=>dref(n,id),onSnapshot:f=>{(L[n]=L[n]||[]).push(f);f({docs:docs(n)});return()=>{}}}),doc:pth=>{const i=pth.indexOf('/');return dref(pth.slice(0,i),pth.slice(i+1))}};
+ const adm=()=>{try{return !!window.RV_AUTH&&RV_AUTH.user()===ADM}catch(e){return false}};
+ const chk=()=>{canEdit=adm();const eb=$('#editbtns');if(eb)eb.hidden=!canEdit;document.documentElement.classList.toggle('rvadm',canEdit)};
+ fetch('dados.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>{base=j||{};
+  for(const n in ov)if(base[n])for(const k in ov[n])if(JSON.stringify(ov[n][k])===JSON.stringify(base[n][k]))delete ov[n][k];
+  db=d;chk();addEventListener('rvauth',chk);addEventListener('load',chk);
+  d.collection('videos').onSnapshot(s=>{s.docs.forEach(x=>{const v=x.data();if(v&&typeof v.url==='string')videos[x.id]=v});renderVideo()});
+  d.collection('patterns').onSnapshot(s=>{R.forEach(r=>{if(custom[r.id]&&!s.docs.find(x=>x.id===r.id)){r.pat=parse(r.orig);delete custom[r.id]}});
+   s.docs.forEach(x=>{const r=R.find(y=>y.id===x.id),v=x.data();if(r&&v&&typeof v.p==='string'){const p=parse(v.p);if(p.length===r.beats*r.bars*r.sub){if(!(editing&&r===cur))r.pat=p;custom[r.id]=1}}});renderBar();$('#breset').hidden=!(editing||custom[cur.id])});
+  ['songs','videos'].forEach(fire)})}
 /* ---------- capacidades ---------- */
 (async()=>{try{
-const c=window.claude;if(!c||!c.use)return loadStatic();
+const c=window.claude;if(!c||!c.use)return siteDb();
 const [u,d,a]=await Promise.all([c.use('user'),c.use('db'),c.use('assets')]);if(!d)return loadStatic();
 canEdit=!!(u&&u.canEdit&&await u.canEdit());db=d;assets=canEdit?a:null;
 if(canEdit&&db)$('#editbtns').hidden=false;
