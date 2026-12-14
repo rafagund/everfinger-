@@ -3408,7 +3408,7 @@ for(const k of ['r','s']){const el=k==='r'?rb:sb;if(el&&now-lt[k]>1.6&&!BQ.some(
 (()=>{const mv=()=>{const tm=document.querySelector('.tmbox'),mb=document.querySelector('.side [data-tab=metronomo]');if(tm&&mb&&mb.nextElementSibling!==tm){tm.classList.add('tmin');mb.after(tm)}};mv();setTimeout(mv,300);setTimeout(mv,1200)})();
 
 /* ao abrir uma seção: título inteiro no topo, barra superior recolhida e Praticar visível (tela de aula) */
-(()=>{const place=()=>{const v=[...document.querySelectorAll('section.view')].find(x=>!x.hidden);if(!v||document.querySelector('.study:not([hidden])'))return;const h=v.id==='v-inicio'?(v.querySelector('h3.mmh')||v.querySelector('h2')):(v.querySelector('.head h2')||v.querySelector('h2'));if(!h)return;
+(()=>{const place=()=>{const v=[...document.querySelectorAll('section.view')].find(x=>!x.hidden);if(!v||document.querySelector('.study:not([hidden])'))return;const h=v.id==='v-inicio'?(v.querySelector('.inibrand')||v.querySelector('h3.mmh')||v.querySelector('h2')):(v.querySelector('.head h2')||v.querySelector('h2'));if(!h)return;
  const tb=document.querySelector('.topbar');const top=h.getBoundingClientRect().top+scrollY-(v.id==='v-inicio'?22:10)/* Início abre no quadro Trilhas + Quem te guia (Rafael 14/12) */;const mx=document.documentElement.scrollHeight-innerHeight;const y=Math.max(0,Math.min(mx,top));
  if(y>0&&tb)tb.classList.add('tbhide');else if(tb)tb.classList.remove('tbhide');scrollTo(0,y)};
  const t0=tab;tab=function(){const r=t0.apply(this,arguments);requestAnimationFrame(()=>requestAnimationFrame(place));setTimeout(place,350);return r};try{window.tab=tab}catch(e){}
@@ -3428,7 +3428,7 @@ for(const k of ['r','s']){const el=k==='r'?rb:sb;if(el&&now-lt[k]>1.6&&!BQ.some(
  let anim=0;const go=y=>{const y0=scrollY,d=y-y0,D=Math.min(1100,Math.max(550,Math.abs(d)*2.2));lock=Date.now()+D+250;const tb=document.querySelector('.topbar');if(tb)tb.classList.add('tbhide');cancelAnimationFrame(anim);if(Math.abs(d)<2)return;
   fade.T=y;const t0=performance.now(),e=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;const st=()=>{const k=Math.min(1,(performance.now()-t0)/D);scrollTo(0,Math.round(y0+d*e(k)));fade();if(k<1)anim=requestAnimationFrame(st)};anim=requestAnimationFrame(st)};
  addEventListener('wheel',()=>{cancelAnimationFrame(anim)},{passive:true});addEventListener('touchstart',()=>{cancelAnimationFrame(anim)},{passive:true});
- const home=()=>{const v=view(),h=v&&(v.id==='v-inicio'?v.querySelector('h3.mmh'):v.querySelector(':scope>.head h2'));if(h&&v.id==='v-inicio')return Math.max(0,Math.round(h.getBoundingClientRect().top+scrollY-22));return h?Math.max(0,Math.round(h.getBoundingClientRect().top+scrollY-10)):0};
+ const home=()=>{const v=view(),h=v&&(v.id==='v-inicio'?(v.querySelector('.inibrand')||v.querySelector('h3.mmh')):v.querySelector(':scope>.head h2'));if(h&&v.id==='v-inicio')return Math.max(0,Math.round(h.getBoundingClientRect().top+scrollY-22));return h?Math.max(0,Math.round(h.getBoundingClientRect().top+scrollY-10)):0};
  let g0=null;const settle=dir=>{const T=target(),P=home(),y=scrollY,st=g0;g0=null;if(T-P<24)return;if(y<=P+2){auto(1);return}if(y>=T-2){if(dir>0&&st!==null&&st<T-2&&y<T+220)go(T);return}if(dir>0)go(T);else{go(P);auto(1)}};
  addEventListener('scroll',()=>{const y=scrollY,dir=y-last;if(Math.abs(dir)>0.5)settle.dir=dir>0?1:-1;if(Date.now()<lock){last=y;return}if(g0===null)g0=last;last=y;clearTimeout(tm);tm=setTimeout(()=>settle(settle.dir||1),140)},{passive:true});
  let at=0;const auto=soft=>{if(soft&&at)return;clearTimeout(at);at=setTimeout(()=>{at=0;const v=view();if(!v||v.id==='v-inicio'||v.id==='v-escalas'||document.querySelector('.study:not([hidden])'))return;const T=target(),P=home();if(T-P<24||scrollY>P+30)return;go(T)},2000)};
@@ -3734,5 +3734,15 @@ html[data-vt=arpejo] #v-ritmos .aprc .arow{padding-top:clamp(5px,.9vh,10px)!impo
 .qtg-cv[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
 .qtg-cv .tline{margin-top:18px}
 @media (max-width:760px){.hm-two.qtg{grid-template-columns:minmax(0,1fr)}.qtg .hm-photo{aspect-ratio:auto;height:360px;max-height:none;width:100%}}
+</style>
+<script>/* Logo do Everfinger no topo do Início, acima das Trilhas (Rafael 14/12) */
+(()=>{const add=()=>{const v=document.getElementById('v-inicio'),hx=v&&v.querySelector('.hx');if(!hx||v.querySelector('.inibrand'))return;const ic=document.querySelector('svg.appicon');if(!ic)return;
+ const d=document.createElement('div');d.className='inibrand';const c=ic.cloneNode(true);c.removeAttribute('id');c.classList.remove('appicon');c.classList.add('ibic');d.appendChild(c);d.insertAdjacentHTML('beforeend','<b>Everfinger</b><small>LEARN · PLAY · ALWAYS</small>');v.insertBefore(d,hx)};
+ add();setTimeout(add,300);setTimeout(add,1200)})();</script>
+<style id="inibrand">.inibrand{display:flex;flex-direction:column;align-items:center;gap:8px;margin:6px auto 26px;text-align:center}
+.inibrand .ibic{width:72px!important;height:72px!important;filter:none!important}
+.inibrand b{font:400 clamp(34px,3.6vw,46px)/1 'Righteous',Inter,system-ui,sans-serif;letter-spacing:.01em;background:linear-gradient(90deg,#6fdc8c,#f5c542,#f0904a,#e8606a,#f0904a,#f5c542,#6fdc8c);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:evgrad 6s linear infinite}
+.inibrand small{font:600 11px Inter,system-ui,sans-serif;letter-spacing:.32em;color:var(--muted,#9a9a96)}
+html[data-ui=light] .inibrand .ibic{filter:invert(1) hue-rotate(180deg)!important}
 </style>
 </body></html>
