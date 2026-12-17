@@ -3942,4 +3942,24 @@ html[data-ui=light] .efname .gh{color:rgba(0,0,0,.03)}
  if(document.readyState==='loading')addEventListener('DOMContentLoaded',boot);else boot();setTimeout(boot,800);setTimeout(boot,3000);
  new MutationObserver(()=>{const lg=document.getElementById('rvlogin');if(lg&&!lg.querySelector(':scope>.efname'))boot()}).observe(document.body,{childList:true})})();
 </script>
+
+<style id="efpill">
+/* ===== Menu principal em pílula curva (ideia do Umbra) ===== */
+.efpill-edge{position:absolute;inset:0;border-radius:inherit;pointer-events:none;padding:1px;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.06) 40%,rgba(255,255,255,.04));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.efpill-edge::before{content:"";position:absolute;left:18%;right:18%;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent)}
+@media (min-width:901px){
+ .topbar{top:10px!important;margin:-16px 0 10px!important;padding:8px 10px 8px 14px!important;border-radius:999px;border-bottom:0!important;background:rgba(22,22,24,.72)!important;-webkit-backdrop-filter:blur(18px) saturate(120%);backdrop-filter:blur(18px) saturate(120%);box-shadow:0 10px 40px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.07)}
+ html:not([data-dock=bottom]) .side{margin:10px 0 10px 10px;height:calc(100vh - 20px)!important;top:10px!important;border-radius:28px;border:0!important;background:rgba(22,22,24,.72)!important;box-shadow:0 10px 40px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.07);position:sticky}
+ html[data-dock=right] .side{margin:10px 10px 10px 0}
+ html[data-dock=bottom] .side{border-radius:999px!important;box-shadow:0 10px 40px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.07)}
+}
+@media (min-width:901px){html:not([data-dock=bottom]) .app.peek .side{background:#161618!important;height:calc(100vh - 20px)!important}}
+#rvlogin form{position:relative;border:0!important;border-radius:24px!important;background:rgba(22,22,24,.62);-webkit-backdrop-filter:blur(16px) saturate(120%);backdrop-filter:blur(16px) saturate(120%);box-shadow:0 20px 60px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.07)}
+</style>
+<script>
+/* Menu de cima e menu lateral em pílula curva (Rafael 17/12) */
+(()=>{const edge=el=>{if(!el||el.querySelector(':scope>.efpill-edge'))return;const d=document.createElement('i');d.className='efpill-edge';el.appendChild(d)};
+ const boot=()=>{edge(document.querySelector('.topbar'));edge(document.querySelector('.side'));const lg=document.getElementById('rvlogin');if(lg)edge(lg.querySelector('form'))};
+ if(document.readyState==='loading')addEventListener('DOMContentLoaded',boot);else boot();setTimeout(boot,800);setTimeout(boot,3000)})();
+</script>
 </body></html>
