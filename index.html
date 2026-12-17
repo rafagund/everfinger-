@@ -207,7 +207,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         <div class="lvrow" style="--lc:#f5c542"><span class="lvn">Intermediário</span><span class="lvv"><b>R$ 57,00</b>/mês</span><span class="lvy">ou <b>R$ 570</b> no plano anual (2 meses grátis)</span><span class="lvbt"><a class="btn pri" href="#checkout-intermediario">Assinar mensal</a><a class="btn ghost" href="#checkout-intermediario-anual">Assinar anual</a></span></div>
         <div class="lvrow" style="--lc:#e8606a"><span class="lvn">Avançado</span><span class="lvv"><b>R$ 67,00</b>/mês</span><span class="lvy">ou <b>R$ 670</b> no plano anual (2 meses grátis)</span><span class="lvbt"><a class="btn pri" href="#checkout-avancado">Assinar mensal</a><a class="btn ghost" href="#checkout-avancado-anual">Assinar anual</a></span></div>
       </div>
-      <ul><li>Acesso ao conteúdo do nível que você assinar</li><li>Materiais pensados para o seu nível</li><li>Teste de nivelamento para começar no ponto certo</li><li>Prática guiada com áudio, ritmos e bateria</li><li>Repertório adequado ao seu nível, em todos os níveis</li><li>Bônus: e-book Guia do Método</li></ul>
+      <ul><li>Acesso ao conteúdo do nível que você assinar (o Avançado inclui também o Intermediário)</li><li>Materiais pensados para o seu nível</li><li>Teste de nivelamento para começar no ponto certo</li><li>Prática guiada com áudio, ritmos e bateria</li><li>Repertório adequado ao seu nível, em todos os níveis</li><li>Bônus: e-book Guia do Método</li></ul>
     </article>
     <article class="plan">
       <span class="rib">Para quem quer Ensinar</span>
@@ -230,11 +230,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 </div></section>
 
 <section class="band alt" id="niveis"><div class="wrap">
-  <div class="sec-h"><h2>Um caminho em três níveis</h2><p class="lead">Um teste rápido indica o seu nível. Cada assinatura de aluno libera o conteúdo de um nível; quando estiver pronto, você passa para o próximo.</p></div>
+  <div class="sec-h"><h2>Um caminho em três níveis</h2><p class="lead">Um teste rápido indica o seu nível. Cada assinatura de aluno libera o conteúdo de um nível (o Avançado inclui também o Intermediário); quando estiver pronto, você passa para o próximo.</p></div>
   <div class="levels">
-    <div class="lv"><div class="dots"><i class="on"></i><i></i><i></i></div><h3>Iniciante</h3><p>Para quem nunca tocou ou sabe poucos acordes.</p><ul><li>Acordes abertos e troca de acordes</li><li>Ritmos Country, Valsa, Guarânia e Pop</li><li>Como ler diagrama e cifra</li><li>Repertório adequado ao nível Iniciante</li></ul></div>
-    <div class="lv"><div class="dots"><i class="on"></i><i class="on"></i><i></i></div><h3>Intermediário</h3><p>Para quem já troca acordes abertos com segurança.</p><ul><li>Pestanas e acordes com sétima</li><li>Rock, Reggae, Funk, Baião e Vanera</li><li>Arpejos e dedilhados</li><li>Escala maior e pentatônica</li><li>Repertório adequado ao nível Intermediário</li></ul></div>
-    <div class="lv"><div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></div><h3>Avançado</h3><p>Para quem já faz pestana e quer entender harmonia.</p><ul><li>Formas móveis pelo braço (CAGED)</li><li>Campo Harmônico com tríades e tétrades</li><li>Funk-Soul e Bossa nova</li><li>Transposição de tom</li><li>Repertório adequado ao nível Avançado</li></ul></div>
+    <div class="lv"><div class="dots"><i class="on"></i><i></i><i></i></div><h3>Iniciante</h3><p>Para quem nunca tocou ou sabe poucos acordes.</p><ul><li>Acordes abertos e troca de acordes</li><li>Ritmos Country, Valsa, Guarânia, Rock, Pop e Fox</li><li>Como ler diagrama e cifra</li><li>Repertório adequado ao nível Iniciante</li></ul></div>
+    <div class="lv"><div class="dots"><i class="on"></i><i class="on"></i><i></i></div><h3>Intermediário</h3><p>Para quem já troca acordes abertos com segurança.</p><ul><li>Pestanas e acordes com sétima</li><li>Funk, Reggae, Balada, Baião e Vanera</li><li>Arpejos e dedilhados</li><li>Escalas maior e menor</li><li>Repertório adequado ao nível Intermediário</li></ul></div>
+    <div class="lv"><div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></div><h3>Avançado</h3><p>Para quem já faz pestana e quer entender harmonia.</p><ul><li>Formas móveis pelo braço (CAGED)</li><li>Campo Harmônico com tríades e tétrades</li><li>Escalas pentatônicas e blues</li><li>Funk-Soul e Bossa nova</li><li>Transposição de tom</li><li>Repertório adequado ao nível Avançado</li></ul></div>
   </div>
 </div></section>
 
@@ -299,7 +299,7 @@ const M=[
  ['Formas móveis','Acordes pelo braço todo, com a fundamental na 6ª, 5ª e 4ª corda.','Avançado'],
  ['Ritmos','Doze levadas brasileiras e internacionais, com bateria de fundo.','Todos os níveis'],
  ['Arpejo e dedilhado','Padrões de mão direita com P, I, M, A.','Intermediário'],
- ['Escalas','Maior e pentatônica, depois o braço inteiro com os graus.','Intermediário · Avançado'],
+ ['Escalas','Maior e menor, depois pentatônicas e blues pelo braço inteiro.','Intermediário · Avançado'],
  ['Campo Harmônico','Tríades e tétrades nos modos maior e menores.','Avançado'],
  ['Repertório','Músicas por nível, com vídeo e cifra.','Todos os níveis']];
 const LC=t=>t.startsWith('Iniciante')?'#6fdc8c':t.startsWith('Intermedi')?'#f5c542':t.startsWith('Avan')?'#e8606a':'#f0904a';
@@ -311,7 +311,7 @@ const Q=[
  ['Como eu acesso depois de assinar?','Você recebe um login e senha por e-mail e entra pela área de membros, no computador ou no celular.'],
  ['Preciso saber alguma coisa antes?','Não. O teste de nivelamento indica por onde começar, inclusive para quem nunca pegou no violão.'],
  ['Posso trocar de nível?','Sim. Quando estiver pronto para avançar, você muda para a assinatura do próximo nível e passa a acessar o conteúdo dele. Cada nível custa R$ 10 a mais que o anterior.'],
- ['O plano de aluno dá acesso a todos os níveis?','Não. Cada plano de aluno libera apenas o conteúdo do nível assinado: Iniciante, Intermediário ou Avançado. Só o plano Professor tem os três níveis liberados.'],
+ ['O plano de aluno dá acesso a todos os níveis?','Não. Cada plano de aluno libera o conteúdo do nível assinado. A exceção é o Avançado, que também inclui todo o conteúdo do Intermediário. Só o plano Professor tem os três níveis liberados.'],
  ['Como funciona o plano Professor?','Você tem todo o conteúdo dos três níveis liberado para usar nas suas aulas, uma consultoria para aplicar o método e o envio de práticas para os seus alunos estudarem em casa.'],
  ['Como cancelo?','A assinatura é renovada todo mês ou todo ano e pode ser cancelada a qualquer momento pela Hotmart.'],
  ['E se eu não gostar?','Você tem 7 dias de garantia. Peça o reembolso pela Hotmart dentro desse prazo.']];
