@@ -3883,7 +3883,7 @@ html[data-ui=light] .inibrand .ibic{filter:invert(1) hue-rotate(180deg)!importan
  addEventListener('scroll',()=>requestAnimationFrame(pos),{passive:true});addEventListener('resize',pos);setInterval(pos,600);pos()})();
 </script>
 <style id="rvback">.rvback{position:fixed;z-index:29;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;padding:0;cursor:pointer;background:var(--card,#161616);color:var(--fg,#f2f2f2);border:1px solid var(--line,rgba(255,255,255,.14));box-shadow:0 6px 18px rgba(0,0,0,.35);transition:top .25s ease}.rvback:hover{border-color:#5a5a5a}.rvback svg{width:18px;height:18px}.rvback[hidden]{display:none}.rvback.instudy{z-index:1200}.app.peek~.rvback,body:has(.app.peek) .rvback:not(.instudy){display:none}</style>
-<style id="cvnoanim">/* Sem animação na cifra e no % durante a prática, só a cor de destaque (Rafael 16/12) */.pchart .cvbar.on>.cs,.pchart .cvbar.on>.cvrep{transform:none!important;animation:none!important;text-shadow:none!important}.pchart .cvbar.on:not(.sel)::before{animation:none!important;opacity:0!important}</style>
+<style id="cvnoanim">/* Sem animação na cifra e no % durante a prática, só a cor de destaque (Rafael 16/12) */.pchart .cvbar.on>.cs,.pchart .cvbar.on>.cvrep{transform:none!important;animation:none!important;text-shadow:none!important}.pchart .cvbar.on::before{animation:none!important;opacity:1!important;transform:translate(-50%,-50%) scale(1)!important}</style>
 
 <script>
 /* iPad (Rafael 16/12): menu principal móvel. Em pé (barra de baixo): arraste pela alça para qualquer lugar da tela; duplo toque na alça volta ao lugar. Deitado: arraste o menu lateral para esquerda, direita ou embaixo (como no site). */
@@ -3938,7 +3938,7 @@ html[data-ui=light] .efname .gh{color:rgba(0,0,0,.03)}
  n.innerHTML='<span class="gh">'+word+'</span><span class="lit">'+word+'</span>';host.prepend(n);
  host.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=n.getBoundingClientRect();n.style.setProperty('--bx',(e.clientX-r.left)+'px');n.style.setProperty('--by',(e.clientY-r.top)+'px');n.classList.add('on')});
  host.addEventListener('pointerleave',()=>n.classList.remove('on'));return n};
- const boot=()=>{name(document.getElementById('v-inicio'));document.querySelectorAll('.study').forEach(x=>name(x));const lg=document.getElementById('rvlogin');if(lg){const n=name(lg);if(n)lg.addEventListener('pointerenter',()=>n.classList.add('on'))}};
+ const boot=()=>{name(document.getElementById('v-inicio'));document.querySelectorAll('.study>.efname').forEach(x=>x.remove());const lg=document.getElementById('rvlogin');if(lg){const n=name(lg);if(n)lg.addEventListener('pointerenter',()=>n.classList.add('on'))}};
  if(document.readyState==='loading')addEventListener('DOMContentLoaded',boot);else boot();setTimeout(boot,800);setTimeout(boot,3000);
  new MutationObserver(()=>{const lg=document.getElementById('rvlogin');if(lg&&!lg.querySelector(':scope>.efname'))boot()}).observe(document.body,{childList:true})})();
 </script>
