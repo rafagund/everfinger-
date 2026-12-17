@@ -2690,6 +2690,27 @@ const CHF=[["Gostava Tanto de Você","Tim Maia","bossa",1],["Sampa","Caetano Vel
  CHF.forEach(([t,a,r,f])=>{const h=ix[nk(t)];if(h){if(f)h.forEach(m=>m.r=r);return}const m={t,a,lv:2,r,chf:1};MUS.push(m);ix[nk(t)]=[m]})})();
 /* ritmo corrigido pelo Rafael (12/12) */
 const RFIX={'Trem Bala':'baiao','Trevo (Tu)':'baiao','Evidências':'funk','Gostava Tanto de Você':'bossa','Anunciação':'baiao'};MUS.forEach(m=>{if(m.r==='funksoul')m.r='funk';if(m.r==='pop')m.r='fox';if(RFIX[m.t])m.r=RFIX[m.t]});
+/* Correção de ritmos do Rafael (14 a 17/12, thread "Atualizar o repertório"). Pop = id 'worship'. */
+{const k=y=>(y||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\(.*?\)/g,'').replace(/[^a-z0-9]/g,'');
+ const MV={guarania:['Blusa Vermelha','Marca Evidente','Tocando em Frente','Vivendo Aqui no Mato'],
+  rock:['Borboletas','Frio da Madrugada','Vontade Dividida','Vamos Fugir'],
+  arrocha:['Briga Feia','Infiel','Na Hora da Raiva','Cuida Bem Dela','Tubarões','Nosso Quadro'],
+  worship:['Que Sorte a Nossa','Ser Humano ou Anjo','Tentei Te Esquecer','Wonderwall','Felicidade','Gostava Tanto de Você','Te Esperando'],
+  reggae:['O Nosso Santo Bateu'],
+  fox:['Não Aprendi Dizer Adeus','Dois Corações','Have You Ever Seen the Rain','Love Me Do','Não Custa Nada','Não Temos Tempo'],
+  funk:['Não Tenhas Sobre Ti','Página de Amigos','Até Quando Esperar','Blue Suede Shoes','Cowboy Fora da Lei','O Segundo Sol','Será','Creep','Hey Jude'],
+  valsa:['Estrada da Vida','A Casa'],country:['Moreninha Linda'],
+  balada:['Sinônimos','Velha Infância','Pós','Aleluia']};
+ const ix={};MUS.forEach(m=>{(ix[k(m.t)]=ix[k(m.t)]||[]).push(m)});
+ Object.entries(MV).forEach(([r,ts])=>ts.forEach(t=>(ix[k(t)]||[]).forEach(m=>{if(t==='A Casa'&&!/vinicius/i.test(m.a||''))return;m.r=r})));
+ const NEW=[['Flor e Beija-Flor','Henrique & Juliano e Marília Mendonça','guarania',1],
+  ['Ilusão de Ótica','Matheus & Kauan e Ana Castela','vanera',2],['Cowboy Chora','Rionegro & Solimões e Luan Pereira','vanera',2],['Vítima da Vez','Henrique & Juliano','vanera',2],['Só Lembro da Briga','Henrique & Juliano','vanera',2],['Índole','Rayane & Rafaela','vanera',2],['Obrigado Por Estragar Tudo','Marília Mendonça','vanera',2],
+  ['Erro Gostoso','Simone Mendes','arrocha',2],['Leão','Marília Mendonça','arrocha',2],['Saudade Proibida','Simone Mendes','arrocha',2],['Saudade do Carai','Mari Fernandez, Grelo e Natanzinho Lima','arrocha',2],['Oi, Tudo Bem?','Zé Neto & Cristiano','arrocha',2],['Haverá Sinais','Jorge & Mateus e Lauana Prado','arrocha',2],['Barulho do Foguete','Zé Neto & Cristiano','arrocha',2],['Mega Hair','Netto Brito e Luan Pereira','arrocha',2],['Vem Ni Mim Dodge Ram','Israel Novaes','arrocha',2],['Camaro Amarelo','Munhoz & Mariano','arrocha',2],['360 O Arrocha do Poder','Thiago Brava','arrocha',2],['Sinal Disfarçado','Zé Ricardo & Thiago part. Israel Novaes','arrocha',2],['Eu Quero Tchu, Eu Quero Tcha','João Lucas & Marcelo','arrocha',2],['Gatinha Assanhada','Gusttavo Lima','arrocha',2],['Maus Bocados','Cristiano Araújo','arrocha',2],['Lê Lê Lê','João Neto & Frederico','arrocha',2],['Aquele 1%','Marcos & Belutti part. Wesley Safadão','arrocha',2],
+  ['O Pato','João Gilberto','bossa',2],['Samba da Bênção','Baden Powell & Vinicius de Moraes','bossa',2],['Corcovado','Tom Jobim','bossa',2],['Insensatez','João Gilberto','bossa',2],
+  ['Canta Canta, Minha Gente','Martinho da Vila','samba',2],['A Semente','Bezerra da Silva','samba',2],['Sequestraram Minha Sogra','Bezerra da Silva','samba',2],['Casa de Bamba','Jair Rodrigues','samba',2],['Fui a um Pagode na Casa do Gago','Gracia do Salgueiro','samba',2],
+  ['Ele Exaltado','Adhemar de Campos','balada',2],['Ousado Amor','Isaías Saad','balada',2],['Vim para Adorar','Vineyard','balada',2]];
+ NEW.forEach(([t,a,r,lv])=>{const h=ix[k(t)];if(h)h.forEach(m=>m.r=r);else{const m={t,a,lv,r};MUS.push(m);ix[k(t)]=[m]}});
+ for(let i=MUS.length-1;i>=0;i--)if(k(MUS[i].t)===k('Sorri, Sou Rei'))MUS.splice(i,1);}
 window.rvMUS=MUS;
 const LV=['Todas','Iniciante','Intermediário','Avançado'];
 const RIT=[['','TODOS']].concat(R.filter(r=>(r.g||'rit')==='rit').map(r=>[r.id,r.name]));
