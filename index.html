@@ -490,6 +490,10 @@ h3{font-weight:500!important;letter-spacing:-.02em}
 /* v5.11 (Rafael 18/12): no site os quadros são só demonstrativos — sem botão Abrir, sem abrir */
 .efh-site .efopen,.efh-site .efqa{display:none!important}
 .efh-site .efc{cursor:grab}
+/* v5.21 "Ever" aceso na pagina inicial (sutil) */
+@property --by{syntax:'<length-percentage>';inherits:true;initial-value:60%}
+.efname.efrest .lit{opacity:.78!important;transition:opacity 1.2s cubic-bezier(.16,.84,.32,1),--bx 1.1s cubic-bezier(.65,0,.25,1),--by 1.1s cubic-bezier(.65,0,.25,1)}
+@media (hover:none){.efname.efrest .lit{animation:none!important;-webkit-mask-image:radial-gradient(320px 250px at var(--bx,50%) var(--by,60%),rgba(0,0,0,.42),rgba(0,0,0,.16) 45%,transparent 100%)!important;mask-image:radial-gradient(320px 250px at var(--bx,50%) var(--by,60%),rgba(0,0,0,.42),rgba(0,0,0,.16) 45%,transparent 100%)!important}}
 /* fundo animado atrás de tudo */
 #efbg{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;transition:opacity .6s}#efbg.off{opacity:0}
 html[data-ui=light] #efbg,#efbg.lt{filter:invert(1) hue-rotate(180deg)}
@@ -989,6 +993,18 @@ function split(){const w=document.querySelector('.top .wrap');if(!w||w.querySele
 function boot(){split();rack();reveal()}
 if(document.readyState==='loading')addEventListener('DOMContentLoaded',()=>setTimeout(boot,50));else setTimeout(boot,50);
 })();
+/* v5.21 (Rafael 18/12): na pagina inicial o "Ever" do nome grande fica aceso, sutil, sempre que entra; o mouse continua acendendo onde passa e, ao sair, a luz volta para o "Ever" */
+(()=>{const hosts=()=>[...document.querySelectorAll('#v-inicio>.efname,#inicio>.efname')];
+const rest=n=>{const g=n.querySelector('.gh'),t=g&&g.firstChild;if(!t||!n.offsetParent&&getComputedStyle(n).position!=='fixed')return;const R=document.createRange();R.setStart(t,0);R.setEnd(t,Math.min(4,t.length));const a=R.getBoundingClientRect(),b=n.getBoundingClientRect();if(!a.width)return;
+ n.style.setProperty('--bx',(a.left-b.left+a.width*.32)+'px');n.style.setProperty('--by',(a.top-b.top+a.height*.55)+'px');n.classList.add('on','efrest')};
+const wire=n=>{if(n._efr)return;n._efr=1;const h=n.parentElement;
+ h.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')n.classList.remove('efrest')});
+ h.addEventListener('pointerleave',()=>setTimeout(()=>rest(n),30))};
+const all=()=>hosts().forEach(n=>{wire(n);if(!n.matches(':hover')||matchMedia('(hover:none)').matches)rest(n)});
+const go=()=>{all();setTimeout(all,600);setTimeout(all,1800)};
+if(document.readyState==='loading')addEventListener('DOMContentLoaded',go);else go();
+document.fonts&&document.fonts.ready.then(all);addEventListener('resize',()=>{clearTimeout(go._t);go._t=setTimeout(all,200)});
+new MutationObserver(()=>{clearTimeout(go._m);go._m=setTimeout(all,120)}).observe(document.documentElement,{attributes:true,subtree:true,attributeFilter:['hidden','data-vt']});})();
 
 /* Fundo animado (Rafael 18/12): tema escuro = grade de pontos que respira em manchas (ref. Aurora Garden);
    tema claro = faixa de partículas azul/rosa + grade de quadradinhos suaves. */
