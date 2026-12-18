@@ -505,6 +505,16 @@ html body main.content #v-acordes .controls>.f:has(>#c7rsel)>.mmlab{background:t
 .topbar.tbsplit .tbR .lg-out:hover{background:rgba(255,255,255,.08)!important;color:#FAF9F5!important}
 /* v5.19 (Rafael 18/12): no "Prof. Rafael Fagundes" under the logo */
 .brand small{display:none!important}
+/* v5.20: Sair in the phone/iPad header, same pill look as PT */
+.side>.brand>.lg-out.m{display:none}
+@media (max-width:1100px){.side>.brand>.lg-out.m{display:inline-flex;align-items:center;flex:none;height:34px;padding:0 12px;margin-left:6px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:transparent;color:#d8d6d0;font:500 13px/1 Inter,system-ui,sans-serif;cursor:pointer}}
+.side>.brand>.lg-out.m{gap:6px}
+@media (max-width:480px){.side>.brand>.lg-out.m{width:34px;padding:0;justify-content:center;margin-left:4px}.side>.brand>.lg-out.m span{display:none}}
+.side>.brand>.lg-out.m svg{width:16px!important;height:16px!important;flex:none}
+@media (max-width:480px){.side>.brand>.lgm svg{display:none!important}.side>.brand>.lgm{padding-left:10px!important;padding-right:8px!important}.side>.brand>.tbqtg.m{padding:0 10px!important;font-size:13px!important}}
+@media (max-width:480px){.side>.brand>div>b{font-size:18px!important}.side>.brand{gap:8px!important}}
+@media (max-width:374px){.side>.brand>div>b{font-size:16px!important}.side>.brand>.tbqtg.m{font-size:12px!important;padding:0 8px!important}}
+@media (max-width:480px){.side>.brand{gap:6px!important}.side>.brand>div{flex:none!important}.side>.brand>.lg-out.m{margin-left:0!important}}
 /* fundo animado atrás de tudo */
 #efbg{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;transition:opacity .6s}#efbg.off{opacity:0}
 html[data-ui=light] #efbg,#efbg.lt{filter:invert(1) hue-rotate(180deg)}
@@ -4878,6 +4888,9 @@ if(document.readyState==='loading')addEventListener('DOMContentLoaded',later);el
 
 /* v5.16: gradient defs (#gi...) live in the side .brand logo, which is display:none with the bottom dock; copy them into an always-rendered sprite placed first in <body> so every logo keeps its colors. */
 (()=>{const fix=()=>{let s=document.getElementById('efdefs');if(!s){s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.id='efdefs';s.setAttribute('width','0');s.setAttribute('height','0');s.setAttribute('aria-hidden','true');s.style.cssText='position:absolute;width:0;height:0;overflow:hidden;pointer-events:none';s.appendChild(document.createElementNS('http://www.w3.org/2000/svg','defs'));document.body.insertBefore(s,document.body.firstChild)}const d=s.firstChild,have=new Set([...d.children].map(x=>x.id));document.querySelectorAll('svg linearGradient[id], svg radialGradient[id], svg pattern[id], svg clipPath[id], svg mask[id], svg filter[id]').forEach(g=>{if(s.contains(g)||have.has(g.id))return;have.add(g.id);d.appendChild(g.cloneNode(true))})};const go=()=>{fix();setTimeout(fix,1500);setTimeout(fix,4000)};if(document.body)go();else addEventListener('DOMContentLoaded',go)})();
+
+/* v5.20 (Rafael 18/12): phone and iPad (top bar hidden) also get "Sair", next to PT in the header */
+(()=>{const add=()=>{const o=document.querySelector('.topbar .lg-out'),br=document.querySelector('.side>.brand');if(!br)return;let m=br.querySelector('.lg-out.m');if(!o){if(m)m.remove();return}if(m)return;m=document.createElement('button');m.type='button';m.className='lg-out m';m.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3"/><path d="M15 16l4-4-4-4"/><path d="M19 12H9"/></svg><span>Sair</span>';m.setAttribute('aria-label','Sair');m.title=o.title||'Sair';m.onclick=e=>{e.stopPropagation();o.click()};const pt=br.querySelector('.lgm');if(pt&&pt.parentElement===br)pt.after(m);else br.appendChild(m)};setInterval(add,1000);setTimeout(add,300)})();
 
 /* Fundo animado (Rafael 18/12): tema escuro = grade de pontos que respira em manchas (ref. Aurora Garden);
    tema claro = faixa de partículas azul/rosa + grade de quadradinhos suaves. */
