@@ -482,6 +482,22 @@ html body main.content #v-repertorio .rp-rit.chips .chip{flex:1 1 auto!important
 html body main.content #v-repertorio .rp-rit.chips .chip:hover{background:rgba(255,255,255,.09)!important}
 html body main.content #v-repertorio .rp-rit.chips .chip[aria-pressed=true],html body main.content #v-repertorio .rp-rit.chips .chip.on{background:#FAF9F5!important;color:#1f1e1b!important}
 @media (max-width:1100px){html body main.content #v-repertorio .rp-rit.chips{overflow-x:auto!important;scrollbar-width:none}html body main.content #v-repertorio .rp-rit.chips .chip{flex:none!important;padding:0 14px!important;font-size:13px!important}}
+/* v5.17 (Rafael 18/12): Acordes com sétima — "Tônica na corda" 6ª/5ª/4ª as one pill (same as CAGED Tom), centered under the bar */
+html body main.content #v-acordes .controls>.f:has(>#c7rsel){display:inline-flex!important;flex-direction:row!important;align-items:center;gap:12px;width:max-content!important;max-width:100%;box-sizing:border-box;height:52px;padding:0 7px 0 18px!important;border-radius:14px!important;background:rgba(16,16,16,.88)!important;border:1px solid rgba(255,255,255,.1)!important;box-shadow:0 8px 24px rgba(0,0,0,.3);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);margin:0 auto!important;position:relative!important;inset:auto!important;transform:none!important;translate:none!important;align-self:center!important;flex:none!important}
+html body main.content #v-acordes .controls>.f:has(>#c7rsel)>.mmlab{all:unset;position:static!important;color:#9a9a95!important;font:500 15px/1 Inter,system-ui,sans-serif!important;white-space:nowrap;transform:none!important}
+html body main.content #v-acordes .controls>.f>#c7rsel{display:flex!important;flex-wrap:nowrap!important;gap:4px!important;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;position:static!important;transform:none!important;translate:none!important}
+html body main.content #v-acordes #c7rsel .chip{flex:none!important;min-width:44px;height:38px!important;padding:0 10px!important;border-radius:10px!important;border:0!important;background:transparent!important;color:#d8d6d0!important;font:600 14px/1 Inter,system-ui,sans-serif!important;box-shadow:none!important;justify-content:center}
+html body main.content #v-acordes #c7rsel .chip:hover{background:rgba(255,255,255,.07)!important}
+html body main.content #v-acordes #c7rsel .chip[aria-pressed=true]{background:#FAF9F5!important;color:#1f1e1b!important}
+html body main.content #v-acordes #c7rsel .chip::before,html body main.content #v-acordes #c7rsel .chip::after{display:none!important}
+/* v5.17b: Acordes com sétima controls = one centered row: "Tônica [select]" pill + "Tônica na corda 6ª 5ª 4ª" pill */
+html body main.content #v-acordes .controls:has(#c7rsel){display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;justify-content:center!important;align-items:center!important;gap:12px!important;margin:16px auto 10px!important;position:relative!important;transform:none!important;translate:none!important;inset:auto!important}
+html body main.content #v-acordes .controls:has(#c7rsel)>.f{margin:0!important;top:auto!important;left:auto!important}
+html body main.content #v-acordes .controls:has(#c7rsel)>.f::before,html body main.content #v-acordes .controls:has(#c7rsel)>.f::after{display:none!important}
+html body main.content #v-acordes .controls:has(#c7rsel)>label.f:has(#c7root){display:inline-flex!important;flex-direction:row!important;align-items:center;gap:12px;height:52px;width:max-content!important;padding:0 7px 0 18px!important;border-radius:14px!important;background:rgba(16,16,16,.88)!important;border:1px solid rgba(255,255,255,.1)!important;box-shadow:0 8px 24px rgba(0,0,0,.3);color:#9a9a95!important;font:500 15px/1 Inter,system-ui,sans-serif!important;white-space:nowrap;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);position:relative!important;transform:none!important;translate:none!important}
+html body main.content #v-acordes #c7root{appearance:none;-webkit-appearance:none;height:38px!important;min-width:0!important;width:auto!important;margin:0!important;padding:0 34px 0 14px!important;border-radius:10px!important;border:0!important;background:#FAF9F5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%231f1e1b' stroke-width='1.6'%3E%3Cpath d='M3 4.5l3 3 3-3'/%3E%3C/svg%3E") no-repeat right 12px center/12px!important;color:#1f1e1b!important;font:600 15px/1 Inter,system-ui,sans-serif!important;box-shadow:none!important;cursor:pointer}
+html body main.content #v-acordes .controls>.f:has(>#c7rsel)>.mmlab{background:transparent!important;outline:0!important;border:0!important;box-shadow:none!important;padding:0!important;height:auto!important;text-decoration:none!important}
+.topbar.tbsplit .tbR{flex:none!important}
 /* fundo animado atrás de tudo */
 #efbg{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;transition:opacity .6s}#efbg.off{opacity:0}
 html[data-ui=light] #efbg,#efbg.lt{filter:invert(1) hue-rotate(180deg)}
@@ -4648,7 +4664,7 @@ function HRack(root,{items,start=0,onOpen,onFocus}){
   c.addEventListener('click',()=>{if(moved)return;const d=wrap(i-target);if(Math.abs(d)>.5){target=Math.round(target+d);run()}else onOpen&&onOpen(x,c,i)});
   st.appendChild(c);return c});
  const wrap=d=>{d=((d%N)+N)%N;return d>=N/2?d-N:d};
- function bleed(){const vw=document.documentElement.clientWidth,pr=root.parentElement.getBoundingClientRect();if(!pr.width)return;root.style.marginLeft=(-pr.left)+'px';root.style.marginRight='0';root.style.width=vw+'px'}
+ function bleed(){if(!root.parentElement)return;const vw=document.documentElement.clientWidth,pr=root.parentElement.getBoundingClientRect();if(!pr.width)return;root.style.marginLeft=(-pr.left)+'px';root.style.marginRight='0';root.style.width=vw+'px'}
  function size(){bleed();W=cards[0].offsetWidth||200;const H=root.clientHeight,ch=cards[0].offsetHeight,cy=Math.max(10,(H-ch)/2-14);root.style.setProperty('--cy',cy+'px');st.style.setProperty('--py',(cy+ch/2)+'px')}
  function lay(){cards.forEach((c,i)=>{const d=wrap(i-pos),a=Math.abs(d),s=Math.sign(d),m=Math.min(a,1);
    const o=Math.max(0,a-1),X=s*(m*1.39+o*1.42)*W,Z=(-m*.4-o*.2)*W,R=-s*(m*33-Math.min(o,1)*5);
@@ -4736,7 +4752,7 @@ const NV=['Iniciante','Intermediário','Avançado'];
 function bar(V){if(V.querySelector('.efbar'))return;const b=document.createElement('div');b.className='efh-type efbar';
  b.innerHTML='<button class="efh-vid" type="button"><span class="pl">'+PLAY+'</span><span class="t"></span><span class="d">em breve</span><span class="ch" role="button" aria-label="Escolher conteúdo">'+CHEV+'</span></button><div class="efvm" role="menu"></div><div class="efh-lv"><button class="sel" type="button" aria-haspopup="true">Seu nível <b></b>'+CHEV+'</button><button class="go" type="button" title="Ir para o meu nível" aria-label="Ir para o meu nível">'+GOI+'</button><div class="menu" role="menu"></div></div>';
  V.prepend(b);V.classList.add('efnomid');const vm=b.querySelector('.efvm'),vch=b.querySelector('.efh-vid .ch');const lvb=b.querySelector('.efh-lv'),sel=b.querySelector('.sel b'),menu=b.querySelector('.menu'),vt=b.querySelector('.t');
- const chips=()=>[...V.querySelectorAll('.chip[data-lv]')].filter(c=>c.offsetParent);
+ const chips=()=>{const A=[...V.querySelectorAll('.chip[data-lv]')].filter(c=>!c.closest('.efbar')&&!c.closest('[hidden]')),vis=A.filter(c=>c.offsetParent);return vis.length?vis:A};
  const cur=()=>{const c=chips();if(c.length){const p=c.find(x=>x.getAttribute('aria-pressed')==='true');return {j:p?+p.dataset.lv:null,own:1,list:c.map(x=>+x.dataset.lv)}}
    const H=window.EFH,L=H&&H.lvInfo?H.lvInfo():{j:null};return {j:L.j,fix:L.fix,list:[0,1,2]}};
  function paint(){const L=cur();if(L.j===3){sel.textContent='Professor';sel.style.setProperty('--n','#dcc49c')}else if(L.j!=null){sel.textContent=NV[L.j]||'';sel.style.setProperty('--n',E.NVC[L.j%3])}else{sel.textContent='escolha';sel.style.setProperty('--n','#8b8b86')}
@@ -4749,10 +4765,13 @@ function bar(V){if(V.querySelector('.efbar'))return;const b=document.createEleme
  document.addEventListener('click',e=>{if(!b.contains(e.target))b.classList.remove('vopen')});
  b.querySelector('.sel').onclick=e=>{e.stopPropagation();paint();lvb.classList.toggle('open')};
  document.addEventListener('click',e=>{if(!lvb.contains(e.target))lvb.classList.remove('open')});
- menu.onclick=e=>{const k=e.target.closest('button[data-j]');if(!k||k.disabled)return;const j=+k.dataset.j;const c=chips().find(x=>+x.dataset.lv===j);if(c)c.click();else if(window.EFH&&window.EFH.setLv)window.EFH.setLv(j);lvb.classList.remove('open');setTimeout(paint,60)};
+ menu.onclick=e=>{const k=e.target.closest('button[data-j]');if(!k||k.disabled)return;const j=+k.dataset.j;const c=chips().find(x=>+x.dataset.lv===j);if(c&&c.getAttribute('aria-pressed')!=='true')c.click();if(window.EFH&&window.EFH.setLv)window.EFH.setLv(j);lvb.classList.remove('open');setTimeout(paint,60);setTimeout(paint,400)};
  b.querySelector('.go').onclick=()=>{if(typeof tab==='function')tab('trilhas')};
  b.querySelector('.efh-vid').onclick=()=>{const v=V.querySelector('.acvid,.video');if(v&&v.offsetParent)v.scrollIntoView({behavior:'smooth',block:'center'})};
  new MutationObserver(ms=>{if(ms.every(m=>b.contains(m.target)))return;clearTimeout(paint.t);paint.t=setTimeout(paint,40)}).observe(V,{subtree:true,attributes:true,attributeFilter:['aria-pressed'],childList:true});
+ /* v5.17 (Rafael 18/12): the page opens on the content of the level chosen in "Seu nível" (Início or any page) */
+ const sync=()=>{if(V.hidden)return;const H=window.EFH,L=H&&H.lvInfo?H.lvInfo():{j:null};if(L.j==null||L.j>2)return;const c=chips().find(x=>+x.dataset.lv===L.j);if(c&&!c.disabled&&c.getAttribute('aria-pressed')!=='true'){c.click();setTimeout(paint,80)}};
+ new MutationObserver(()=>{if(!V.hidden)setTimeout(sync,120)}).observe(V,{attributes:true,attributeFilter:['hidden']});setTimeout(sync,200);
  paint()}
 function all(){document.querySelectorAll('main.content>.view').forEach(V=>{if(!['v-inicio','v-trilhas','v-repertorio'].includes(V.id))bar(V)})}
 if(document.readyState==='loading')addEventListener('DOMContentLoaded',()=>setTimeout(all,300));else setTimeout(all,300);setTimeout(all,1500);
@@ -4819,7 +4838,7 @@ if(document.readyState==='loading')addEventListener('DOMContentLoaded',later);el
  const home=()=>['v-inicio','v-trilhas'].some(id=>{const v=document.getElementById(id);return v&&!v.hidden})&&!document.querySelector('.study:not([hidden])');
  let tm=0,lastHome=false,state='full';
  const busy=()=>tb.matches(':hover,:focus-within')||!!document.querySelector('.efq.open')||!!tb.querySelector('[aria-expanded=true]');
- const meas=()=>{const L=tb.querySelector('.tbL'),R=tb.querySelector('.tbR');if(!L||!R)return;tb.style.setProperty('--lw',L.offsetWidth+'px');tb.style.setProperty('--rw',R.offsetWidth+'px')};
+ const meas=()=>{const L=tb.querySelector('.tbL'),R=tb.querySelector('.tbR');if(!L||!R)return;tb.style.setProperty('--lw',Math.max(L.offsetWidth,L.scrollWidth)+'px');tb.style.setProperty('--rw',Math.max(R.offsetWidth,R.scrollWidth)+'px')};
  const bar=()=>{for(const id of ['v-inicio','v-trilhas']){const v=document.getElementById(id);if(v&&!v.hidden)return v.querySelector('.efbar,.efh-type')}return null};
  const want=()=>state!=='gone';
  const glide=y=>{if(Math.abs(y-scrollY)>2)scrollTo({top:y,behavior:'smooth'})};
@@ -4828,9 +4847,16 @@ if(document.readyState==='loading')addEventListener('DOMContentLoaded',later);el
  function away(){if(state!=='pills'||busy())return;state='gone';tb.classList.add('tbhide');const b=bar();if(b){const T=window.EFTOP?EFTOP():20;glide(Math.max(0,b.getBoundingClientRect().top+scrollY-T))}}
  new MutationObserver(()=>{if(!home())return;const h=tb.classList.contains('tbhide');if(want()&&h)tb.classList.remove('tbhide');else if(!want()&&!h)tb.classList.add('tbhide')}).observe(tb,{attributes:true,attributeFilter:['class']});
  setInterval(()=>{const h=home();if(h&&!lastHome)open();lastHome=h},250);
- addEventListener('pointermove',e=>{if(!home())return;if(e.clientY<90){if(state==='gone')open()}else if(state==='pills')away()},{passive:true});
- addEventListener('touchstart',e=>{if(!home())return;const y=e.touches[0]&&e.touches[0].clientY;if(y<90){if(state==='gone')open()}else if(state==='pills')away()},{passive:true});
- addEventListener('resize',meas);setTimeout(meas,400)})();
+ /* v5.17 (Rafael 18/12): never move while the mouse is on (or heading to) the Aula / Seu nível pills or one of their menus is open */
+ const zone=(x,y,t)=>{const b=bar();if(b&&(t&&t.closest&&t.closest('.efbar,.efh-type')||b.querySelector('.open,.vopen')||b.classList.contains('vopen')))return 'pill';const r=b?b.getBoundingClientRect():null;
+  if(state==='gone'){return y<(r?Math.max(8,Math.min(90,r.top-4)):90)?'top':'mid'}
+  if(y<90)return 'top';if(r&&y<r.bottom+24)return 'pill';return 'low'};
+ const move=(x,y,t)=>{if(!home())return;const z=zone(x,y,t);if(z==='pill')return;if(z==='top'){if(state==='gone')open()}else if(z==='low'&&state==='pills')away()};
+ addEventListener('pointermove',e=>move(e.clientX,e.clientY,e.target),{passive:true});
+ addEventListener('touchstart',e=>{const T=e.touches[0];if(T)move(T.clientX,T.clientY,e.target)},{passive:true});
+ addEventListener('resize',meas);setTimeout(meas,400);setTimeout(meas,2000);try{document.fonts&&document.fonts.ready.then(meas)}catch(e){}
+ /* v5.17: pill widths follow their content (fonts/translation load late on some computers, Seu Professor fell outside the pill) */
+ try{const ro=new ResizeObserver(meas);const w=()=>{const L=tb.querySelector('.tbL'),R=tb.querySelector('.tbR');if(L&&R){ro.observe(L);ro.observe(R)}else setTimeout(w,300)};w()}catch(e){}})();
 
 /* v5.11 (Rafael 18/12): Repertório + Ritmos rhythm chips show the level color of each rhythm */
 (function(){const LV={country:0,valsa:0,guarania:0,rock:0,pop:0,worship:0,fox:0,funk:1,reggae:1,balada:1,baiao:1,vanera:1,vanerao:1,arrocha:1,bossa:2,'bossa nova':2,samba:2};
