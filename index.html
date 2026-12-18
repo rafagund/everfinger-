@@ -159,7 +159,350 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .lvrow .lvbt{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.lvrow .lvbt .btn{padding:0 10px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
-</head>
+<style id="ef-v3">
+/* ===== Everfinger · Vitrine de Trilhas (ideia do giga.ai sobre o design system do Everfinger) ===== */
+:root{--efe:cubic-bezier(.16,.84,.32,1)}
+.efr{position:relative;margin:clamp(6px,1.4vh,14px) 0 6px;isolation:isolate}
+.efr-glow{position:absolute;left:50%;top:44%;width:min(1100px,96%);height:120%;transform:translate(-50%,-50%);z-index:-1;pointer-events:none;
+ background:radial-gradient(48% 46% at 50% 50%,color-mix(in srgb,var(--efg,#f5c542) 22%,transparent),transparent 70%),radial-gradient(30% 30% at 22% 60%,color-mix(in srgb,var(--efg2,#3ddc84) 12%,transparent),transparent 70%),radial-gradient(30% 30% at 78% 60%,color-mix(in srgb,var(--efg2,#3ddc84) 12%,transparent),transparent 70%);
+ filter:blur(10px);transition:background 1.2s var(--efe)}
+@property --efg{syntax:'<color>';inherits:true;initial-value:#f5c542}
+@property --efg2{syntax:'<color>';inherits:true;initial-value:#3ddc84}
+.efr{transition:--efg 1.2s var(--efe),--efg2 1.2s var(--efe)}
+.efr-stage{position:relative;height:var(--rh);--cw:clamp(170px,13.4vw,214px);--ch:calc(var(--cw)*1.5);--rh:calc(var(--ch) + 56px);perspective:900px;perspective-origin:50% 42%;touch-action:pan-y;user-select:none;-webkit-user-select:none;overflow:visible}
+.efr-stage.drag{cursor:grabbing}
+.efc{position:absolute;left:50%;top:8px;width:var(--cw);height:var(--ch);margin-left:calc(var(--cw)/-2);border-radius:20px;cursor:pointer;transform-style:preserve-3d;will-change:transform;
+ transition:transform .95s var(--efe),filter .95s var(--efe),opacity .95s var(--efe)}
+.efc::after{content:"";position:absolute;left:8%;right:8%;bottom:-26px;height:22px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent);filter:blur(6px);z-index:-1}
+.efr-stage.drag .efc{transition:none}
+.efc .efff{position:absolute;inset:0;border-radius:inherit;overflow:hidden;background:#0b0b0b;border:1px solid rgba(255,255,255,.08);box-shadow:0 24px 50px rgba(0,0,0,.5)}
+.efc .efart{position:absolute;inset:0;background:
+ radial-gradient(120% 70% at 50% 30%,color-mix(in srgb,var(--c) 26%,transparent),transparent 62%),
+ repeating-linear-gradient(90deg,transparent 0 calc(var(--cw)/7 - 1px),rgba(255,255,255,.05) calc(var(--cw)/7 - 1px) calc(var(--cw)/7)),
+ linear-gradient(180deg,#121212,#070707)}
+.efc .efart::after{content:"";position:absolute;left:0;right:0;top:0;bottom:0;background:repeating-linear-gradient(180deg,transparent 0 46px,rgba(255,255,255,.045) 46px 48px);-webkit-mask:linear-gradient(180deg,#000 10%,transparent 70%);mask:linear-gradient(180deg,#000 10%,transparent 70%)}
+.efc .efgl{position:absolute;left:10px;right:10px;top:22%;text-align:center;font:800 clamp(28px,2.4vw,42px)/1 Inter,system-ui,sans-serif;letter-spacing:-.03em;color:var(--c);text-shadow:0 2px 22px color-mix(in srgb,var(--c) 45%,transparent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:transform .95s var(--efe)}
+.efc .efsh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 30%,transparent 46%,rgba(0,0,0,.75) 74%,rgba(0,0,0,.92))}
+.efc .efdp{position:absolute;inset:0;opacity:0;transition:opacity .95s var(--efe)}
+.efc.l .efdp{opacity:1;background:linear-gradient(90deg,transparent,rgba(0,0,0,.12) 30%,rgba(0,0,0,.6))}
+.efc.r .efdp{opacity:1;background:linear-gradient(270deg,transparent,rgba(0,0,0,.12) 30%,rgba(0,0,0,.6))}
+.efc .eflv{position:absolute;left:16px;top:15px;display:inline-flex;align-items:center;gap:6px;font:600 10.5px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.efc .eflv::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--n);box-shadow:0 0 8px var(--n)}
+.efc .eflk{position:absolute;right:14px;top:12px;width:16px;height:16px;color:rgba(255,255,255,.7)}
+.efc .eftx{position:absolute;left:16px;right:16px;bottom:16px;display:grid;gap:4px}
+.efc .eftx small{font:700 10px Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+.efc .eftx b{font:700 clamp(15px,1.15vw,18px)/1.2 Inter,system-ui,sans-serif;letter-spacing:-.01em;color:#f2f2f2}
+.efc .eftx span{font:400 12.5px/1.4 Inter,system-ui,sans-serif;color:#cfcfca;max-height:0;opacity:0;overflow:hidden;transition:max-height .6s var(--efe),opacity .5s var(--efe)}
+.efc .eftx em{justify-self:start;display:inline-flex;align-items:center;gap:6px;margin-top:6px;background:#f2f2f2;color:#111;font:700 12.5px Inter,system-ui,sans-serif;font-style:normal;padding:7px 14px;border-radius:999px;opacity:0;transform:translateY(6px);visibility:hidden;transition:opacity .4s var(--efe),transform .5s var(--efe),visibility 0s .5s}
+.efc .eftx em svg{width:10px;height:10px}
+.efc .eftx em:hover{background:#fff}
+.efc.c{cursor:default}
+.efc.c .efff{border-color:color-mix(in srgb,var(--c) 45%,rgba(255,255,255,.1));box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 0 1px color-mix(in srgb,var(--c) 20%,transparent)}
+.efc.c .eftx span{max-height:80px;opacity:1;transition-delay:.25s}
+.efc.c .eftx em{opacity:1;transform:none;visibility:visible;transition-delay:.3s,.3s,0s}
+.efc.c .efgl{transform:translateY(-4px) scale(1.04)}
+.efc.hid,.efc.hid *{visibility:hidden!important}
+/* níveis abaixo da vitrine */
+.efr-lv{display:flex;justify-content:center;gap:clamp(6px,1vw,10px);margin-top:4px;flex-wrap:wrap}
+.efr-lv button{position:relative;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.1);background:transparent;color:#9a9a96;font:500 13.5px Inter,system-ui,sans-serif;cursor:pointer;transition:color .3s,border-color .3s,background .3s}
+.efr-lv button::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--n);opacity:.55;transition:opacity .3s,box-shadow .3s}
+.efr-lv button:hover{color:#f2f2f2}
+.efr-lv button.on{color:#f2f2f2;border-color:color-mix(in srgb,var(--n) 55%,transparent);background:color-mix(in srgb,var(--n) 9%,transparent)}
+.efr-lv button.on::before{opacity:1;box-shadow:0 0 10px var(--n)}
+.efr-lv button i{font-style:normal;font-size:11.5px;color:#6f6f6b;font-variant-numeric:tabular-nums}
+.efr-d{text-align:center;color:#9a9a96;font:400 13.5px/1.5 Inter,system-ui,sans-serif;margin:10px auto 0;max-width:560px;min-height:20px;transition:opacity .35s}
+.efr-d.out{opacity:0}
+.efr-nav{position:absolute;top:calc(8px + var(--ch)/2 - 20px);z-index:60;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.12);background:rgba(10,10,10,.6);backdrop-filter:blur(10px);color:#f2f2f2;display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .3s,background .2s}
+.efr:hover .efr-nav{opacity:1}.efr-nav:hover{background:rgba(30,30,30,.8)}
+.efr-nav.p{left:clamp(4px,2vw,24px)}.efr-nav.n{right:clamp(4px,2vw,24px)}
+.efr-nav svg{width:14px;height:14px}
+/* abertura: o cartão cresce até cobrir a tela (FLIP) */
+.efcarry{position:fixed;inset:0;z-index:9999;display:none;overflow:hidden;pointer-events:none;background:#0b0b0b}
+.efcarry .efart,.efcarry .efgl{position:absolute}
+.efcarry .efart{inset:0;background:radial-gradient(70% 70% at 62% 42%,color-mix(in srgb,var(--c) 42%,transparent),transparent 68%),repeating-linear-gradient(90deg,transparent 0 calc(12.5vw - 1px),rgba(255,255,255,.05) calc(12.5vw - 1px) 12.5vw),repeating-linear-gradient(180deg,transparent 0 calc(16vh - 2px),rgba(255,255,255,.035) calc(16vh - 2px) 16vh),linear-gradient(180deg,#121212,#060606)}
+@media (max-width:700px){.efr-stage{--cw:150px}.efc.c .eftx span{display:none}.efc .efgl{font-size:28px}.efr-nav{display:none}}
+@media (prefers-reduced-motion:reduce){.efc,.efc *{transition:none!important}}
+.efcarry .efkgl{position:absolute;left:0;top:0;font-weight:800;line-height:1;font-family:Inter,system-ui,sans-serif;letter-spacing:-.03em;color:var(--c);text-shadow:0 4px 40px color-mix(in srgb,var(--c) 50%,transparent);white-space:nowrap;transform-origin:50% 50%;will-change:transform}
+/* tela da trilha aberta (história), no visual do Everfinger */
+.efst{position:fixed;inset:0;z-index:10000;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:end;gap:clamp(20px,4vw,60px);padding:clamp(24px,6vh,64px) clamp(20px,5vw,72px);pointer-events:none;font-family:Inter,system-ui,sans-serif;color:#f2f2f2;
+ background:linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.35) 60%,rgba(0,0,0,.1)),linear-gradient(0deg,rgba(0,0,0,.7),transparent 50%);opacity:0;transition:opacity .5s var(--efe)}
+.efst.in{opacity:1;pointer-events:auto}
+.efst .eftop{position:absolute;left:clamp(20px,5vw,72px);right:clamp(20px,5vw,72px);top:clamp(18px,3vh,30px);display:flex;justify-content:space-between;align-items:center}
+.efst .eftag{display:inline-flex;align-items:center;gap:8px;font:600 11px Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+.efst .eftag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--n);box-shadow:0 0 10px var(--n)}
+.efst .efx{height:36px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(10,10,10,.5);backdrop-filter:blur(10px);color:#f2f2f2;font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
+.efst .efx:hover{background:rgba(40,40,40,.7)}
+.efst .efsay{display:grid;gap:14px;max-width:620px;transform:translateY(18px);opacity:0;transition:transform .9s var(--efe) .15s,opacity .7s var(--efe) .15s}
+.efst.in .efsay{transform:none;opacity:1}
+.efst small{font:700 11px Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.efst h2{margin:0;font:700 clamp(34px,5vw,68px)/1.02 Inter,system-ui,sans-serif;letter-spacing:-.035em}
+.efst p{margin:0;font-size:clamp(15px,1.25vw,18px);line-height:1.5;color:#cfcfca;max-width:520px}
+.efst .efacts{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.efst .efgo{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 22px;border-radius:999px;background:#f2f2f2;color:#111;font:700 14.5px Inter,system-ui,sans-serif;border:0;cursor:pointer;text-decoration:none}
+.efst .efgo svg{width:11px;height:11px}
+.efst .efgo:hover{background:#fff}
+.efst .efsec{display:inline-flex;align-items:center;height:46px;padding:0 22px;border-radius:999px;border:1px solid rgba(255,255,255,.22);color:#f2f2f2;background:transparent;font:600 14.5px Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.efst .efchs{display:grid;gap:2px;align-self:end;justify-self:end;width:min(320px,100%);transform:translateY(18px);opacity:0;transition:transform .9s var(--efe) .3s,opacity .7s var(--efe) .3s}
+.efst.in .efchs{transform:none;opacity:1}
+.efst .efchs b{font:700 11px Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#9a9a96;margin-bottom:8px}
+.efst .efchs span{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid rgba(255,255,255,.1);font-size:14px;color:#e6e6e2}
+.efst .efchs span i{font-style:normal;font-size:11px;color:var(--n);font-variant-numeric:tabular-nums;width:18px}
+@media (max-width:760px){.efst{grid-template-columns:1fr;align-content:end}.efst .efchs{display:none}}
+/* ===== Nome Everfinger por trás, que acende sob o mouse (ideia do Umbra) ===== */
+.efname{position:absolute;left:0;right:0;transform:none!important;animation:none!important;justify-content:center;justify-items:center;text-align:center;z-index:-1;pointer-events:none;user-select:none;-webkit-user-select:none;white-space:nowrap;display:grid;font-family:'Righteous',Inter,system-ui,sans-serif;font-weight:400;letter-spacing:-.02em;line-height:.85}
+.efname span{grid-area:1/1;display:block}
+.efname .gh{color:rgba(255,255,255,.014)}
+.efname .lit{background:linear-gradient(90deg,#3ddc84,#f5c542 45%,#f08a3c 75%,#e0646c);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;transition:opacity .9s cubic-bezier(.16,.84,.32,1);
+ -webkit-mask-image:radial-gradient(320px 250px at var(--bx,50%) var(--by,60%),rgba(0,0,0,.42),rgba(0,0,0,.16) 45%,transparent 100%);mask-image:radial-gradient(320px 250px at var(--bx,50%) var(--by,60%),rgba(0,0,0,.42),rgba(0,0,0,.16) 45%,transparent 100%)}
+.efname.on .lit{opacity:1}
+@media (hover:none){.efname .lit{opacity:.3;-webkit-mask-image:radial-gradient(60% 70% at var(--bx,50%) 55%,rgba(0,0,0,.35),transparent);mask-image:radial-gradient(60% 70% at var(--bx,50%) 55%,rgba(0,0,0,.35),transparent);animation:efsweep 9s ease-in-out infinite alternate}}
+@keyframes efsweep{from{--bx:15%}to{--bx:85%}}
+@property --bx{syntax:'<length-percentage>';inherits:true;initial-value:50%}
+/* ===== Menu principal em pílula curva (ideia do Umbra) ===== */
+.efpill-edge{position:absolute;inset:0;border-radius:inherit;pointer-events:none;padding:1px;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.06) 40%,rgba(255,255,255,.04));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.efpill-edge::before{content:"";position:absolute;left:18%;right:18%;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent)}
+.top{position:sticky;top:0;background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-bottom:0!important;padding:12px max(3vw,12px) 0;pointer-events:none}
+.top::before{content:"";position:absolute;left:0;right:0;top:0;height:120px;pointer-events:none;background:linear-gradient(180deg,rgba(5,5,5,.94),rgba(5,5,5,.6) 50%,transparent);opacity:var(--tf,0);transition:opacity .4s;-webkit-mask:linear-gradient(180deg,#000 50%,transparent);mask:linear-gradient(180deg,#000 50%,transparent)}
+.top .wrap{position:relative;pointer-events:auto;max-width:1120px;height:64px;padding:0 10px 0 22px!important;border-radius:999px;background:rgba(22,22,24,.72);-webkit-backdrop-filter:blur(18px) saturate(120%);backdrop-filter:blur(18px) saturate(120%);box-shadow:0 10px 40px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.07)}
+.top nav{gap:30px!important;font-size:15px}
+.top nav a{position:relative;padding-bottom:3px;color:#8b8b93;transition:color .25s}
+.top nav a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:#f2f2f2;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.16,.84,.32,1)}
+.top nav a:hover{color:#f2f2f2}.top nav a:hover::after{transform:scaleX(1)}
+.top nav a.cur{color:#f2f2f2}.top nav a.cur::after{transform:scaleX(1);background:linear-gradient(90deg,#3ddc84,#f5c542,#f08a3c,#e0646c)}
+.top .btn{min-height:44px!important;border-radius:999px}
+.top .btn.sec{background:rgba(12,12,15,.6);border-color:rgba(255,255,255,.16)}
+#inicio{position:relative;isolation:isolate;overflow:hidden}
+#inicio .efname{bottom:-2%;font-size:clamp(6rem,17vw,17rem)}
+#niveis .levels .lv{transition:opacity .5s,box-shadow .5s}
+#niveis .levels.efon .lv{opacity:.55}
+#niveis .levels.efon .lv.efcur{opacity:1;box-shadow:inset 0 3px 0 var(--lc)}
+#niveis .efr{margin:clamp(18px,3vh,30px) 0 clamp(26px,4vh,40px)}
+@media(max-width:860px){.top .wrap{height:56px;padding:0 8px 0 16px!important}}
+/* ===== Everfinger · Início e Trilhas no movimento do giga (cores do app) ===== */
+.efh{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:calc(100vh - var(--efh-top,70px));font-family:Inter,system-ui,sans-serif;color:#f2f2f2;--e:cubic-bezier(.16,.84,.32,1)}
+.efh-type{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start;padding:clamp(18px,4vh,44px) 0 0;animation:efhrise 1s var(--e) both}
+@keyframes efhrise{from{opacity:0;transform:translateY(16px);filter:blur(6px)}}
+.efh-type h1{margin:0;font-weight:500;font-size:clamp(40px,4.6vw,76px);line-height:1;letter-spacing:-.045em;color:#f6f4f1}
+.efh-type .l{display:grid;gap:clamp(18px,2.6vh,28px);justify-items:start}
+.efh-type .r{display:grid;gap:clamp(18px,2.6vh,28px);padding-top:4px}
+.efh-type .r p{margin:0;font-size:clamp(15px,1.2vw,19px);line-height:1.5;color:#a9a9a4;max-width:560px;letter-spacing:-.005em}
+/* botão de vídeo (aula do assunto) */
+.efh-vid{display:inline-flex;align-items:center;gap:16px;height:56px;padding:4px 18px 4px 4px;border-radius:14px;border:0;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);color:#f2f2f2;cursor:pointer;font:500 16px Inter,system-ui,sans-serif;transition:background .3s,box-shadow .3s;max-width:100%}
+.efh-vid:hover{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.efh-vid .pl{flex:none;width:72px;height:48px;border-radius:10px;background:#000;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.efh-vid .pl svg{width:14px;height:14px;color:#fff;transition:transform .3s var(--e)}
+.efh-vid:hover .pl svg{transform:scale(1.15)}
+.efh-vid .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.efh-vid .t b{font-weight:500}
+.efh-vid .d{color:#8b8b86;font-variant-numeric:tabular-nums;white-space:nowrap}
+.efh-vid .t,.efh-vid .d{transition:opacity .3s}
+.efh-vid.sw .t,.efh-vid.sw .d{opacity:0}
+/* Seu nível (no lugar do "work email") */
+.efh-lv{position:relative;display:flex;align-items:center;gap:6px;height:56px;padding:4px;border-radius:14px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);max-width:620px}
+.efh-lv .sel{flex:1;min-width:0;height:100%;display:flex;align-items:center;gap:10px;padding:0 16px;border:0;background:transparent;color:#8b8b86;font:500 16px Inter,system-ui,sans-serif;cursor:pointer;text-align:left;border-radius:10px}
+.efh-lv .sel b{font-weight:500;color:#f2f2f2;display:inline-flex;align-items:center;gap:8px}
+.efh-lv .sel b::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--n,#8b8b86);box-shadow:0 0 10px var(--n,transparent)}
+.efh-lv .sel svg{width:12px;height:12px;margin-left:auto;opacity:.6;transition:transform .3s var(--e)}
+.efh-lv.open .sel svg{transform:rotate(180deg)}
+.efh-lv .go{flex:none;height:100%;padding:0 18px;border:0;border-radius:10px;background:#f4f4f2;color:#141414;font:500 15px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.2),0 6px 16px rgba(0,0,0,.25);transition:background .2s}
+.efh-lv .go:hover{background:#fff}
+.efh-lv .menu{position:absolute;left:0;top:calc(100% + 8px);z-index:40;min-width:260px;padding:6px;border-radius:12px;background:#0e0e0ef0;-webkit-backdrop-filter:blur(24px) saturate(1.2);backdrop-filter:blur(24px) saturate(1.2);box-shadow:0 0 0 1px rgba(255,255,255,.1),0 20px 50px rgba(0,0,0,.5);opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .25s,transform .35s var(--e)}
+.efh-lv.open .menu{opacity:1;transform:none;pointer-events:auto}
+.efh-lv .menu button{display:flex;width:100%;align-items:center;gap:10px;padding:10px 12px;border:0;border-radius:8px;background:transparent;color:rgba(255,255,255,.75);font:500 14.5px Inter,system-ui,sans-serif;cursor:pointer;text-align:left}
+.efh-lv .menu button::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--n)}
+.efh-lv .menu button:hover,.efh-lv .menu button.on{background:rgba(255,255,255,.07);color:#fff}
+.efh-lv .menu button small{margin-left:auto;color:#77776f;font-size:12px}
+.efh-lv .menu button:disabled{opacity:.45;cursor:default}
+.efh-lv .menu p{margin:6px 12px 4px;font-size:12px;color:#77776f}
+/* a vitrine */
+.efh-rack{position:relative;flex:1;min-height:calc(var(--ch) + 70px);margin:0 calc(-1*max(3vw,16px));--cw:clamp(150px,min(15.6vw,calc((100vh - 360px)/1.667)),300px);--ch:calc(var(--cw)*1.667)}
+.efh-stage{position:absolute;inset:0;perspective:calc(var(--cw)*1.385);perspective-origin:50% var(--py,50%);touch-action:pan-y;user-select:none;-webkit-user-select:none;overflow:hidden;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.efh-stage.drag{cursor:grabbing}
+.efh .efc{position:absolute;left:50%;top:var(--cy,30px);width:var(--cw);height:var(--ch);margin-left:calc(var(--cw)/-2);border-radius:calc(var(--cw)*.085);cursor:pointer;transform-style:preserve-3d;will-change:transform,filter;transition:none}
+.efh .efc .efff{position:absolute;inset:0;border-radius:inherit;overflow:hidden;background:#0a0a0b;box-shadow:0 24px 50px rgba(0,0,0,.45);border:0}
+.efh .efc .efpic{position:absolute;inset:-6%;background-size:cover;background-position:center;transform:translate3d(calc(var(--mx,0)*-18px),calc(var(--my,0)*-14px),0) scale(1.04);transition:transform .9s var(--e)}
+.efh .efc:hover .efpic{transform:translate3d(calc(var(--mx,0)*-18px),calc(var(--my,0)*-14px),0) scale(1.08)}
+.efh .efc .efsh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.48),transparent 34%,transparent 66%,rgba(0,0,0,.4))}
+.efh .efc .shine{position:absolute;inset:0;background:radial-gradient(60% 50% at calc(50% + var(--mx,0)*80%) calc(40% + var(--my,0)*60%),rgba(255,255,255,.14),transparent 70%);opacity:0;transition:opacity .5s}
+.efh .efc:hover .shine{opacity:1}
+.efh .efc .efdp{position:absolute;inset:0;opacity:var(--dk,0);background:linear-gradient(var(--dg,90deg),transparent,rgba(0,0,0,.15) 30%,rgba(0,0,0,.6))}
+.efh .efdot{position:absolute;right:18px;top:20px;width:8px;height:8px;border-radius:50%;background:var(--n);box-shadow:0 0 10px var(--n)}
+.efh .efgt{position:absolute;left:20px;right:34px;top:18px}
+.efh .efgt b{display:block;font-size:clamp(15px,1.15vw,18px);font-weight:500;letter-spacing:-.01em;line-height:1.2;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.4)}
+.efh .efgt span{display:block;font-size:13px;line-height:17px;color:rgba(255,255,255,.86);margin-top:3px;max-height:0;opacity:0;overflow:hidden;transition:max-height .6s var(--e),opacity .5s}
+.efh .efc.c .efgt span{max-height:70px;opacity:1;transition-delay:.2s}
+.efh .efopen{position:absolute;left:20px;bottom:20px;height:34px;padding:0 15px;display:inline-flex;align-items:center;border-radius:9px;background:#fff;color:#000;font:500 13.5px Inter,system-ui,sans-serif;font-style:normal;box-shadow:0 1px 2px rgba(0,0,0,.18),0 8px 20px rgba(0,0,0,.28);opacity:0;transform:translateY(6px);visibility:hidden;transition:opacity .4s,transform .5s var(--e),visibility 0s .5s;cursor:pointer}
+.efh .efopen:hover{background:#f2f2f2}
+.efh .efc.c .efopen{opacity:1;transform:none;visibility:visible;transition-delay:.25s,.25s,0s}
+.efh .efc.hid,.efh .efc.hid *{visibility:hidden!important}
+.efh .efc .eflk{position:absolute;right:14px;top:14px;width:16px;height:16px;color:rgba(255,255,255,.8)}
+.efh-floor{position:absolute;left:0;right:0;top:calc(var(--cy,30px) + var(--ch) + 6px);height:60px;pointer-events:none;background:radial-gradient(40% 50% at 50% 0,rgba(255,255,255,.05),transparent 70%)}
+.efh-nav{position:absolute;top:calc(var(--cy,30px) + var(--ch)/2 - 22px);z-index:5;width:44px;height:44px;border-radius:50%;border:0;background:rgba(20,20,20,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .3s,background .2s}
+.efh-rack:hover .efh-nav{opacity:1}.efh-nav:hover{background:rgba(40,40,40,.75)}
+.efh-nav.p{left:calc(max(3vw,16px) + 8px)}.efh-nav.n{right:calc(max(3vw,16px) + 8px)}
+.efh-nav svg{width:15px;height:15px}
+/* Início: só a nova primeira dobra; o conteúdo antigo continua no HTML */
+#v-inicio.efh-on>*:not(.efh):not(.efname){display:none!important}
+#v-trilhas.efh-on>*:not(.efh){display:none!important}
+/* Quem te guia: botão no menu de cima + painel de vidro */
+.tbqtg{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:999px;border:0;background:transparent;color:#cfcfca;font:500 14px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap;transition:color .2s,background .2s}
+.tbqtg:hover,.tbqtg[aria-expanded=true]{color:#fff;background:rgba(255,255,255,.07)}
+.tbqtg svg{width:10px;height:10px;opacity:.7;transition:transform .3s cubic-bezier(.16,.84,.32,1)}
+.tbqtg[aria-expanded=true] svg{transform:rotate(180deg)}
+.efq{position:fixed;z-index:60;width:min(860px,calc(100vw - 32px));max-height:calc(100vh - 120px);overflow:auto;padding:22px;border-radius:16px;background:#0e0e0ef2;-webkit-backdrop-filter:blur(24px) saturate(1.2);backdrop-filter:blur(24px) saturate(1.2);box-shadow:0 0 0 1px rgba(255,255,255,.1),0 30px 80px rgba(0,0,0,.6);opacity:0;transform:translateY(-8px) scale(.985);transform-origin:top right;pointer-events:none;transition:opacity .25s,transform .4s cubic-bezier(.16,.84,.32,1)}
+.efq.open{opacity:1;transform:none;pointer-events:auto}
+.efq .efq-h{font:600 11px Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8b8b86;margin:0 0 14px}
+.efq .qtg{margin:0!important;display:grid!important}
+@media (max-width:900px){
+ .efh{min-height:auto}
+ .efh-type{grid-template-columns:1fr;gap:18px}
+ .efh-vid{height:50px}.efh-vid .pl{width:56px;height:42px}
+ .efh-lv{height:52px}.efh-lv .go{padding:0 14px;font-size:14px}
+ .efh-rack{--cw:min(54vw,230px);min-height:calc(var(--ch) + 60px);margin-top:18px}
+ .efh-nav{display:none}
+}
+.efq .panel,.efq .hm-text,.efq .hm-hero{background:transparent!important;box-shadow:none!important;border:0!important;padding:0!important}
+.efq .qtg{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)!important;gap:28px!important;align-items:start}
+.efq .hm-photo{min-height:320px;border-radius:12px}
+.efq h1{font-size:clamp(30px,3vw,44px)!important}
+@media (max-width:760px){.efq .qtg{grid-template-columns:1fr!important}.efq .hm-photo{min-height:220px}}
+.efcarry .efpic{position:absolute;inset:0;background-size:cover!important;background-repeat:no-repeat!important;background-position:center 35%!important;transform-origin:50% 40%}
+.efh-lv .sel{white-space:nowrap}
+@media (max-width:900px){.efh-lv .sel{font-size:14px;padding:0 10px;gap:6px}.tbqtg.m{height:30px;padding:0 10px;font-size:13px;background:rgba(255,255,255,.06)}}
+/* ===== v4.1: sem textos, aula à esquerda e nível à direita, mesmo tamanho ===== */
+.efh-type{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:clamp(14px,2.4vh,26px) 0 0}
+.efh-vid,.efh-lv{width:clamp(300px,30vw,430px);height:56px;flex:none;box-sizing:border-box}
+.efh-vid{padding:4px 18px 4px 4px;font-size:15px}
+.efh-vid .t{flex:1;text-align:left}
+.efh-lv{padding:4px;gap:0;max-width:none}
+.efh-lv .sel{padding:0 14px 0 18px;font-size:15px}
+.efh-lv .sel svg{margin-left:auto;margin-right:4px}
+.efh-lv .go{width:72px;height:48px;padding:0;display:grid;place-items:center;border-radius:10px}
+.efh-lv .go svg{width:16px;height:16px;transition:transform .3s var(--e)}
+.efh-lv .go:hover svg{transform:translateX(3px)}
+.efh-lv .menu{left:auto;right:0}
+.efh-rack{margin-top:clamp(8px,2vh,24px)}
+@media (max-width:760px){
+ .efh-type{flex-direction:column;align-items:stretch;gap:10px}
+ .efh-vid,.efh-lv{width:100%;height:52px}
+ .efh-vid .pl,.efh-lv .go{width:58px;height:44px}
+ .efh-lv .menu{left:0;right:0;min-width:0}
+}
+/* ===== v4.3: cartões como antes, faixa de borda a borda sem cortes nem linha ===== */
+.efh-stage{overflow:visible;overflow-x:clip;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.efh-floor{display:none}
+.efh-nav.p{left:clamp(16px,4vw,64px)}.efh-nav.n{right:clamp(16px,4vw,64px)}
+.efh,#v-inicio.efh-on,#v-trilhas.efh-on{overflow:visible!important}
+/* acesso rápido: níveis dentro do cartão */
+.efh .eflvs{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 12px;max-height:0;opacity:0;overflow:hidden;transition:max-height .6s var(--e),opacity .5s}
+.efh .efc.c .eflvs{max-height:80px;opacity:1;transition-delay:.25s}
+.efh .eflvs li{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;color:var(--n);text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.efh .eflvs li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--n);box-shadow:0 0 8px var(--n)}
+.efh .efc:not(.c) .eflvs{max-height:40px;opacity:.85}
+.efh .efc:not(.c) .eflvs li{font-size:0;gap:0}
+.efh .efc:not(.c) .eflvs li::before{width:7px;height:7px}
+.efh .efc.c .eflvs li{padding:3px 9px 3px 7px;border-radius:999px;background:rgba(10,10,10,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+/* ===== acesso rápido: cartões no desenho dos quadros do app no ar (translúcidos, faixa de níveis) ===== */
+.efh .efc.efqc .efpic,.efh .efc.efqc .efsh{display:none}
+.efh .efc.efqc .efff{background:rgba(22,22,22,.9);-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 24px 50px rgba(0,0,0,.45)}
+.efh .efc.efqc .efff::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--stripe);opacity:.95}
+.efh .efc.efqc .efff::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ background:radial-gradient(120% 60% at 0% 0%,color-mix(in srgb,var(--n) 14%,transparent),transparent 60%),linear-gradient(180deg,rgba(255,255,255,.04),transparent 40%)}
+.efh .efc.efqc .shine{opacity:.6}
+.efh .efc.efqc .efgt{left:calc(var(--cw)*.11);right:calc(var(--cw)*.09);top:calc(var(--cw)*.12)}
+.efh .efc.efqc .efgt b{font-size:clamp(18px,calc(var(--cw)*.1),26px);font-weight:500;letter-spacing:-.02em;text-shadow:none}
+.efh .efc.efqc .efgt span{max-height:none!important;opacity:1!important;margin-top:6px;font-size:clamp(13px,calc(var(--cw)*.066),16px);line-height:1.35;color:#a9a9a4}
+.efh .efc.efqc .eflvs{max-height:none!important;opacity:1!important;margin-top:calc(var(--cw)*.09);flex-direction:column;gap:8px}
+.efh .efc.efqc .eflvs li,.efh .efc.efqc.c .eflvs li{font-size:clamp(13px,calc(var(--cw)*.066),16px)!important;gap:8px!important;padding:0!important;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;text-shadow:none}
+.efh .efc.efqc .eflvs li::before{width:8px;height:8px;box-shadow:none}
+.efh .efc.efqc .efqa{left:auto;right:calc(var(--cw)*.09);bottom:calc(var(--cw)*.09);width:44px;height:44px;padding:0;justify-content:center;border-radius:50%;
+ background:rgba(255,255,255,.06);color:#e9d3ad;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);opacity:1;transform:none;visibility:visible;transition:background .3s,transform .4s var(--e)}
+.efh .efc.efqc .efqa svg{width:18px;height:18px}
+.efh .efc.efqc.c .efqa{background:#f4f4f2;color:#141414;box-shadow:0 1px 2px rgba(0,0,0,.2),0 8px 20px rgba(0,0,0,.3)}
+.efh .efc.efqc:hover .efqa{transform:translateX(3px)}
+.efcarry.efqcar .efart{background-image:radial-gradient(70% 60% at 12% 18%,color-mix(in srgb,var(--c) 22%,transparent),transparent 70%),radial-gradient(60% 60% at 90% 90%,rgba(201,162,39,.10),transparent 70%),linear-gradient(180deg,#151515,#0b0b0b)!important;background-size:auto!important}
+.efcarry.efqcar::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--stripe);z-index:2}
+
+
+/* v5.5 botão Abrir centralizado = mesmo desenho do Praticar */
+.efh .efc.efqc .efqa{left:50%!important;right:auto!important;bottom:calc(var(--cw)*.09);transform:translateX(-50%);width:auto;height:calc(var(--cw)*.13);min-height:34px;max-height:46px;padding:0 calc(var(--cw)*.085);gap:8px;border-radius:12px;justify-content:center;display:inline-flex;align-items:center;font:500 clamp(12px,calc(var(--cw)*.05),15px)/1 Inter,system-ui,sans-serif;letter-spacing:-.005em;font-style:normal;white-space:nowrap;background:rgba(250,249,245,.1);color:#FAF9F5;border:1px solid rgba(250,249,245,.14);box-shadow:none}
+.efh .efc.efqc .efqa svg{width:calc(var(--cw)*.045);height:calc(var(--cw)*.045);min-width:11px;min-height:11px}
+.efh .efc.efqc.c .efqa{background:#FAF9F5;color:#1f1e1b;border-color:transparent;box-shadow:0 1px 2px rgba(0,0,0,.2),0 8px 22px rgba(0,0,0,.35)}
+.efh .efc.efqc:hover .efqa{transform:translateX(-50%) translateY(-1px)}
+/* v5.7 nome Everfinger mais baixo, sem encostar nos botões; trilha desce junto */
+@media (min-width:761px){
+ #v-inicio .efname{top:calc(clamp(10px,4vh,40px) + 58px)!important}
+ #v-inicio .efh-rack{transform:translateY(52px)}
+}
+/* v5.8 Quem te guia abre centralizado na tela */
+.efq{left:50%!important;right:auto!important;top:50%!important;width:min(900px,calc(100vw - 24px))!important;max-height:calc(100vh - 48px);transform:translate(-50%,-48%) scale(.985);transform-origin:center;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 30px 80px rgba(0,0,0,.6),0 0 0 100vmax rgba(0,0,0,0);transition:opacity .25s,transform .45s cubic-bezier(.16,.84,.32,1),box-shadow .35s}
+.efq.open{transform:translate(-50%,-50%);box-shadow:0 0 0 1px rgba(255,255,255,.1),0 30px 80px rgba(0,0,0,.6),0 0 0 100vmax rgba(0,0,0,.5)}
+/* v5.9 tema claro: os quadros do rack ficam iguais ao do tema escuro (vidro escuro, cores vivas dos níveis) */
+html[data-ui=light] .efh .efc.efqc>*{filter:invert(1) hue-rotate(180deg)}
+html[data-ui=light] .efh .efc.efqc{box-shadow:0 18px 40px -14px rgba(255,255,255,.35)}
+/* ===== Everfinger · site no mesmo visual do novo Início do app ===== */
+:root{--efe:cubic-bezier(.16,.84,.32,1)}
+@keyframes efrise{from{opacity:0;transform:translateY(18px);filter:blur(6px)}}
+/* tipografia do Início: leve, apertada, quase branca */
+h1,h2,.sec-h h2{font-weight:500!important;letter-spacing:-.045em!important;color:#f6f4f1}
+h3{font-weight:500!important;letter-spacing:-.02em}
+.lead,.sec-h p{color:#a9a9a4;letter-spacing:-.005em}
+/* botões: mesmos cantos e peso dos botões do Início */
+.btn{border-radius:12px!important;font-weight:500!important;letter-spacing:-.005em;transition:background .25s,box-shadow .3s,transform .25s var(--efe)!important}
+.btn.pri{box-shadow:0 1px 2px rgba(0,0,0,.2),0 8px 22px rgba(0,0,0,.35)}
+.btn.pri:hover{background:#fff}
+.btn.sec,.btn.ghost{background:rgba(255,255,255,.05)!important;border-color:transparent!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.13);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.btn.sec:hover,.btn.ghost:hover{background:rgba(255,255,255,.1)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.24)}
+.btn:active{transform:scale(.97)}
+/* cartões: contorno de vidro fino, sobem e brilham sob o mouse */
+.feats>*,.mods>*,#faq details,.levels{border-color:rgba(255,255,255,.1)!important;transition:border-color .4s,box-shadow .5s,transform .6s var(--efe)}
+.feats>*,.mods>*{position:relative;overflow:hidden;border-radius:18px!important}
+.mods>*{background:transparent!important}
+.feats>*::after,.mods>*::after,.plan::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .5s;
+ background:radial-gradient(60% 50% at calc(50% + var(--mx,0)*80%) calc(40% + var(--my,0)*60%),rgba(255,255,255,.08),transparent 70%)}
+.plan{position:relative;transition:transform .6s var(--efe),box-shadow .5s}
+.feats>*:hover,.mods>*:hover{border-color:rgba(255,255,255,.24)!important;transform:translateY(-4px);box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.feats>*:hover::after,.mods>*:hover::after,.plan:hover::after{opacity:1}
+.plan:hover{transform:translateY(-4px)}
+#faq details{background:transparent!important;border-radius:14px}
+#faq details:hover,#faq details[open]{border-color:rgba(255,255,255,.22)!important}
+.chip{border-radius:10px!important}
+/* vitrine dos níveis = a mesma do app, de borda a borda */
+.efh-site{min-height:0!important;margin:clamp(16px,3vh,36px) 0 clamp(18px,3vh,30px)}
+.efh-site .efh-rack{height:min(78vh,700px);--cw:clamp(170px,min(19vw,calc(min(78vh,700px)*.84/1.667)),340px)}
+#niveis{overflow:visible!important}
+/* entrada das seções, em cascata */
+.efrv{opacity:0}
+.efrv.efin{opacity:1;animation:efrise 1s var(--efe) both;animation-delay:calc(var(--efi,0)*.07s)}
+@media (prefers-reduced-motion:reduce){.efrv{opacity:1!important;animation:none!important}}
+/* v5.10 (Rafael 18/12): menu de cima em duas pílulas, como no app */
+.top .wrap.tbsplit{background:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;padding:0!important;justify-content:space-between;gap:16px}
+.top .wrap.tbsplit>.efpill-edge{display:none!important}
+.top .wrap.tbsplit .tbpill{display:flex;align-items:center;gap:clamp(18px,3vw,48px);height:100%;padding:0 10px 0 22px;border-radius:999px;background:rgba(22,22,24,.72);box-shadow:0 10px 40px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.07);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);box-sizing:border-box}
+.top .wrap.tbsplit .tbR{padding:0 10px}
+@media (max-width:760px){.top .wrap.tbsplit .tbL{padding:0 14px}.top .wrap.tbsplit .tbL nav{display:none}}
+/* v5.10: trilhas do site = cartões translúcidos do app, botão Abrir claro em todos (igual ao app) */
+.efh-site{--efw:#FAF9F5}
+.efh-site .efopen{background:#FAF9F5!important;color:#1f1e1b!important}
+.efh-site .efopen:hover{background:#fff!important}
+/* v5.11 (Rafael 18/12): no site os quadros são só demonstrativos — sem botão Abrir, sem abrir */
+.efh-site .efopen,.efh-site .efqa{display:none!important}
+.efh-site .efc{cursor:grab}
+/* fundo animado atrás de tudo */
+#efbg{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;transition:opacity .6s}#efbg.off{opacity:0}
+html[data-ui=light] #efbg,#efbg.lt{filter:invert(1) hue-rotate(180deg)}
+body>.app,body>#app,body>main,body>.wrap{position:relative;z-index:1}
+html body,html .app,html main.content,html[data-ui] body,html[data-ui] .app,html[data-ui] main.content,html[data-ui=light] body,html[data-ui=light] .app,html[data-ui=light] main.content{background-color:transparent!important;background-image:none!important}
+html{background:#070707}
+html[data-ui=light]{background:#000!important}
+main.content .view.efcmp>.efbar::before{background:transparent!important}
+main.content .view.efcmp:not(#v-repertorio):not(#v-ritmos)>.head{visibility:hidden}
+.efh-type .efh-vid,.efh-type .efh-lv,.efbar .efh-vid,.efbar .efh-lv,main.content .view .acsug,main.content .view .card,main.content .view .panel,main.content .view .rcard,main.content .view .rp-item{-webkit-backdrop-filter:blur(16px) saturate(1.1);backdrop-filter:blur(16px) saturate(1.1)}
+.efh-type .efh-vid,.efh-type .efh-lv,.efbar .efh-vid,.efbar .efh-lv{background-color:rgba(16,16,16,.88)!important}
+
+</style></head>
 <body>
 
 <header class="top"><div class="wrap">
@@ -318,5 +661,360 @@ const Q=[
 document.getElementById('faqs').innerHTML=Q.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
 }
 </script>
-</body>
+<script id="ef-v3-js">
+window.TRILHAS=[
+{nv:'Iniciante',d:'Primeiros acordes, ritmos básicos e as ferramentas para estudar sozinho.',itens:[
+ {id:'l1',cat:'Acordes',t:'Lista de Acordes I',d:'Os primeiros acordes abertos, com som, diagrama e prática de troca.',g:'C · G',tab:'acordes',p:'Lista de Acordes I'},
+ {id:'l2',cat:'Acordes',t:'Lista de Acordes II',d:'Mais acordes abertos, maiores e menores, para tocar as primeiras músicas.',g:'Am',tab:'acordes',p:'Lista de Acordes II'},
+ {id:'country',cat:'Ritmos',t:'Country',d:'Baixo e batida em 2 tempos, o ritmo mais simples para começar.',g:'T ↓',tab:'ritmos',r:'country'},
+ {id:'valsa',cat:'Ritmos',t:'Valsa',d:'Ritmo em 3 tempos: baixo no 1 e duas batidas.',g:'3/4',tab:'ritmos',r:'valsa'},
+ {id:'guarania',cat:'Ritmos',t:'Guarânia',d:'Ritmo em 3 tempos com o balanço da música paraguaia e sertaneja.',g:'3/4',tab:'ritmos',r:'guarania'},
+ {id:'rock',cat:'Ritmos',t:'Rock',d:'Batida firme em colcheias, com acentos.',g:'↓↓',tab:'ritmos',r:'rock'},
+ {id:'worship',cat:'Ritmos',t:'Pop',d:'Semicolcheias com a mão sempre em movimento.',g:'↓↓↑',tab:'ritmos',r:'worship'},
+ {id:'fox',cat:'Ritmos',t:'Fox',d:'Batidas alternadas ↓↑ em todo o compasso.',g:'↓↑↓↑',tab:'ritmos',r:'fox'},
+ {id:'afinador',cat:'Ferramentas',t:'Afinador',d:'Afine o violão pelo microfone antes de cada estudo.',g:'♪',tab:'afinador'},
+ {id:'metronomo',cat:'Ferramentas',t:'Metrônomo',d:'Estude no tempo e aumente o andamento aos poucos.',g:'♩=60',tab:'metronomo'},
+ {id:'rep-i',cat:'Repertório',t:'Músicas do nível Iniciante',d:'Músicas com os acordes e ritmos deste nível para praticar.',g:'♫',tab:'repertorio'}]},
+{nv:'Intermediário',d:'Pestanas, novos acordes, mais ritmos, dedilhado e as primeiras escalas.',itens:[
+ {id:'l3',cat:'Acordes',t:'Lista de Acordes III',d:'Acordes com pestana, como F e Bm, e as trocas mais comuns.',g:'F · Bm',tab:'acordes',p:'Lista de Acordes III'},
+ {id:'ab',cat:'Acordes',t:'Acordes Abertos',d:'Formas abertas para enriquecer o som do violão.',g:'E',tab:'acordes',p:'Acordes Abertos'},
+ {id:'c9',cat:'Acordes',t:'Acordes com 9',d:'A nona que dá cor aos acordes maiores e menores.',g:'add9',tab:'acordes',p:'Acordes com 9'},
+ {id:'sus',cat:'Acordes',t:'Acordes Suspensos',d:'sus2 e sus4, e como resolver no acorde maior.',g:'sus4',tab:'acordes',p:'Acordes Suspensos'},
+ {id:'pest',cat:'Pestanas',t:'Pestanas',d:'Formas móveis com pestana pelo braço, na forma de Mi e de Lá.',g:'I',tab:'pestanas'},
+ {id:'funk',cat:'Ritmos',t:'Funk',d:'Semicolcheias ↓↑ nos 4 tempos, som seco e percussivo.',g:'↓↑',tab:'ritmos',r:'funk'},
+ {id:'reggae',cat:'Ritmos',t:'Reggae',d:'A batida no contratempo, característica do reggae.',g:'·↑',tab:'ritmos',r:'reggae'},
+ {id:'balada',cat:'Ritmos',t:'Balada',d:'Ritmo em 6/8 para baladas e músicas lentas.',g:'6/8',tab:'ritmos',r:'balada'},
+ {id:'baiao',cat:'Ritmos',t:'Baião',d:'O ritmo nordestino com baixo e batida sincopados.',g:'T ↓',tab:'ritmos',r:'baiao'},
+ {id:'vanera',cat:'Ritmos',t:'Vanera',d:'O ritmo gaúcho, animado e dançante.',g:'2/4',tab:'ritmos',r:'vanera'},
+ {id:'arrocha',cat:'Ritmos',t:'Arrocha',d:'O ritmo romântico e lento, com batida abafada.',g:'↓x',tab:'ritmos',r:'arrocha'},
+ {id:'dedilhado',cat:'Dedilhado',t:'Principais Fórmulas',d:'Os dedilhados mais usados, com polegar, indicador, médio e anelar.',g:'P I M A',tab:'arpejo',r:'dedilhado'},
+ {id:'esc-M',cat:'Escalas',t:'Escala maior',d:'A base de toda a harmonia, no braço e no tempo.',g:'1 2 3',tab:'escalas',e:'M'},
+ {id:'esc-m',cat:'Escalas',t:'Escala menor',d:'A menor natural, relativa da maior, no braço e no tempo.',g:'1 2 ♭3',tab:'escalas',e:'m'},
+ {id:'rep-m',cat:'Repertório',t:'Músicas do nível Intermediário',d:'Músicas com pestanas e os ritmos deste nível.',g:'♫',tab:'repertorio'}]},
+{nv:'Avançado',d:'O braço todo: CAGED, campo harmônico, tétrades e ritmos sofisticados.',itens:[
+ {id:'c7',cat:'Acordes',t:'Acordes com sétima',d:'Tétrades: 7, 7M, m7 e m7(b5) em todas as tônicas.',g:'7M',tab:'acordes',p:'Acordes com sétima'},
+ {id:'caged',cat:'CAGED',t:'CAGED',d:'As cinco formas abertas pelo braço, em qualquer tom.',g:'C A G E D',tab:'caged'},
+ {id:'campo',cat:'Harmonia',t:'Campo Harmônico',d:'Tríades e tétrades, tom maior e modos menores.',g:'I IV V',tab:'quintas'},
+ {id:'esc-pm',cat:'Escalas',t:'Pentatônica menor',d:'A escala mais usada em rock, blues e pop.',g:'5',tab:'escalas',e:'pm'},
+ {id:'esc-pM',cat:'Escalas',t:'Pentatônica maior',d:'Som alegre, muito usado no country e no sertanejo.',g:'5',tab:'escalas',e:'pM'},
+ {id:'esc-bl',cat:'Escalas',t:'Escala blues',d:'A pentatônica menor com a blue note.',g:'♭5',tab:'escalas',e:'bl'},
+ {id:'bossa',cat:'Ritmos',t:'Bossa Nova',d:'A batida da bossa, com baixo e acordes separados.',g:'BOSSA NOVA',tab:'ritmos',r:'bossa'},
+ {id:'samba',cat:'Ritmos',t:'Samba',d:'Baixo no polegar e acordes sincopados, no balanço do samba.',g:'SAMBA',tab:'ritmos',r:'samba'},
+ {id:'esc-m',cat:'Escalas',t:'Menor natural',d:'A relativa menor, com as mesmas notas da maior.',g:'♭3',tab:'escalas',e:'m'},
+ {id:'esc-bl',cat:'Escalas',t:'Blues',d:'Pentatônica menor com a blue note.',g:'♭5',tab:'escalas',e:'bl'},
+ {id:'rep-a',cat:'Repertório',t:'Músicas do nível Avançado',d:'Músicas com tétrades, ritmos avançados e transposição.',g:'♫',tab:'repertorio'}]}];
+/* ===== Everfinger · Vitrine de Trilhas: núcleo (arco côncavo, arrastar, setas, teclado, abertura FLIP) ===== */
+(function(){
+const PLAY='<svg viewBox="0 0 20 20"><path d="M6 3.5l11 6.5-11 6.5z" fill="currentColor"/></svg>';
+const LOCK='<svg class="eflk" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V7a5 5 0 0110 0v3h1a1 1 0 011 1v9a1 1 0 01-1 1H6a1 1 0 01-1-1v-9a1 1 0 011-1zm2 0h6V7a3 3 0 00-6 0z"/></svg>';
+const esc=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+function Rack(root,{list,levels,start=0,cta='Acessar',onOpen,onFocus}){
+ root.classList.add('efr');
+ root.innerHTML='<div class="efr-glow"></div><div class="efr-stage" tabindex="0" aria-roledescription="vitrine" aria-label="Trilhas"></div>'+
+  '<button class="efr-nav p" aria-label="Anterior"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12.5 4l-6 6 6 6"/></svg></button>'+
+  '<button class="efr-nav n" aria-label="Próxima"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7.5 4l6 6-6 6"/></svg></button>'+
+  (levels?'<div class="efr-lv">'+levels.map((L,j)=>'<button type="button" data-j="'+j+'" style="--n:'+L.n+'">'+esc(L.nv)+' <i>'+L.count+'</i></button>').join('')+'</div><p class="efr-d"></p>':'');
+ const st=root.querySelector('.efr-stage');let act=Math.max(0,Math.min(list.length-1,start)),items=[],lastLv=-1;
+ items=list.map((x,i)=>{const c=document.createElement('div');c.className='efc';c.style.setProperty('--c',x.c);c.style.setProperty('--n',x.n);c.dataset.i=i;
+  if(x.pic)c.innerHTML='<div class="efff"><div class="efart efpic" style="background-image:'+x.pic.replace(/"/g,'&quot;')+'"></div><div class="efsh"></div><div class="efdp"></div></div><i class="efdot"></i>'+(x.lock?LOCK:'')+
+   '<div class="efgt"><b>'+esc(x.t)+'</b><span>'+esc(x.s||x.d||'')+'</span></div><em class="efopen" role="button" tabindex="-1">'+esc(cta)+'</em>';
+  else c.innerHTML='<div class="efff"><div class="efart"></div><div class="efgl">'+esc(x.g||x.t)+'</div><div class="efsh"></div><div class="efdp"></div></div><span class="eflv">'+esc(x.nv)+'</span>'+(x.lock?LOCK:'')+
+   '<div class="eftx"><small>'+esc(x.cat)+'</small><b>'+esc(x.t)+'</b><span>'+esc(x.d||'')+'</span><em role="button" tabindex="-1">'+esc(cta)+' '+PLAY+'</em></div>';
+  c.addEventListener('click',e=>{if(moved)return;if(i!==act){act=i;lay()}else if(e.target.closest('em')||e.target.closest('.efff'))open(i)});
+  st.appendChild(c);return c});
+ function lay(off=0){const w=items[0]?items[0].offsetWidth:200,gap=w*.1;
+  items.forEach((c,i)=>{const d=i-act+off,a=Math.abs(d),s=Math.sign(d);
+   const e=Math.min(a,1)*(w+gap)+Math.max(0,a-1)*(w*.84+gap);
+   c.style.transform='translate3d('+(s*e)+'px,0,'+(Math.min(a,3)*18)+'px) rotateY('+(-s*Math.min(a,2.5)*12)+'deg)';
+   c.style.filter=a>1.4?'blur('+Math.min(7,(a-1.2)*3.2).toFixed(2)+'px) brightness('+Math.max(.55,1-(a-1.2)*.14).toFixed(2)+')':'none';
+   c.style.zIndex=50-Math.round(a*2);c.style.opacity=a>4.6?0:1;c.style.pointerEvents=a>4.6?'none':'';
+   c.classList.toggle('c',Math.round(d)===0&&off===0);c.classList.toggle('l',d<-.5);c.classList.toggle('r',d>.5)});
+  if(!off){const x=list[act];if(!x)return;root.style.setProperty('--efg',x.c);root.style.setProperty('--efg2',x.n);
+   if(levels&&x.j!==lastLv){lastLv=x.j;root.querySelectorAll('.efr-lv button').forEach(b=>b.classList.toggle('on',+b.dataset.j===x.j));
+    const p=root.querySelector('.efr-d');p.classList.add('out');setTimeout(()=>{p.textContent=levels[x.j].d||'';p.classList.remove('out')},220)}
+   onFocus&&onFocus(x,act)}}
+ function go(n){act=Math.max(0,Math.min(items.length-1,act+n));lay()}
+ function to(i){act=Math.max(0,Math.min(items.length-1,i));lay()}
+ let sx=null,moved=false,last=0;
+ st.addEventListener('pointerdown',e=>{if(e.button)return;sx=e.clientX;moved=false;last=0});
+ addEventListener('pointermove',e=>{if(sx===null)return;const dx=e.clientX-sx;if(!moved&&Math.abs(dx)>7){moved=true;st.classList.add('drag')}if(moved){last=-dx/(items[0].offsetWidth*1.05);lay(-last)}});
+ addEventListener('pointerup',()=>{if(sx===null)return;sx=null;st.classList.remove('drag');if(moved){act=Math.max(0,Math.min(items.length-1,Math.round(act+last)));lay();setTimeout(()=>moved=false,60)}});
+ st.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)&&Math.abs(e.deltaX)>10){e.preventDefault();if(!st._w){st._w=1;go(e.deltaX>0?1:-1);setTimeout(()=>st._w=0,380)}}},{passive:false});
+ st.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(1);e.preventDefault()}else if(e.key==='ArrowLeft'){go(-1);e.preventDefault()}else if(e.key==='Enter')open(act)});
+ root.querySelector('.efr-nav.p').onclick=()=>go(-1);root.querySelector('.efr-nav.n').onclick=()=>go(1);
+ root.querySelectorAll('.efr-lv button').forEach(b=>b.onclick=()=>{const j=+b.dataset.j,i=list.findIndex(x=>x.j===j);if(i>=0)to(i)});
+ const ro=new ResizeObserver(()=>lay());ro.observe(st);
+ function open(i){const c=items[i],x=list[i];if(!c)return;onOpen&&onOpen(x,c,i)}
+ requestAnimationFrame(()=>lay());
+ return {lay,go,to,get act(){return act},items,list,root}}
+/* cartão → tela cheia (ou um retângulo alvo). Devolve uma função que desfaz no sentido contrário. */
+function grow(card,target,{dur=900}={}){const ff=card.querySelector('.efff');
+ const k=document.createElement('div');k.className='efcarry'+(card.classList.contains('efqc')?' efqcar':'');if(card.classList.contains('efqc'))k.style.setProperty('--stripe',card.style.getPropertyValue('--stripe'));k.style.setProperty('--c',getComputedStyle(card).getPropertyValue('--c'));
+ const pic=card.querySelector('.efpic');k.innerHTML='<div class="efart'+(pic?' efpic':'')+'"'+(pic?' style="background-image:'+pic.style.backgroundImage.replace(/"/g,'&quot;')+'"':'')+'></div><div class="efkgl">'+(pic?'':card.querySelector('.efgl').innerHTML)+'</div>';document.body.appendChild(k);
+ const ins=(r,rad)=>{const W=innerWidth,H=innerHeight;return 'inset('+r.top+'px '+(W-r.left-r.width)+'px '+(H-r.top-r.height)+'px '+r.left+'px round '+rad+'px)'};
+ const r=ff.getBoundingClientRect();const FULL='inset(0px 0px 0px 0px round 0px)';
+ Object.assign(k.style,{display:'block',clipPath:ins(r,20)});card.classList.add('hid');
+ const gle=card.querySelector('.efgl')||card.querySelector('.efff'),gr=gle.getBoundingClientRect(),kg=k.querySelector('.efkgl');kg.style.fontSize=getComputedStyle(gle).fontSize;
+ if(pic){const ap=k.querySelector('.efart');ap.animate([{transform:'scale(1)'},{transform:'scale(1.07)'}],{duration:9000,easing:'linear',fill:'forwards'})}
+ k._g0='translate('+(gr.left+gr.width/2)+'px,'+(gr.top+gr.height/2)+'px) translate(-50%,-50%) scale(1)';k._g1='translate('+(innerWidth*.7)+'px,'+(innerHeight*.4)+'px) translate(-50%,-50%) scale(3.4)';kg.style.transform=k._g0;
+ const an=k.animate([{clipPath:ins(r,20)},{clipPath:FULL}],{duration:dur,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'});
+ return {el:k,done:an.finished,back(d2=1300){const r2=ff.getBoundingClientRect(),W=innerWidth,H=innerHeight,fw=Math.min(W*.52,760),fh=Math.min(H*.6,fw*.62);
+   const M={offset:.45,clipPath:ins({left:(W-fw)/2,top:(H-fh)/2,width:fw,height:fh},18)};
+   const b=k.animate([{clipPath:FULL},M,{clipPath:ins(r2,20)}],{duration:d2,easing:'cubic-bezier(.65,0,.25,1)',fill:'forwards'});return b.finished.then(()=>{card.classList.remove('hid');k.remove()})},
+  fade(d2=450){const f=k.animate([{opacity:1},{opacity:0}],{duration:d2,fill:'forwards'});return f.finished.then(()=>{card.classList.remove('hid');k.remove()})}}}
+window.EFR={Rack,grow,esc};
+})();
+/* abrir uma trilha: cartão cresce até a tela cheia, mostra a trilha; Voltar = tela cheia → quadro no centro → cartão */
+(function(){const E=window.EFR,PLAY='<svg viewBox="0 0 20 20"><path d="M6 3.5l11 6.5-11 6.5z" fill="currentColor"/></svg>';let busy=false;
+E.story=function(x,card,{go,goLabel='Começar',sec,chapters=[]}={}){if(busy)return;busy=true;
+ const g=E.grow(card,null,{dur:1050});const ov=document.createElement('div');ov.className='efst';ov.style.setProperty('--c',x.c);ov.style.setProperty('--n',x.n);
+ ov.innerHTML='<div class="eftop"><span class="eftag">'+E.esc(x.tag||(x.nv+' · '+x.cat))+'</span><button class="efx" type="button">Voltar</button></div>'+
+  '<div class="efsay"><small>'+E.esc(x.kicker||('Trilha '+x.nv))+'</small><h2>'+E.esc(x.t)+'</h2><p>'+E.esc(x.d||'')+'</p><div class="efacts"><button class="efgo" type="button">'+E.esc(goLabel)+' '+PLAY+'</button>'+(sec?'<a class="efsec" href="'+E.esc(sec.href)+'">'+E.esc(sec.label)+'</a>':'')+'</div></div>'+
+  (chapters.length?'<div class="efchs"><b>Nesta trilha</b>'+chapters.map((c,i)=>'<span><i>'+String(i+1).padStart(2,'0')+'</i>'+E.esc(c)+'</span>').join('')+'</div>':'');
+ document.body.appendChild(ov);const kgl=g.el.querySelector('.efkgl');if(kgl)kgl.animate([{opacity:1,transform:g.el._g0},{opacity:.5,transform:g.el._g1}],{duration:1300,easing:'cubic-bezier(.16,.84,.32,1)',fill:'forwards'});
+ setTimeout(()=>ov.classList.add('in'),620);
+ const close=()=>{ov.classList.remove('in');if(kgl)kgl.animate([{opacity:.5,transform:g.el._g1},{opacity:1,transform:g.el._g0}],{duration:1350,easing:'cubic-bezier(.65,0,.25,1)',fill:'forwards'});
+  setTimeout(()=>{ov.remove();g.back().then(()=>busy=false)},250);removeEventListener('keydown',k)};
+ const k=e=>{if(e.key==='Escape')close()};addEventListener('keydown',k);
+ ov.querySelector('.efx').onclick=close;
+ ov.querySelector('.efgo').onclick=()=>{removeEventListener('keydown',k);if(go)go();ov.classList.remove('in');setTimeout(()=>{ov.remove();g.fade(500).then(()=>busy=false)},200)};
+ const s=ov.querySelector('.efsec');if(s)s.addEventListener('click',()=>{removeEventListener('keydown',k);ov.classList.remove('in');setTimeout(()=>{ov.remove();g.fade(500).then(()=>busy=false)},150)})};
+})();
+
+(function(){const E=window.EFR;
+E.name=function(host,word='Everfinger'){if(!host||host.querySelector(':scope>.efname'))return;const n=document.createElement('div');n.className='efname';n.setAttribute('aria-hidden','true');
+ n.innerHTML='<span class="gh">'+word+'</span><span class="lit">'+word+'</span>';host.prepend(n);
+ host.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=n.getBoundingClientRect();n.style.setProperty('--bx',(e.clientX-r.left)+'px');n.style.setProperty('--by',(e.clientY-r.top)+'px');n.classList.add('on')});
+ host.addEventListener('pointerleave',()=>n.classList.remove('on'));return n};
+E.edge=function(el){if(!el||el.querySelector(':scope>.efpill-edge'))return;const d=document.createElement('i');d.className='efpill-edge';el.appendChild(d)};
+E.CHAP={Acordes:['Diagrama e som de cada acorde','Vídeo da lista','Estudo de mudanças','Praticar com ritmo','Sugestões de músicas'],Ritmos:['Ouvir a batida','Desenho da mão','Praticar no metrônomo','Praticar com bateria','Músicas no repertório'],
+ Escalas:['Notas no braço','Graus da escala','Praticar no tempo'],Pestanas:['Formas na 6ª e na 5ª corda','Estudo de mudanças','Praticar'],Dedilhado:['Fórmulas P I M A','Praticar com o acorde'],
+ Repertório:['Músicas do nível','Cifra e vídeo','Tocar junto'],CAGED:['As cinco formas','Pelo braço em qualquer tom'],Harmonia:['Tríades','Tétrades','Tom maior e modos menores'],Ferramentas:[]};
+E.CC={Acordes:'#dcc49c',Ritmos:'#e0646c',Escalas:'#3ddc84',Ferramentas:'#9fb4c7',Repertório:'#c79fd8',Pestanas:'#e0a15a',Dedilhado:'#e07f9a',CAGED:'#dcc49c',Harmonia:'#7fc4c4'};
+E.NVC=['#3ddc84','#f5c542','#e0646c'];
+E.flat=T=>T.flatMap((L,j)=>L.itens.map(x=>({...x,nv:L.nv,j,c:E.CC[x.cat]||'#dcc49c',n:E.NVC[j%3]})));
+E.levels=T=>T.map((L,j)=>({nv:L.nv,d:L.d,n:E.NVC[j%3],count:L.itens.length}));
+})();
+
+(function(){
+const PAL={ // parede: escuro, meio, luz
+ plum:['#2a1426','#6e3a5e','#c98aa8'], amber:['#2b1a0e','#7a4a22','#e0a66a'], rose:['#2e1218','#7d3442','#e08a8f'],
+ violet:['#1c1630','#4c3a7a','#a592e0'], teal:['#0f1f22','#2c5a5e','#8cc6c4'], wine:['#260c14','#6b1f33','#c4687c'],
+ olive:['#1a1c10','#4f5428','#c2c27a'], ink:['#121420','#34405e','#8fa2d4'], sand:['#241c14','#6a5238','#d8b98a'], wood:['#1e130c','#5a361e','#c98f5a']};
+function svgURI(s){return 'url("data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)+'")'}
+function bokeh(p,seed,n){let r='',x=seed*9301%233;for(let i=0;i<n;i++){x=(x*9301+49297)%233280;const cx=x%400,cy=(x/7)%300,rr=18+(x%40);r+=`<circle cx="${cx}" cy="${cy}" r="${rr}" fill="${i%2?p[2]:'#fff'}" opacity="${.05+(i%3)*.05}"/>`}return `<g filter="url(#b)">${r}</g>`}
+function scene(kind,p,seed,opt={}){
+ const lv=opt.c||'#ffd28a';let body='';
+ const defs=`<defs><filter id="b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter><filter id="s"><feGaussianBlur stdDeviation="2.2"/></filter><filter id="g"><feGaussianBlur stdDeviation="6"/></filter>
+  <linearGradient id="room" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p[1]}"/><stop offset=".55" stop-color="${p[0]}"/><stop offset="1" stop-color="#050404"/></linearGradient>
+  <radialGradient id="lamp" cx="${opt.lx||.75}" cy=".18" r=".7"><stop offset="0" stop-color="${p[2]}" stop-opacity=".75"/><stop offset="1" stop-color="${p[2]}" stop-opacity="0"/></radialGradient>
+  <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1d0f07"/><stop offset=".5" stop-color="#4a2a15"/><stop offset="1" stop-color="#170b05"/></linearGradient>
+  <linearGradient id="spruce" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0d39a"/><stop offset=".6" stop-color="#c9964f"/><stop offset="1" stop-color="#6b4420"/></linearGradient>
+  <linearGradient id="nick" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7c776f"/><stop offset=".5" stop-color="#f2ece2"/><stop offset="1" stop-color="#7c776f"/></linearGradient>
+  <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient></defs>`;
+ const bg=`<rect width="400" height="640" fill="url(#room)"/><rect width="400" height="640" fill="url(#lamp)"/>${bokeh(p,seed,9)}`;
+ if(kind==='neck'){ // braço em perspectiva, saindo do canto
+  const ang=opt.ang??-24, dots=opt.dots||[[2,3],[3,2],[4,2]];
+  let frets='',strs='',d='';const L=760;
+  for(let i=1;i<14;i++){const y=640-i*58+(i*i*1.1);frets+=`<rect x="-6" y="${y}" width="132" height="5" rx="2" fill="url(#nick)" opacity=".95"/>`}
+  [3,5,7,9].forEach(f=>{const y=640-f*58+(f*f*1.1)+29;d+=`<circle cx="60" cy="${y}" r="6" fill="#efe6d6" opacity=".8"/>`});
+  for(let s=0;s<6;s++){const x=8+s*22.5;strs+=`<line x1="${x}" y1="-60" x2="${x}" y2="700" stroke="${s<3?'#d9cbb2':'#efe9df'}" stroke-width="${3.2-s*.38}"/><line x1="${x-.8}" y1="-60" x2="${x-.8}" y2="700" stroke="#fff" stroke-opacity=".35" stroke-width=".7"/>`}
+  let fd='';dots.forEach(([s,f],i)=>{const x=8+s*22.5,y=640-f*58+(f*f*1.1)+30;fd+=`<circle cx="${x}" cy="${y}" r="17" fill="${lv}" opacity=".55" filter="url(#g)"/><circle cx="${x}" cy="${y}" r="11" fill="${lv}"/><circle cx="${x-3}" cy="${y-3}" r="4" fill="#fff" opacity=".55"/>`});
+  body=`<g transform="translate(${opt.tx??150} ${opt.ty??60}) rotate(${ang} 60 320)"><rect x="-6" y="-80" width="132" height="${L}" fill="url(#wood)"/>${frets}${d}${strs}${fd}<rect x="-6" y="-80" width="132" height="${L}" fill="url(#fade)" opacity=".4"/></g>`;
+  body+=`<g filter="url(#s)" opacity=".9"><rect x="0" y="0" width="400" height="120" fill="${p[0]}" opacity=".35"/></g>`;
+ }
+ if(kind==='hole'){ // boca do violão com roseta
+  const cx=opt.cx||200,cy=opt.cy||380;
+  body=`<rect x="-40" y="120" width="480" height="600" rx="60" fill="url(#spruce)" transform="rotate(${opt.ang||-8} 200 400)"/>
+  <g transform="rotate(${opt.ang||-8} 200 400)"><circle cx="${cx}" cy="${cy}" r="112" fill="none" stroke="#3a2210" stroke-width="10"/><circle cx="${cx}" cy="${cy}" r="100" fill="none" stroke="#7a3b1c" stroke-width="7" stroke-dasharray="4 3"/><circle cx="${cx}" cy="${cy}" r="92" fill="none" stroke="#e8cf9a" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="84" fill="#0b0604"/>
+  ${[0,1,2,3,4,5].map(s=>`<line x1="${cx-56+s*22.5}" y1="60" x2="${cx-56+s*22.5}" y2="700" stroke="#efe9df" stroke-width="${3.2-s*.38}"/>`).join('')}</g>
+  <rect width="400" height="640" fill="url(#fade)"/>`;
+  if(opt.arrows)body+=`<g fill="${lv}" opacity=".95" font-family="Inter,Arial" font-size="58" font-weight="500" text-anchor="middle"><text x="380" y="590" text-anchor="end" font-size="52">${opt.arrows}</text></g>`;
+ }
+ if(kind==='chart'){ // folha de cifra sobre a mesa
+  body=`<g transform="rotate(${opt.ang||-9} 200 360)"><rect x="70" y="150" width="270" height="380" rx="6" fill="#f4ede0"/><rect x="70" y="150" width="270" height="380" rx="6" fill="url(#fade)" opacity=".5"/>
+  ${Array.from({length:9},(_,i)=>`<rect x="96" y="${200+i*34}" width="${150+(i*37%80)}" height="5" rx="2" fill="#6b6257" opacity=".55"/><text x="${96+(i*53%120)}" y="${193+i*34}" font-family="Geist Mono,monospace" font-size="13" fill="#b5462c">${['C','G','Am','F','Dm','E7','A','D'][i%8]}</text>`).join('')}</g>`;
+ }
+ if(kind==='tuner'){
+  body=`<circle cx="200" cy="420" r="150" fill="#0c0b0a" stroke="#ffffff22"/><g stroke="#ffffff55">${Array.from({length:21},(_,i)=>{const a=(-60+i*6)*Math.PI/180;return `<line x1="${200+Math.sin(a)*120}" y1="${420-Math.cos(a)*120}" x2="${200+Math.sin(a)*(i%5?132:140)}" y2="${420-Math.cos(a)*(i%5?132:140)}"/>`}).join('')}</g>
+  <line x1="200" y1="420" x2="${200+Math.sin(.08)*125}" y2="${420-Math.cos(.08)*125}" stroke="${lv}" stroke-width="3"/><circle cx="200" cy="420" r="8" fill="${lv}"/><text x="200" y="500" text-anchor="middle" font-family="Inter,Arial" font-size="64" font-weight="500" fill="#fff">${opt.txt||"E"}</text>`;
+ }
+ if(kind==='photo'){body=`<image href="${opt.href}" x="-120" y="0" width="640" height="${640}" preserveAspectRatio="xMidYMin slice"/><rect width="400" height="640" fill="url(#fade)" opacity=".6"/>`}
+ return svgURI(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 640" preserveAspectRatio="xMidYMid slice">${defs}${bg}${body}</svg>`);
+}
+
+/* ============ dados das trilhas (do app) ============ */
+
+window.EFSC={scene,PAL};})();
+
+(function(){const E=window.EFR;
+function boot(){const T=window.TRILHAS;const sec=document.getElementById('niveis');if(!sec||sec.querySelector('.efr'))return;
+ const hd=sec.querySelector('.sec-h'),lv=sec.querySelector('.levels'),host=document.createElement('div');hd.after(host);lv.classList.add('efon');
+ const lvs=[...lv.querySelectorAll('.lv')];
+ E.Rack(host,{list:E.flat(T),levels:E.levels(T),start:2,cta:'Abrir',onFocus:x=>lvs.forEach((c,j)=>c.classList.toggle('efcur',j===x.j)),
+  onOpen:(x,card)=>E.story(x,card,{goLabel:'Ver planos',chapters:E.CHAP[x.cat]||[],sec:{label:'Entrar no app',href:'/app/'},go:()=>{const p=document.getElementById('planos');p&&p.scrollIntoView({behavior:'smooth'})}})});
+ E.name(document.getElementById('inicio'));
+ const w=document.querySelector('.top .wrap');E.edge(w);
+ const top=document.querySelector('.top');const f=()=>top.style.setProperty('--tf',Math.min(1,scrollY/120));addEventListener('scroll',f,{passive:true});f();
+ const links=[...document.querySelectorAll('.top nav a')];const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
+ links.forEach(a=>{const t=document.querySelector(a.getAttribute('href'));t&&io.observe(t)})}
+if(document.readyState==='loading')addEventListener('DOMContentLoaded',boot);else boot();
+})();
+
+(function(){const E=window.EFR,S=window.EFSC;if(!E||!S)return;
+const PK=['plum','amber','rose','violet','teal','wine','olive','ink','sand','wood'];
+const DOTS={l1:[[2,2],[3,2],[4,2]],l2:[[1,3],[2,2],[4,1]],l3:[[0,1],[1,1],[2,3],[3,3],[4,2],[5,1]],ab:[[1,2],[2,2],[3,1]],c9:[[1,3],[2,2],[4,3]],sus:[[2,2],[3,2],[4,3]],c7:[[1,3],[2,2],[3,4],[4,3]],pest:[[0,3],[1,5],[2,5],[3,4]],caged:[[0,5],[1,7],[2,7],[3,6],[4,5]],'esc-M':[[1,3],[2,2],[2,3],[3,2],[4,1],[4,3]],'esc-m':[[0,5],[1,3],[2,2],[3,5],[4,3]],'esc-pm':[[0,5],[1,5],[2,5],[3,5],[0,8],[1,7]],'esc-pM':[[0,2],[1,2],[2,4],[3,4],[4,2]],'esc-bl':[[0,5],[1,5],[1,6],[2,5],[3,5],[3,7]]};
+function picFor(x,i){const pal=S.PAL[PK[(i*3+x.j)%PK.length]],ang=[-26,-18,-30,-22,-34,-20][i%6],seed=7+i*13;let k='neck',o={c:x.n,ang,tx:[150,170,140,160,130][i%5]};
+ if(x.cat==='Ritmos'||x.cat==='Dedilhado'){k='hole';o={c:x.n,arrows:(x.g||'↓ ↑').replace(/·/g,' '),ang:[-8,6,-14,-4,10,-10][i%6],cy:[380,360,370,390][i%4]}}
+ else if(x.cat==='Repertório'||x.cat==='Harmonia'){k='chart';o={c:x.n,ang:[-9,7,-5][i%3]}}
+ else if(x.cat==='Ferramentas'){k='tuner';o={c:x.n,txt:x.id==='metronomo'?'60':'E'}}
+ else o.dots=DOTS[x.id]||[[2,3],[3,2],[4,2]];
+ return {pic:S.scene(k,pal,seed,o),pal}}
+const PLAY='<svg viewBox="0 0 20 20"><path d="M6 3.5l11 6.5-11 6.5z" fill="currentColor"/></svg>';
+const CHEV='<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4.5l3 3 3-3"/></svg>';
+const ARR=d=>'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="'+(d<0?'M12.5 4l-6 6 6 6':'M7.5 4l6 6-6 6')+'"/></svg>';
+const LOCK='<svg class="eflk" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V7a5 5 0 0110 0v3h1a1 1 0 011 1v9a1 1 0 01-1 1H6a1 1 0 01-1-1v-9a1 1 0 011-1zm2 0h6V7a3 3 0 00-6 0z"/></svg>';
+const NVN=['Iniciante','Intermediário','Avançado'];
+/* Início = acesso rápido aos principais conteúdos (Rafael 17/12) */
+const QUICK=[{id:'l1',t:'Acordes',d:'Listas I, II, III e sétimas',cat:'Acordes',lv:[0,1,2],tab:'acordes'},
+ {id:'pest',t:'Pestanas',d:'Formas e estudo de mudanças',cat:'Pestanas',lv:[1],tab:'pestanas'},
+ {id:'esc-M',t:'Escalas',d:'Desenhos e prática',cat:'Escalas',lv:[1,2],tab:'escalas'},
+ {id:'caged',t:'CAGED',d:'As cinco formas pelo braço',cat:'CAGED',lv:[2],tab:'caged'},
+ {id:'cph',t:'Campo Harmônico',d:'Tríades e tétrades',cat:'Harmonia',lv:[2],tab:'quintas'},
+ {id:'rock',t:'Ritmos',d:'Batidas com metrônomo',cat:'Ritmos',g:'↓ ↓ ↑ ↑ ↓ ↑',lv:[0,1,2],tab:'ritmos'},
+ {id:'pima',t:'Dedilhado',d:'Padrões P I M A',cat:'Dedilhado',g:'P I M A',lv:[1],tab:'arpejo'},
+ {id:'rep',t:'Repertório',d:'Músicas por ritmo e nível',cat:'Repertório',lv:[0,1,2],tab:'repertorio'}];
+let QL=null;function quick(){if(!QL)QL=QUICK.map((x,i)=>{const j=x.lv[0],y={...x,j,n:E.NVC[j%3],c:E.NVC[j%3],nv:NVN[j],tag:'Acesso rápido · '+x.t,kicker:x.lv.map(k=>NVN[k]).join(' · ')};const p=picFor(y,i*2+1);return {...y,pic:p.pic,pal:p.pal}});return QL}
+let LIST=null;function list(){if(!LIST)LIST=E.flat(window.TRILHAS).map((x,i)=>{const p=picFor(x,i);return {...x,pic:p.pic,pal:p.pal}});return LIST}
+/* nível do aluno: o mesmo da aba Trilhas (compra, perfil escolhido ou professor) */
+function lvInfo(){const a=window.RV_AUTH,n=a&&a.nivel?a.nivel():null;if(n===3)return {j:3,fix:1};const t=document.querySelector('#v-trilhas .trlv.on');return {j:t?+t.dataset.lv:null,fix:!!document.querySelector('#v-trilhas .trlv[disabled]')}}
+function setLv(j){const t=document.querySelector('#v-trilhas .trlv[data-lv="'+j+'"]');if(t&&!t.disabled&&!t.classList.contains('on'))t.click()}
+/* ===== a vitrine: arco côncavo, espaço entre os cartões, volta sem fim ===== */
+function HRack(root,{items,start=0,onOpen,onFocus}){
+ root.innerHTML='<div class="efh-stage" tabindex="0" aria-label="Trilhas"></div><button class="efh-nav p" aria-label="Anterior">'+ARR(-1)+'</button><button class="efh-nav n" aria-label="Próxima">'+ARR(1)+'</button>';
+ const st=root.querySelector('.efh-stage'),N=items.length;let pos=start,target=start,raf=0,drag=null,focus=-1,W=200;
+ const cards=items.map((x,i)=>{const c=document.createElement('div');c.className='efc'+(x.lv?' efqc':'');if(x.lv){const L=x.lv.length;c.style.setProperty('--stripe','linear-gradient(180deg,'+x.lv.map((j,k)=>E.NVC[j%3]+' '+(k*100/L)+'% '+((k+1)*100/L)+'%').join(',')+')')}c.style.setProperty('--n',x.n);c.style.setProperty('--c',x.c);
+  c.innerHTML='<div class="efff"><div class="efpic" style="background-image:'+x.pic.replace(/"/g,'&quot;')+'"></div><div class="efsh"></div><div class="shine"></div><div class="efdp"></div></div>'+(x.lv?'':'<i class="efdot"></i>')+(x.lock?LOCK:'')+'<div class="efgt"><b>'+E.esc(x.t)+'</b><span>'+E.esc(x.d||'')+'</span>'+(x.lv?'<ul class="eflvs">'+x.lv.map(j=>'<li style="--n:'+E.NVC[j%3]+'">'+NVN[j]+'</li>').join('')+'</ul>':'')+'</div>'+(x.lv?'<em class="efopen efqa" role="button"><svg viewBox="0 0 20 20"><path d="M6 3.5l11 6.5-11 6.5z" fill="currentColor"/></svg>Abrir</em>':'<em class="efopen" role="button">Abrir</em>');
+  c.addEventListener('pointermove',e=>{if(drag)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5).toFixed(3));c.style.setProperty('--my',((e.clientY-r.top)/r.height-.5).toFixed(3))});
+  c.addEventListener('pointerleave',()=>{c.style.setProperty('--mx',0);c.style.setProperty('--my',0)});
+  c.addEventListener('click',()=>{if(moved)return;const d=wrap(i-target);if(Math.abs(d)>.5){target=Math.round(target+d);run()}else onOpen&&onOpen(x,c,i)});
+  st.appendChild(c);return c});
+ const wrap=d=>{d=((d%N)+N)%N;return d>=N/2?d-N:d};
+ function bleed(){const vw=document.documentElement.clientWidth,pr=root.parentElement.getBoundingClientRect();if(!pr.width)return;root.style.marginLeft=(-pr.left)+'px';root.style.marginRight='0';root.style.width=vw+'px'}
+ function size(){bleed();W=cards[0].offsetWidth||200;const H=root.clientHeight,ch=cards[0].offsetHeight,cy=Math.max(10,(H-ch)/2-14);root.style.setProperty('--cy',cy+'px');st.style.setProperty('--py',(cy+ch/2)+'px')}
+ function lay(){cards.forEach((c,i)=>{const d=wrap(i-pos),a=Math.abs(d),s=Math.sign(d),m=Math.min(a,1);
+   const o=Math.max(0,a-1),X=s*(m*1.39+o*1.42)*W,Z=(-m*.4-o*.2)*W,R=-s*(m*33-Math.min(o,1)*5);
+   c.style.transform='translate3d('+X.toFixed(1)+'px,0,'+Z.toFixed(1)+'px) rotateY('+R.toFixed(2)+'deg)';
+   const b=a>2.4?Math.min(1.6,(a-2.4)*1.2):0;c.style.filter=b?'blur('+b.toFixed(2)+'px)':'none';
+   c.style.opacity=a>3.6?Math.max(0,1-(a-3.6)*1.6):1;c.style.zIndex=100-Math.round(a*10);
+   c.style.setProperty('--dk',(m*.85).toFixed(3));c.style.setProperty('--dg',s<0?'90deg':'270deg');
+   c.classList.toggle('c',a<.5&&Math.abs(target-pos)<.02&&!drag)});
+  const f=((Math.round(pos)%N)+N)%N;if(f!==focus){focus=f;onFocus&&onFocus(items[f],f)}}
+ let vel=0,lst=0;function run(){if(raf)return;lst=performance.now();const step=t=>{const dt=Math.min(.034,Math.max(0,(t-lst)/1000));lst=t;const d=target-pos;if(Math.abs(d)<.0012&&Math.abs(vel)<.004&&!drag){pos=target;vel=0;raf=0;lay();return}if(!drag){const k=78,c=2*Math.sqrt(k);vel+=(k*d-c*vel)*dt;pos+=vel*dt}lay();raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
+ function go(n){target=Math.round(target)+n;run()}
+ function to(i){target=Math.round(target)+wrap(i-Math.round(target));run()}
+ let moved=false,sx=0,p0=0,vx=0,lx=0,lt=0;
+ st.addEventListener('pointerdown',e=>{if(e.button)return;drag=true;moved=false;vel=0;sx=lx=e.clientX;lt=performance.now();p0=pos;vx=0});
+ addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-sx;if(!moved&&Math.abs(dx)>6){moved=true;st.classList.add('drag')}if(moved){const now=performance.now();vx=(e.clientX-lx)/Math.max(1,now-lt);lx=e.clientX;lt=now;pos=p0-dx/(W*1.33);target=pos;lay()}});
+ addEventListener('pointerup',()=>{if(!drag)return;drag=false;st.classList.remove('drag');if(moved){vel=-vx*1000/(W*1.33);target=Math.round(pos+vel*.32);run();setTimeout(()=>moved=false,60)}else run()});
+ let wt=0;st.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();target+=e.deltaX/(W*1.6);run();clearTimeout(wt);wt=setTimeout(()=>{target=Math.round(target);run()},140)},{passive:false});
+ st.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(1);e.preventDefault()}else if(e.key==='ArrowLeft'){go(-1);e.preventDefault()}else if(e.key==='Enter'){onOpen&&onOpen(items[focus],cards[focus],focus)}});
+ root.querySelector('.efh-nav.p').onclick=()=>go(-1);root.querySelector('.efh-nav.n').onclick=()=>go(1);
+ new ResizeObserver(()=>{size();lay()}).observe(root);
+ addEventListener('resize',()=>{size();lay()});
+ requestAnimationFrame(()=>{size();lay()});
+ return {go,to,lay,size,get focus(){return focus},items,cards}}
+/* ===== a primeira dobra: título, aula do assunto, Seu nível, vitrine ===== */
+const GOI='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
+function logo(host,sec){if(sec.querySelector('.eflogo'))return;const d=document.createElement('div');d.className='eflogo';d.setAttribute('aria-hidden','true');
+ const m=c=>'<svg class="'+c+'" viewBox="78 84 538 146">'+(c==='lit'?'<defs><linearGradient id="eflg" gradientUnits="userSpaceOnUse" x1="95" y1="0" x2="600" y2="0"><stop offset="0" stop-color="#3ddc84"/><stop offset=".45" stop-color="#f5c542"/><stop offset=".75" stop-color="#f08a3c"/><stop offset="1" stop-color="#e0646c"/></linearGradient></defs>':'')+'<g fill="none" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><path d="M95 212C108 150 175 108 240 112C285 116 300 140 330 138C352 136 362 100 398 100C432 100 448 138 452 179"/><path d="M318 213C318 190 335 172 357 174C370 176 376 186 386 190L580 162L597 200"/></g><g class="dt"><circle cx="520" cy="142" r="13"/><circle cx="546" cy="139" r="13"/><circle cx="572" cy="136" r="13"/></g>'+'</svg>';
+ d.innerHTML=m('gh')+m('lit');sec.appendChild(d);
+ host.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=d.getBoundingClientRect();d.style.setProperty('--lx',(e.clientX-r.left)+'px');d.style.setProperty('--ly',(e.clientY-r.top)+'px');d.classList.add('on')});
+ host.addEventListener('pointerleave',()=>d.classList.remove('on'))}
+function Stage({h1,p,items:its,byLv}){const T=window.TRILHAS,all=its||list();let shown=null;const pick=()=>{const L=lvInfo();return byLv&&L.j!=null&&L.j!==3?all.filter(x=>(x.lv||[x.j]).includes(L.j)):all};let items=pick();
+ const sec=document.createElement('section');sec.className='efh';
+ sec.innerHTML='<div class="efh-type"><button class="efh-vid" type="button"><span class="pl">'+PLAY+'</span><span class="t"></span><span class="d">em breve</span></button>'+
+  '<div class="efh-lv"><button class="sel" type="button" aria-haspopup="true">Seu nível <b></b>'+CHEV+'</button><button class="go" type="button" title="Ir para o meu nível" aria-label="Ir para o meu nível">'+GOI+'</button><div class="menu" role="menu"></div></div></div><div class="efh-rack"></div>';
+ const vid=sec.querySelector('.efh-vid'),lvb=sec.querySelector('.efh-lv'),sel=lvb.querySelector('.sel b'),menu=lvb.querySelector('.menu');let cur=null;
+ const open=(x,c)=>E.story(x,c,{goLabel:'Praticar',chapters:E.CHAP[x.cat]||[],go:()=>{if(x.tab&&typeof tab==='function'){tab(x.tab)}else{const b=[...document.querySelectorAll('#v-trilhas .trq[data-id]')].find(q=>q.dataset.id===x.id);if(b)b.click()}if(window.EFDirect)window.EFDirect()}});
+ let rack;const mk=()=>{const o=sec.querySelector('.efh-rack'),n=o.cloneNode(false);o.replaceWith(n);shown=items.map(x=>x.id).join();rack=HRack(n,{items,start:0,onOpen:open,onFocus:x=>{cur=x;vid.classList.add('sw');setTimeout(()=>{vid.querySelector('.t').innerHTML='Aula · <b>'+E.esc(x.t)+'</b>';vid.classList.remove('sw')},180)}});sec._rack=rack};mk();const refit=()=>{if(!byLv)return;items=pick();if(items.map(x=>x.id).join()!==shown)mk()};
+ vid.onclick=()=>{if(cur)open(cur,rack.cards[rack.focus])};
+ function paint(){refit();const L=lvInfo();if(L.j===3){sel.textContent='Professor · todos os níveis';sel.style.setProperty('--n','#dcc49c')}else if(L.j!=null&&T[L.j]){sel.textContent=T[L.j].nv;sel.style.setProperty('--n',E.NVC[L.j%3])}else{sel.textContent='escolha';sel.style.setProperty('--n','#8b8b86')}
+  menu.innerHTML=T.map((x,j)=>'<button type="button" data-j="'+j+'" style="--n:'+E.NVC[j%3]+'"'+(L.j===j?' class="on"':'')+(L.fix&&L.j!==j?' disabled':'')+'>'+E.esc(x.nv)+'<small>'+x.itens.length+' trilhas</small></button>').join('')+(L.fix?'<p>Nível definido pela sua compra.</p>':'')}
+ const first=j=>{const k=items.findIndex(x=>x.lv?x.lv.includes(j):x.j===j);return k};
+ const goLv=j=>{refit();const i=first(j);if(i>=0)rack.to(i)};
+ lvb.querySelector('.sel').onclick=e=>{e.stopPropagation();paint();lvb.classList.toggle('open')};
+ menu.onclick=e=>{const b=e.target.closest('button[data-j]');if(!b||b.disabled)return;const j=+b.dataset.j;setLv(j);lvb.classList.remove('open');setTimeout(()=>{paint();goLv(j)},60)};
+ document.addEventListener('click',e=>{if(!lvb.contains(e.target))lvb.classList.remove('open')});
+ lvb.querySelector('.go').onclick=()=>{const L=lvInfo();if(L.j==null){paint();lvb.classList.add('open');return}goLv(L.j===3?0:L.j)};
+ sec._paint=paint;setTimeout(paint,50);addEventListener('rvauth',paint);return sec}
+window.EFH={HRack,list,lvInfo,setLv};
+/* ===== Quem te guia no menu de cima ===== */
+function qtg(){const tb=document.querySelector('.topbar');if(!tb||tb.querySelector('.tbqtg'))return;const q=document.querySelector('#v-inicio .qtg');if(!q)return;
+ const b=document.createElement('button');b.type='button';b.className='tbqtg';b.setAttribute('aria-expanded','false');b.innerHTML='Seu Professor '+CHEV;
+ const cta=tb.querySelector('.tbcta');(cta||tb.lastElementChild).before(b);
+ const ml=[...document.querySelectorAll('.lgbtn')].find(x=>!tb.contains(x));let bm=null;if(ml){bm=b.cloneNode(true);bm.classList.add('m');bm.innerHTML='Seu Professor';ml.before(bm)}
+ const p=document.createElement('div');p.className='efq';p.innerHTML='<p class="efq-h">Seu Professor</p>';p.appendChild(q);document.body.appendChild(p);
+ const place=()=>{const r=(anchor.offsetParent?anchor:(bm&&bm.offsetParent?bm:b)).getBoundingClientRect();p.style.top=(r.bottom+10)+'px';if(innerWidth<=760){p.style.left='12px';p.style.right='12px';p.style.width='auto'}else{p.style.left='auto';p.style.width='';p.style.right=Math.max(16,document.documentElement.clientWidth-r.right)+'px'}};
+ const set=o=>{b.setAttribute('aria-expanded',o);p.classList.toggle('open',o);if(o)place()};
+ let anchor=b;const tog=x=>e=>{e.stopPropagation();anchor=x;set(!p.classList.contains('open'))};b.onclick=tog(b);if(bm)bm.onclick=tog(bm);document.addEventListener('click',e=>{if(!p.contains(e.target)&&!e.target.closest('.tbqtg'))set(false)});addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});addEventListener('resize',()=>p.classList.contains('open')&&place())}
+/* ===== montar no Início e na aba Trilhas ===== */
+let SI=null,ST=null;
+function mount(){if(!window.TRILHAS)return;qtg();
+ const vi=document.getElementById('v-inicio');if(vi&&document.querySelector('.topbar .tbqtg')){if(!SI)SI=Stage({items:quick(),h1:'Violão no seu nível',p:'Acordes, ritmos, pestanas e escalas em trilhas por nível. Escolha uma trilha, assista à aula do assunto e pratique junto com o violão.'});if(SI.parentNode!==vi){vi.appendChild(SI);vi.classList.add('efh-on')}}
+ const vt=document.getElementById('v-trilhas');if(vt&&vt.querySelector('.trcols')){if(!ST)ST=Stage({byLv:true,items:list().map(x=>({...x,lv:[x.j]})),h1:'Trilhas',p:'Escolha o seu nível e siga a trilha. Cada etapa abre o conteúdo certo do curso, do primeiro acorde ao repertório.'});if(ST.parentNode!==vt){vt.prepend(ST);vt.classList.add('efh-on');ST._paint();SI&&SI._paint()}}
+ if(SI&&ST&&!mount.sync){mount.sync=1;setInterval(()=>{const vt=document.getElementById('v-trilhas');if(vt&&!vt.hidden)ST._paint()},1500)}}
+new MutationObserver(()=>mount()).observe(document.querySelector('main.content')||document.body,{childList:true,subtree:true});
+if(document.readyState==='loading')addEventListener('DOMContentLoaded',mount);else mount();setTimeout(mount,900);
+/* no Início a barra de cima fica visível (tem o botão Quem te guia) */
+})();
+
+/* Everfinger · site no mesmo movimento do novo Início do app (só pele) */
+(function(){
+function rack(){const sec=document.getElementById('niveis'),H=window.EFH,E=window.EFR;if(!sec||!H||!E||sec.querySelector('.efh-site'))return;
+ const old=sec.querySelector('.efr');const lv=sec.querySelector('.levels');const lvs=lv?[...lv.querySelectorAll('.lv')]:[];
+ const box=document.createElement('section');box.className='efh efh-site';box.innerHTML='<div class="efh-rack fixh"></div>';
+ if(old)old.replaceWith(box);else (sec.querySelector('.sec-h')||sec.firstChild).after(box);
+ const items=H.list().map(x=>({...x,lv:[x.j]}));const i0=Math.max(0,items.findIndex(x=>x.j===0));
+ H.HRack(box.querySelector('.efh-rack'),{items,start:i0,onFocus:x=>lvs.forEach((c,j)=>c.classList.toggle('efcur',j===x.j)),
+  onOpen:null})}
+/* entrada das seções: sobe e foca, em cascata, como as telas do app */
+function reveal(){const sel='.sec-h,.hero .txt,.hero .pic,.feats>*,.mods>*,.plans>*,.levels .lv,.bio>*,.faq details,#faq details,.story>*,.fit>*,.final>*,.gar>*';
+ const els=[...document.querySelectorAll(sel)];const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('efin');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ els.forEach(el=>{const sib=el.parentElement?[...el.parentElement.children].indexOf(el):0;el.style.setProperty('--efi',Math.min(sib,8));el.classList.add('efrv');io.observe(el)})}
+/* brilho que segue o mouse nos cartões */
+document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.feats>*,.mods>*,.plan');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5).toFixed(3));c.style.setProperty('--my',((e.clientY-r.top)/r.height-.5).toFixed(3))},{passive:true});
+/* menu de cima em duas pílulas, como no app (Rafael 18/12): marca + links | Planos + Entrar */
+function split(){const w=document.querySelector('.top .wrap');if(!w||w.querySelector('.tbL'))return;const br=w.querySelector('.brand'),nv=w.querySelector(':scope>nav'),ac=w.querySelector('.topacts');if(!br||!ac)return;
+ const L=document.createElement('div'),R=document.createElement('div');L.className='tbL tbpill';R.className='tbR tbpill';L.appendChild(br);if(nv)L.appendChild(nv);R.appendChild(ac);w.prepend(L);L.after(R);w.classList.add('tbsplit')}
+function boot(){split();rack();reveal()}
+if(document.readyState==='loading')addEventListener('DOMContentLoaded',()=>setTimeout(boot,50));else setTimeout(boot,50);
+})();
+
+/* Fundo animado (Rafael 18/12): tema escuro = grade de pontos que respira em manchas (ref. Aurora Garden);
+   tema claro = faixa de partículas azul/rosa + grade de quadradinhos suaves. */
+(function(){if(window.EFBG)return;window.EFBG=1;
+const cv=document.createElement('canvas');cv.id='efbg';cv.setAttribute('aria-hidden','true');
+const mount=()=>{if(!document.body)return setTimeout(mount,50);document.body.prepend(cv);size();requestAnimationFrame(loop)};
+const x=cv.getContext('2d');let W=0,H=0,D=1,P=[],light=false,last=0;
+const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function isLight(){const h=document.documentElement;return h.dataset.ui==='light'||/invert/.test(getComputedStyle(h).filter)}
+function size(){D=Math.min(1.5,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*D|0;cv.height=H*D|0;x.setTransform(D,0,0,D,0,0);seed()}
+function seed(){const n=Math.round(Math.min(2600,W*H/520));P=[];for(let i=0;i<n;i++){const g=(Math.random()+Math.random()+Math.random()-1.5)/1.5;
+ const far=Math.random()<.18;P.push({x:Math.random()*W,y:H*.52+g*H*(far?.55:.16),v:.06+Math.random()*.22,ph:Math.random()*6.28,r:Math.random()<.012?2.2+Math.random()*2.5:.6+Math.random()*1.1,p:Math.random()<.24})}}
+const N=(a,b,t)=>(Math.sin(a*.0042+t*.21)+Math.sin(b*.0061-t*.16)+Math.sin((a+b)*.0029+t*.12)+Math.sin((a-b*.7)*.0051-t*.09))/4;
+function dots(t,c){x.clearRect(0,0,W,H);const s=14;x.fillStyle=c;x.beginPath();
+ for(let j=s/2;j<H;j+=s)for(let i=s/2;i<W;i+=s){let v=N(i,j,t);v=(v+.05)*2;if(v<=.1)continue;const r=Math.min(1.35,.3+v*1.1);x.moveTo(i+r,j);x.arc(i,j,r,0,6.2832)}x.fill()}
+function rays(t,lt){x.clearRect(0,0,W,H);const s=12,top=Math.min(H*.55,520),c=lt?'70,88,120':(getComputedStyle(document.documentElement).getPropertyValue('--efdot').trim()?'170,145,122':'150,175,210');
+ for(const [a,th] of [[.62,.36],[.3,.14]]){x.fillStyle='rgba('+c+','+a*(lt?.7:1)+')';x.beginPath();
+  for(let j=s/2;j<top;j+=s){const fy=1-j/top;const fe=fy*fy*(3-2*fy);
+   for(let i=s/2;i<W;i+=s){const d=(i+j*.75)*.0022-t*.11;const beam=Math.pow(.5+.5*Math.sin(d*6.2832),3)*.75+.25*(.5+.5*Math.sin(d*2.7+1.3));
+    const v=(N(i,j,t*.6)*.5+.5)*beam*fe;if(v<th||v>=th+(a>.3?9:.24))continue;const r=.4+Math.min(1,v)*1.25;x.moveTo(i+r,j);x.arc(i,j,r,0,6.2832)}}x.fill()}
+}
+function on(){if(!document.querySelector('main.content'))return true;const v=document.querySelector('main.content>.view:not([hidden])');return !!v&&(v.id==='v-inicio'||v.id==='v-trilhas')&&!document.querySelector('.study:not([hidden])')}
+function loop(ms){requestAnimationFrame(loop);if(document.hidden)return;if(ms-last<33&&last)return;last=ms;const show=on();cv.classList.toggle('off',!show);if(!show)return;const t=red?4:ms/1000;light=isLight();cv.classList.toggle('lt',light);window.EFBG_RAYS?rays(t,light):dots(t,light?'rgba(70,88,120,.2)':(getComputedStyle(document.documentElement).getPropertyValue('--efdot').trim()||'rgba(140,165,200,.3)'))}
+addEventListener('resize',size);if(document.readyState==='loading')addEventListener('DOMContentLoaded',mount);else mount();
+})();
+
+</script></body>
 </html>
