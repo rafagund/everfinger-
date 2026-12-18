@@ -699,7 +699,6 @@ window.TRILHAS=[
  {id:'esc-pM',cat:'Escalas',t:'Pentatônica maior',d:'Som alegre, muito usado no country e no sertanejo.',g:'5',tab:'escalas',e:'pM'},
  {id:'esc-bl',cat:'Escalas',t:'Escala blues',d:'A pentatônica menor com a blue note.',g:'♭5',tab:'escalas',e:'bl'},
  {id:'bossa',cat:'Ritmos',t:'Bossa Nova',d:'A batida da bossa, com baixo e acordes separados.',g:'BOSSA NOVA',tab:'ritmos',r:'bossa'},
- {id:'samba',cat:'Ritmos',t:'Samba',d:'Baixo no polegar e acordes sincopados, no balanço do samba.',g:'SAMBA',tab:'ritmos',r:'samba'},
  {id:'esc-m',cat:'Escalas',t:'Menor natural',d:'A relativa menor, com as mesmas notas da maior.',g:'♭3',tab:'escalas',e:'m'},
  {id:'esc-bl',cat:'Escalas',t:'Blues',d:'Pentatônica menor com a blue note.',g:'♭5',tab:'escalas',e:'bl'},
  {id:'rep-a',cat:'Repertório',t:'Músicas do nível Avançado',d:'Músicas com tétrades, ritmos avançados e transposição.',g:'♫',tab:'repertorio'}]}];
@@ -900,7 +899,7 @@ function HRack(root,{items,start=0,onOpen,onFocus}){
   c.addEventListener('click',()=>{if(moved)return;const d=wrap(i-target);if(Math.abs(d)>.5){target=Math.round(target+d);run()}else onOpen&&onOpen(x,c,i)});
   st.appendChild(c);return c});
  const wrap=d=>{d=((d%N)+N)%N;return d>=N/2?d-N:d};
- function bleed(){const vw=document.documentElement.clientWidth,pr=root.parentElement.getBoundingClientRect();if(!pr.width)return;root.style.marginLeft=(-pr.left)+'px';root.style.marginRight='0';root.style.width=vw+'px'}
+ function bleed(){if(!root.parentElement)return;const vw=document.documentElement.clientWidth,pr=root.parentElement.getBoundingClientRect();if(!pr.width)return;root.style.marginLeft=(-pr.left)+'px';root.style.marginRight='0';root.style.width=vw+'px'}
  function size(){bleed();W=cards[0].offsetWidth||200;const H=root.clientHeight,ch=cards[0].offsetHeight,cy=Math.max(10,(H-ch)/2-14);root.style.setProperty('--cy',cy+'px');st.style.setProperty('--py',(cy+ch/2)+'px')}
  function lay(){cards.forEach((c,i)=>{const d=wrap(i-pos),a=Math.abs(d),s=Math.sign(d),m=Math.min(a,1);
    const o=Math.max(0,a-1),X=s*(m*1.39+o*1.42)*W,Z=(-m*.4-o*.2)*W,R=-s*(m*33-Math.min(o,1)*5);
