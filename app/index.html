@@ -1,4 +1,500 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050505"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Everfinger"><meta name="application-name" content="Everfinger"><style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Everfinger</title>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050505"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Everfinger"><meta name="application-name" content="Everfinger"><style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style><style id="ef-v3">
+/* ===== Everfinger · Vitrine de Trilhas (ideia do giga.ai sobre o design system do Everfinger) ===== */
+:root{--efe:cubic-bezier(.16,.84,.32,1)}
+.efr{position:relative;margin:clamp(6px,1.4vh,14px) 0 6px;isolation:isolate}
+.efr-glow{position:absolute;left:50%;top:44%;width:min(1100px,96%);height:120%;transform:translate(-50%,-50%);z-index:-1;pointer-events:none;
+ background:radial-gradient(48% 46% at 50% 50%,color-mix(in srgb,var(--efg,#f5c542) 22%,transparent),transparent 70%),radial-gradient(30% 30% at 22% 60%,color-mix(in srgb,var(--efg2,#3ddc84) 12%,transparent),transparent 70%),radial-gradient(30% 30% at 78% 60%,color-mix(in srgb,var(--efg2,#3ddc84) 12%,transparent),transparent 70%);
+ filter:blur(10px);transition:background 1.2s var(--efe)}
+@property --efg{syntax:'<color>';inherits:true;initial-value:#f5c542}
+@property --efg2{syntax:'<color>';inherits:true;initial-value:#3ddc84}
+.efr{transition:--efg 1.2s var(--efe),--efg2 1.2s var(--efe)}
+.efr-stage{position:relative;height:var(--rh);--cw:clamp(170px,13.4vw,214px);--ch:calc(var(--cw)*1.5);--rh:calc(var(--ch) + 56px);perspective:900px;perspective-origin:50% 42%;touch-action:pan-y;user-select:none;-webkit-user-select:none;overflow:visible}
+.efr-stage.drag{cursor:grabbing}
+.efc{position:absolute;left:50%;top:8px;width:var(--cw);height:var(--ch);margin-left:calc(var(--cw)/-2);border-radius:20px;cursor:pointer;transform-style:preserve-3d;will-change:transform;
+ transition:transform .95s var(--efe),filter .95s var(--efe),opacity .95s var(--efe)}
+.efc::after{content:"";position:absolute;left:8%;right:8%;bottom:-26px;height:22px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent);filter:blur(6px);z-index:-1}
+.efr-stage.drag .efc{transition:none}
+.efc .efff{position:absolute;inset:0;border-radius:inherit;overflow:hidden;background:#0b0b0b;border:1px solid rgba(255,255,255,.08);box-shadow:0 24px 50px rgba(0,0,0,.5)}
+.efc .efart{position:absolute;inset:0;background:
+ radial-gradient(120% 70% at 50% 30%,color-mix(in srgb,var(--c) 26%,transparent),transparent 62%),
+ repeating-linear-gradient(90deg,transparent 0 calc(var(--cw)/7 - 1px),rgba(255,255,255,.05) calc(var(--cw)/7 - 1px) calc(var(--cw)/7)),
+ linear-gradient(180deg,#121212,#070707)}
+.efc .efart::after{content:"";position:absolute;left:0;right:0;top:0;bottom:0;background:repeating-linear-gradient(180deg,transparent 0 46px,rgba(255,255,255,.045) 46px 48px);-webkit-mask:linear-gradient(180deg,#000 10%,transparent 70%);mask:linear-gradient(180deg,#000 10%,transparent 70%)}
+.efc .efgl{position:absolute;left:10px;right:10px;top:22%;text-align:center;font:800 clamp(28px,2.4vw,42px)/1 Inter,system-ui,sans-serif;letter-spacing:-.03em;color:var(--c);text-shadow:0 2px 22px color-mix(in srgb,var(--c) 45%,transparent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:transform .95s var(--efe)}
+.efc .efsh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 30%,transparent 46%,rgba(0,0,0,.75) 74%,rgba(0,0,0,.92))}
+.efc .efdp{position:absolute;inset:0;opacity:0;transition:opacity .95s var(--efe)}
+.efc.l .efdp{opacity:1;background:linear-gradient(90deg,transparent,rgba(0,0,0,.12) 30%,rgba(0,0,0,.6))}
+.efc.r .efdp{opacity:1;background:linear-gradient(270deg,transparent,rgba(0,0,0,.12) 30%,rgba(0,0,0,.6))}
+.efc .eflv{position:absolute;left:16px;top:15px;display:inline-flex;align-items:center;gap:6px;font:600 10.5px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.efc .eflv::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--n);box-shadow:0 0 8px var(--n)}
+.efc .eflk{position:absolute;right:14px;top:12px;width:16px;height:16px;color:rgba(255,255,255,.7)}
+.efc .eftx{position:absolute;left:16px;right:16px;bottom:16px;display:grid;gap:4px}
+.efc .eftx small{font:700 10px Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+.efc .eftx b{font:700 clamp(15px,1.15vw,18px)/1.2 Inter,system-ui,sans-serif;letter-spacing:-.01em;color:#f2f2f2}
+.efc .eftx span{font:400 12.5px/1.4 Inter,system-ui,sans-serif;color:#cfcfca;max-height:0;opacity:0;overflow:hidden;transition:max-height .6s var(--efe),opacity .5s var(--efe)}
+.efc .eftx em{justify-self:start;display:inline-flex;align-items:center;gap:6px;margin-top:6px;background:#f2f2f2;color:#111;font:700 12.5px Inter,system-ui,sans-serif;font-style:normal;padding:7px 14px;border-radius:999px;opacity:0;transform:translateY(6px);visibility:hidden;transition:opacity .4s var(--efe),transform .5s var(--efe),visibility 0s .5s}
+.efc .eftx em svg{width:10px;height:10px}
+.efc .eftx em:hover{background:#fff}
+.efc.c{cursor:default}
+.efc.c .efff{border-color:color-mix(in srgb,var(--c) 45%,rgba(255,255,255,.1));box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 0 1px color-mix(in srgb,var(--c) 20%,transparent)}
+.efc.c .eftx span{max-height:80px;opacity:1;transition-delay:.25s}
+.efc.c .eftx em{opacity:1;transform:none;visibility:visible;transition-delay:.3s,.3s,0s}
+.efc.c .efgl{transform:translateY(-4px) scale(1.04)}
+.efc.hid,.efc.hid *{visibility:hidden!important}
+/* níveis abaixo da vitrine */
+.efr-lv{display:flex;justify-content:center;gap:clamp(6px,1vw,10px);margin-top:4px;flex-wrap:wrap}
+.efr-lv button{position:relative;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.1);background:transparent;color:#9a9a96;font:500 13.5px Inter,system-ui,sans-serif;cursor:pointer;transition:color .3s,border-color .3s,background .3s}
+.efr-lv button::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--n);opacity:.55;transition:opacity .3s,box-shadow .3s}
+.efr-lv button:hover{color:#f2f2f2}
+.efr-lv button.on{color:#f2f2f2;border-color:color-mix(in srgb,var(--n) 55%,transparent);background:color-mix(in srgb,var(--n) 9%,transparent)}
+.efr-lv button.on::before{opacity:1;box-shadow:0 0 10px var(--n)}
+.efr-lv button i{font-style:normal;font-size:11.5px;color:#6f6f6b;font-variant-numeric:tabular-nums}
+.efr-d{text-align:center;color:#9a9a96;font:400 13.5px/1.5 Inter,system-ui,sans-serif;margin:10px auto 0;max-width:560px;min-height:20px;transition:opacity .35s}
+.efr-d.out{opacity:0}
+.efr-nav{position:absolute;top:calc(8px + var(--ch)/2 - 20px);z-index:60;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.12);background:rgba(10,10,10,.6);backdrop-filter:blur(10px);color:#f2f2f2;display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .3s,background .2s}
+.efr:hover .efr-nav{opacity:1}.efr-nav:hover{background:rgba(30,30,30,.8)}
+.efr-nav.p{left:clamp(4px,2vw,24px)}.efr-nav.n{right:clamp(4px,2vw,24px)}
+.efr-nav svg{width:14px;height:14px}
+/* abertura: o cartão cresce até cobrir a tela (FLIP) */
+.efcarry{position:fixed;inset:0;z-index:9999;display:none;overflow:hidden;pointer-events:none;background:#0b0b0b}
+.efcarry .efart,.efcarry .efgl{position:absolute}
+.efcarry .efart{inset:0;background:radial-gradient(70% 70% at 62% 42%,color-mix(in srgb,var(--c) 42%,transparent),transparent 68%),repeating-linear-gradient(90deg,transparent 0 calc(12.5vw - 1px),rgba(255,255,255,.05) calc(12.5vw - 1px) 12.5vw),repeating-linear-gradient(180deg,transparent 0 calc(16vh - 2px),rgba(255,255,255,.035) calc(16vh - 2px) 16vh),linear-gradient(180deg,#121212,#060606)}
+@media (max-width:700px){.efr-stage{--cw:150px}.efc.c .eftx span{display:none}.efc .efgl{font-size:28px}.efr-nav{display:none}}
+@media (prefers-reduced-motion:reduce){.efc,.efc *{transition:none!important}}
+.efcarry .efkgl{position:absolute;left:0;top:0;font-weight:800;line-height:1;font-family:Inter,system-ui,sans-serif;letter-spacing:-.03em;color:var(--c);text-shadow:0 4px 40px color-mix(in srgb,var(--c) 50%,transparent);white-space:nowrap;transform-origin:50% 50%;will-change:transform}
+/* tela da trilha aberta (história), no visual do Everfinger */
+.efst{position:fixed;inset:0;z-index:10000;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:end;gap:clamp(20px,4vw,60px);padding:clamp(24px,6vh,64px) clamp(20px,5vw,72px);pointer-events:none;font-family:Inter,system-ui,sans-serif;color:#f2f2f2;
+ background:linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.35) 60%,rgba(0,0,0,.1)),linear-gradient(0deg,rgba(0,0,0,.7),transparent 50%);opacity:0;transition:opacity .5s var(--efe)}
+.efst.in{opacity:1;pointer-events:auto}
+.efst .eftop{position:absolute;left:clamp(20px,5vw,72px);right:clamp(20px,5vw,72px);top:clamp(18px,3vh,30px);display:flex;justify-content:space-between;align-items:center}
+.efst .eftag{display:inline-flex;align-items:center;gap:8px;font:600 11px Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+.efst .eftag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--n);box-shadow:0 0 10px var(--n)}
+.efst .efx{height:36px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(10,10,10,.5);backdrop-filter:blur(10px);color:#f2f2f2;font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
+.efst .efx:hover{background:rgba(40,40,40,.7)}
+.efst .efsay{display:grid;gap:14px;max-width:620px;transform:translateY(18px);opacity:0;transition:transform .9s var(--efe) .15s,opacity .7s var(--efe) .15s}
+.efst.in .efsay{transform:none;opacity:1}
+.efst small{font:700 11px Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.efst h2{margin:0;font:700 clamp(34px,5vw,68px)/1.02 Inter,system-ui,sans-serif;letter-spacing:-.035em}
+.efst p{margin:0;font-size:clamp(15px,1.25vw,18px);line-height:1.5;color:#cfcfca;max-width:520px}
+.efst .efacts{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.efst .efgo{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 22px;border-radius:999px;background:#f2f2f2;color:#111;font:700 14.5px Inter,system-ui,sans-serif;border:0;cursor:pointer;text-decoration:none}
+.efst .efgo svg{width:11px;height:11px}
+.efst .efgo:hover{background:#fff}
+.efst .efsec{display:inline-flex;align-items:center;height:46px;padding:0 22px;border-radius:999px;border:1px solid rgba(255,255,255,.22);color:#f2f2f2;background:transparent;font:600 14.5px Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.efst .efchs{display:grid;gap:2px;align-self:end;justify-self:end;width:min(320px,100%);transform:translateY(18px);opacity:0;transition:transform .9s var(--efe) .3s,opacity .7s var(--efe) .3s}
+.efst.in .efchs{transform:none;opacity:1}
+.efst .efchs b{font:700 11px Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#9a9a96;margin-bottom:8px}
+.efst .efchs span{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid rgba(255,255,255,.1);font-size:14px;color:#e6e6e2}
+.efst .efchs span i{font-style:normal;font-size:11px;color:var(--n);font-variant-numeric:tabular-nums;width:18px}
+@media (max-width:760px){.efst{grid-template-columns:1fr;align-content:end}.efst .efchs{display:none}}
+/* ===== Nome Everfinger por trás, que acende sob o mouse (ideia do Umbra) ===== */
+.efname{position:absolute;left:0;right:0;transform:none!important;animation:none!important;justify-content:center;justify-items:center;text-align:center;z-index:-1;pointer-events:none;user-select:none;-webkit-user-select:none;white-space:nowrap;display:grid;font-family:'Righteous',Inter,system-ui,sans-serif;font-weight:400;letter-spacing:-.02em;line-height:.85}
+.efname span{grid-area:1/1;display:block}
+.efname .gh{color:rgba(255,255,255,.014)}
+.efname .lit{background:linear-gradient(90deg,#3ddc84,#f5c542 45%,#f08a3c 75%,#e0646c);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;transition:opacity .9s cubic-bezier(.16,.84,.32,1);
+ -webkit-mask-image:radial-gradient(320px 250px at var(--bx,50%) var(--by,60%),rgba(0,0,0,.42),rgba(0,0,0,.16) 45%,transparent 100%);mask-image:radial-gradient(320px 250px at var(--bx,50%) var(--by,60%),rgba(0,0,0,.42),rgba(0,0,0,.16) 45%,transparent 100%)}
+.efname.on .lit{opacity:1}
+@media (hover:none){.efname .lit{opacity:.3;-webkit-mask-image:radial-gradient(60% 70% at var(--bx,50%) 55%,rgba(0,0,0,.35),transparent);mask-image:radial-gradient(60% 70% at var(--bx,50%) 55%,rgba(0,0,0,.35),transparent);animation:efsweep 9s ease-in-out infinite alternate}}
+@keyframes efsweep{from{--bx:15%}to{--bx:85%}}
+@property --bx{syntax:'<length-percentage>';inherits:true;initial-value:50%}
+/* ===== Menu principal em pílula curva (ideia do Umbra) ===== */
+.efpill-edge{position:absolute;inset:0;border-radius:inherit;pointer-events:none;padding:1px;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.06) 40%,rgba(255,255,255,.04));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.efpill-edge::before{content:"";position:absolute;left:18%;right:18%;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent)}
+#v-inicio{position:relative;isolation:isolate;overflow-x:clip}
+#v-inicio .efname{top:clamp(10px,4vh,40px);font-size:clamp(6rem,13.5vw,15rem)}
+@media (min-width:901px){
+ .topbar{top:10px!important;margin:-16px 0 10px!important;padding:8px 10px 8px 14px!important;border-radius:999px;border-bottom:0!important;background:rgba(22,22,24,.72)!important;-webkit-backdrop-filter:blur(18px) saturate(120%);backdrop-filter:blur(18px) saturate(120%);box-shadow:0 10px 40px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.07)}
+ html:not([data-dock=bottom]) .side{margin:10px 0 10px 10px;height:calc(100vh - 20px)!important;top:10px!important;border-radius:28px;border:0!important;background:rgba(22,22,24,.72)!important;box-shadow:0 10px 40px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.07);position:sticky}
+ html[data-dock=right] .side{margin:10px 10px 10px 0}
+ html[data-dock=bottom] .side{border-radius:999px!important;box-shadow:0 10px 40px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.07)}
+}
+/* login: nome Everfinger por trás + caixa com a mesma borda curva */
+#rvlogin{isolation:isolate;overflow-x:clip}
+#rvlogin .efname{top:50%;margin-top:calc(-0.45 * clamp(6rem,19vw,19rem));font-size:clamp(6rem,19vw,19rem)}
+#rvlogin form{position:relative;border:0!important;border-radius:24px!important;background:rgba(22,22,24,.62);-webkit-backdrop-filter:blur(16px) saturate(120%);backdrop-filter:blur(16px) saturate(120%);box-shadow:0 20px 60px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.07)}
+/* telas de prática: o mesmo nome por trás */
+.study{isolation:isolate;overflow-x:clip}
+.study>.efname{position:fixed;top:50%;margin-top:calc(-0.45 * clamp(6rem,18vw,18rem));font-size:clamp(6rem,18vw,18rem)}
+.study>.efname .lit{opacity:0}.study>.efname.on .lit{opacity:.6}
+@media (hover:none){.study>.efname .lit{opacity:.18}}
+/* ===== Everfinger · Início e Trilhas no movimento do giga (cores do app) ===== */
+.efh{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:calc(100vh - var(--efh-top,70px));font-family:Inter,system-ui,sans-serif;color:#f2f2f2;--e:cubic-bezier(.16,.84,.32,1)}
+.efh-type{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start;padding:clamp(18px,4vh,44px) 0 0;animation:efhrise 1s var(--e) both}
+@keyframes efhrise{from{opacity:0;transform:translateY(16px);filter:blur(6px)}}
+.efh-type h1{margin:0;font-weight:500;font-size:clamp(40px,4.6vw,76px);line-height:1;letter-spacing:-.045em;color:#f6f4f1}
+.efh-type .l{display:grid;gap:clamp(18px,2.6vh,28px);justify-items:start}
+.efh-type .r{display:grid;gap:clamp(18px,2.6vh,28px);padding-top:4px}
+.efh-type .r p{margin:0;font-size:clamp(15px,1.2vw,19px);line-height:1.5;color:#a9a9a4;max-width:560px;letter-spacing:-.005em}
+/* botão de vídeo (aula do assunto) */
+.efh-vid{display:inline-flex;align-items:center;gap:16px;height:56px;padding:4px 18px 4px 4px;border-radius:14px;border:0;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);color:#f2f2f2;cursor:pointer;font:500 16px Inter,system-ui,sans-serif;transition:background .3s,box-shadow .3s;max-width:100%}
+.efh-vid:hover{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.efh-vid .pl{flex:none;width:72px;height:48px;border-radius:10px;background:#000;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.efh-vid .pl svg{width:14px;height:14px;color:#fff;transition:transform .3s var(--e)}
+.efh-vid:hover .pl svg{transform:scale(1.15)}
+.efh-vid .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.efh-vid .t b{font-weight:500}
+.efh-vid .d{color:#8b8b86;font-variant-numeric:tabular-nums;white-space:nowrap}
+.efh-vid .t,.efh-vid .d{transition:opacity .3s}
+.efh-vid.sw .t,.efh-vid.sw .d{opacity:0}
+/* Seu nível (no lugar do "work email") */
+.efh-lv{position:relative;display:flex;align-items:center;gap:6px;height:56px;padding:4px;border-radius:14px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);max-width:620px}
+.efh-lv .sel{flex:1;min-width:0;height:100%;display:flex;align-items:center;gap:10px;padding:0 16px;border:0;background:transparent;color:#8b8b86;font:500 16px Inter,system-ui,sans-serif;cursor:pointer;text-align:left;border-radius:10px}
+.efh-lv .sel b{font-weight:500;color:#f2f2f2;display:inline-flex;align-items:center;gap:8px}
+.efh-lv .sel b::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--n,#8b8b86);box-shadow:0 0 10px var(--n,transparent)}
+.efh-lv .sel svg{width:12px;height:12px;margin-left:auto;opacity:.6;transition:transform .3s var(--e)}
+.efh-lv.open .sel svg{transform:rotate(180deg)}
+.efh-lv .go{flex:none;height:100%;padding:0 18px;border:0;border-radius:10px;background:#f4f4f2;color:#141414;font:500 15px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.2),0 6px 16px rgba(0,0,0,.25);transition:background .2s}
+.efh-lv .go:hover{background:#fff}
+.efh-lv .menu{position:absolute;left:0;top:calc(100% + 8px);z-index:40;min-width:260px;padding:6px;border-radius:12px;background:#0e0e0ef0;-webkit-backdrop-filter:blur(24px) saturate(1.2);backdrop-filter:blur(24px) saturate(1.2);box-shadow:0 0 0 1px rgba(255,255,255,.1),0 20px 50px rgba(0,0,0,.5);opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .25s,transform .35s var(--e)}
+.efh-lv.open .menu{opacity:1;transform:none;pointer-events:auto}
+.efh-lv .menu button{display:flex;width:100%;align-items:center;gap:10px;padding:10px 12px;border:0;border-radius:8px;background:transparent;color:rgba(255,255,255,.75);font:500 14.5px Inter,system-ui,sans-serif;cursor:pointer;text-align:left}
+.efh-lv .menu button::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--n)}
+.efh-lv .menu button:hover,.efh-lv .menu button.on{background:rgba(255,255,255,.07);color:#fff}
+.efh-lv .menu button small{margin-left:auto;color:#77776f;font-size:12px}
+.efh-lv .menu button:disabled{opacity:.45;cursor:default}
+.efh-lv .menu p{margin:6px 12px 4px;font-size:12px;color:#77776f}
+/* a vitrine */
+.efh-rack{position:relative;flex:1;min-height:calc(var(--ch) + 70px);margin:0 calc(-1*max(3vw,16px));--cw:clamp(150px,min(15.6vw,calc((100vh - 360px)/1.667)),300px);--ch:calc(var(--cw)*1.667)}
+.efh-stage{position:absolute;inset:0;perspective:calc(var(--cw)*1.385);perspective-origin:50% var(--py,50%);touch-action:pan-y;user-select:none;-webkit-user-select:none;overflow:hidden;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.efh-stage.drag{cursor:grabbing}
+.efh .efc{position:absolute;left:50%;top:var(--cy,30px);width:var(--cw);height:var(--ch);margin-left:calc(var(--cw)/-2);border-radius:calc(var(--cw)*.085);cursor:pointer;transform-style:preserve-3d;will-change:transform,filter;transition:none}
+.efh .efc .efff{position:absolute;inset:0;border-radius:inherit;overflow:hidden;background:#0a0a0b;box-shadow:0 24px 50px rgba(0,0,0,.45);border:0}
+.efh .efc .efpic{position:absolute;inset:-6%;background-size:cover;background-position:center;transform:translate3d(calc(var(--mx,0)*-18px),calc(var(--my,0)*-14px),0) scale(1.04);transition:transform .9s var(--e)}
+.efh .efc:hover .efpic{transform:translate3d(calc(var(--mx,0)*-18px),calc(var(--my,0)*-14px),0) scale(1.08)}
+.efh .efc .efsh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.48),transparent 34%,transparent 66%,rgba(0,0,0,.4))}
+.efh .efc .shine{position:absolute;inset:0;background:radial-gradient(60% 50% at calc(50% + var(--mx,0)*80%) calc(40% + var(--my,0)*60%),rgba(255,255,255,.14),transparent 70%);opacity:0;transition:opacity .5s}
+.efh .efc:hover .shine{opacity:1}
+.efh .efc .efdp{position:absolute;inset:0;opacity:var(--dk,0);background:linear-gradient(var(--dg,90deg),transparent,rgba(0,0,0,.15) 30%,rgba(0,0,0,.6))}
+.efh .efdot{position:absolute;right:18px;top:20px;width:8px;height:8px;border-radius:50%;background:var(--n);box-shadow:0 0 10px var(--n)}
+.efh .efgt{position:absolute;left:20px;right:34px;top:18px}
+.efh .efgt b{display:block;font-size:clamp(15px,1.15vw,18px);font-weight:500;letter-spacing:-.01em;line-height:1.2;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.4)}
+.efh .efgt span{display:block;font-size:13px;line-height:17px;color:rgba(255,255,255,.86);margin-top:3px;max-height:0;opacity:0;overflow:hidden;transition:max-height .6s var(--e),opacity .5s}
+.efh .efc.c .efgt span{max-height:70px;opacity:1;transition-delay:.2s}
+.efh .efopen{position:absolute;left:20px;bottom:20px;height:34px;padding:0 15px;display:inline-flex;align-items:center;border-radius:9px;background:#fff;color:#000;font:500 13.5px Inter,system-ui,sans-serif;font-style:normal;box-shadow:0 1px 2px rgba(0,0,0,.18),0 8px 20px rgba(0,0,0,.28);opacity:0;transform:translateY(6px);visibility:hidden;transition:opacity .4s,transform .5s var(--e),visibility 0s .5s;cursor:pointer}
+.efh .efopen:hover{background:#f2f2f2}
+.efh .efc.c .efopen{opacity:1;transform:none;visibility:visible;transition-delay:.25s,.25s,0s}
+.efh .efc.hid,.efh .efc.hid *{visibility:hidden!important}
+.efh .efc .eflk{position:absolute;right:14px;top:14px;width:16px;height:16px;color:rgba(255,255,255,.8)}
+.efh-floor{position:absolute;left:0;right:0;top:calc(var(--cy,30px) + var(--ch) + 6px);height:60px;pointer-events:none;background:radial-gradient(40% 50% at 50% 0,rgba(255,255,255,.05),transparent 70%)}
+.efh-nav{position:absolute;top:calc(var(--cy,30px) + var(--ch)/2 - 22px);z-index:5;width:44px;height:44px;border-radius:50%;border:0;background:rgba(20,20,20,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .3s,background .2s}
+.efh-rack:hover .efh-nav{opacity:1}.efh-nav:hover{background:rgba(40,40,40,.75)}
+.efh-nav.p{left:calc(max(3vw,16px) + 8px)}.efh-nav.n{right:calc(max(3vw,16px) + 8px)}
+.efh-nav svg{width:15px;height:15px}
+/* Início: só a nova primeira dobra; o conteúdo antigo continua no HTML */
+#v-inicio.efh-on>*:not(.efh):not(.efname){display:none!important}
+#v-trilhas.efh-on>*:not(.efh){display:none!important}
+/* Quem te guia: botão no menu de cima + painel de vidro */
+.tbqtg{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:999px;border:0;background:transparent;color:#cfcfca;font:500 14px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap;transition:color .2s,background .2s}
+.tbqtg:hover,.tbqtg[aria-expanded=true]{color:#fff;background:rgba(255,255,255,.07)}
+.tbqtg svg{width:10px;height:10px;opacity:.7;transition:transform .3s cubic-bezier(.16,.84,.32,1)}
+.tbqtg[aria-expanded=true] svg{transform:rotate(180deg)}
+.efq{position:fixed;z-index:60;width:min(860px,calc(100vw - 32px));max-height:calc(100vh - 120px);overflow:auto;padding:22px;border-radius:16px;background:#0e0e0ef2;-webkit-backdrop-filter:blur(24px) saturate(1.2);backdrop-filter:blur(24px) saturate(1.2);box-shadow:0 0 0 1px rgba(255,255,255,.1),0 30px 80px rgba(0,0,0,.6);opacity:0;transform:translateY(-8px) scale(.985);transform-origin:top right;pointer-events:none;transition:opacity .25s,transform .4s cubic-bezier(.16,.84,.32,1)}
+.efq.open{opacity:1;transform:none;pointer-events:auto}
+.efq .efq-h{font:600 11px Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8b8b86;margin:0 0 14px}
+.efq .qtg{margin:0!important;display:grid!important}
+@media (max-width:900px){
+ .efh{min-height:auto}
+ .efh-type{grid-template-columns:1fr;gap:18px}
+ .efh-vid{height:50px}.efh-vid .pl{width:56px;height:42px}
+ .efh-lv{height:52px}.efh-lv .go{padding:0 14px;font-size:14px}
+ .efh-rack{--cw:min(54vw,230px);min-height:calc(var(--ch) + 60px);margin-top:18px}
+ .efh-nav{display:none}
+}
+.efq .panel,.efq .hm-text,.efq .hm-hero{background:transparent!important;box-shadow:none!important;border:0!important;padding:0!important}
+.efq .qtg{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)!important;gap:28px!important;align-items:start}
+.efq .hm-photo{min-height:320px;border-radius:12px}
+.efq h1{font-size:clamp(30px,3vw,44px)!important}
+@media (max-width:760px){.efq .qtg{grid-template-columns:1fr!important}.efq .hm-photo{min-height:220px}}
+.efcarry .efpic{position:absolute;inset:0;background-size:cover!important;background-repeat:no-repeat!important;background-position:center 35%!important;transform-origin:50% 40%}
+.efh-lv .sel{white-space:nowrap}
+@media (max-width:900px){.efh-lv .sel{font-size:14px;padding:0 10px;gap:6px}.tbqtg.m{height:30px;padding:0 10px;font-size:13px;background:rgba(255,255,255,.06)}}
+/* ===== v4.1: sem textos, aula à esquerda e nível à direita, mesmo tamanho ===== */
+.efh-type{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:clamp(14px,2.4vh,26px) 0 0}
+.efh-vid,.efh-lv{width:clamp(300px,30vw,430px);height:56px;flex:none;box-sizing:border-box}
+.efh-vid{padding:4px 18px 4px 4px;font-size:15px}
+.efh-vid .t{flex:1;text-align:left}
+.efh-lv{padding:4px;gap:0;max-width:none}
+.efh-lv .sel{padding:0 14px 0 18px;font-size:15px}
+.efh-lv .sel svg{margin-left:auto;margin-right:4px}
+.efh-lv .go{width:72px;height:48px;padding:0;display:grid;place-items:center;border-radius:10px}
+.efh-lv .go svg{width:16px;height:16px;transition:transform .3s var(--e)}
+.efh-lv .go:hover svg{transform:translateX(3px)}
+.efh-lv .menu{left:auto;right:0}
+.efh-rack{margin-top:clamp(8px,2vh,24px)}
+@media (max-width:760px){
+ .efh-type{flex-direction:column;align-items:stretch;gap:10px}
+ .efh-vid,.efh-lv{width:100%;height:52px}
+ .efh-vid .pl,.efh-lv .go{width:58px;height:44px}
+ .efh-lv .menu{left:0;right:0;min-width:0}
+}
+/* ===== v4.3: cartões como antes, faixa de borda a borda sem cortes nem linha ===== */
+.efh-stage{overflow:visible;overflow-x:clip;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.efh-floor{display:none}
+.efh-nav.p{left:clamp(16px,4vw,64px)}.efh-nav.n{right:clamp(16px,4vw,64px)}
+.efh,#v-inicio.efh-on,#v-trilhas.efh-on{overflow:visible!important}
+/* acesso rápido: níveis dentro do cartão */
+.efh .eflvs{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 12px;max-height:0;opacity:0;overflow:hidden;transition:max-height .6s var(--e),opacity .5s}
+.efh .efc.c .eflvs{max-height:80px;opacity:1;transition-delay:.25s}
+.efh .eflvs li{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;color:var(--n);text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.efh .eflvs li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--n);box-shadow:0 0 8px var(--n)}
+.efh .efc:not(.c) .eflvs{max-height:40px;opacity:.85}
+.efh .efc:not(.c) .eflvs li{font-size:0;gap:0}
+.efh .efc:not(.c) .eflvs li::before{width:7px;height:7px}
+.efh .efc.c .eflvs li{padding:3px 9px 3px 7px;border-radius:999px;background:rgba(10,10,10,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+/* ===== acesso rápido: cartões no desenho dos quadros do app no ar (translúcidos, faixa de níveis) ===== */
+.efh .efc.efqc .efpic,.efh .efc.efqc .efsh{display:none}
+.efh .efc.efqc .efff{background:rgba(22,22,22,.9);-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 24px 50px rgba(0,0,0,.45)}
+.efh .efc.efqc .efff::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--stripe);opacity:.95}
+.efh .efc.efqc .efff::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ background:radial-gradient(120% 60% at 0% 0%,color-mix(in srgb,var(--n) 14%,transparent),transparent 60%),linear-gradient(180deg,rgba(255,255,255,.04),transparent 40%)}
+.efh .efc.efqc .shine{opacity:.6}
+.efh .efc.efqc .efgt{left:calc(var(--cw)*.11);right:calc(var(--cw)*.09);top:calc(var(--cw)*.12)}
+.efh .efc.efqc .efgt b{font-size:clamp(18px,calc(var(--cw)*.1),26px);font-weight:500;letter-spacing:-.02em;text-shadow:none}
+.efh .efc.efqc .efgt span{max-height:none!important;opacity:1!important;margin-top:6px;font-size:clamp(13px,calc(var(--cw)*.066),16px);line-height:1.35;color:#a9a9a4}
+.efh .efc.efqc .eflvs{max-height:none!important;opacity:1!important;margin-top:calc(var(--cw)*.09);flex-direction:column;gap:8px}
+.efh .efc.efqc .eflvs li,.efh .efc.efqc.c .eflvs li{font-size:clamp(13px,calc(var(--cw)*.066),16px)!important;gap:8px!important;padding:0!important;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;text-shadow:none}
+.efh .efc.efqc .eflvs li::before{width:8px;height:8px;box-shadow:none}
+.efh .efc.efqc .efqa{left:auto;right:calc(var(--cw)*.09);bottom:calc(var(--cw)*.09);width:44px;height:44px;padding:0;justify-content:center;border-radius:50%;
+ background:rgba(255,255,255,.06);color:#e9d3ad;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);opacity:1;transform:none;visibility:visible;transition:background .3s,transform .4s var(--e)}
+.efh .efc.efqc .efqa svg{width:18px;height:18px}
+.efh .efc.efqc.c .efqa{background:#f4f4f2;color:#141414;box-shadow:0 1px 2px rgba(0,0,0,.2),0 8px 20px rgba(0,0,0,.3)}
+.efh .efc.efqc:hover .efqa{transform:translateX(3px)}
+.efcarry.efqcar .efart{background-image:radial-gradient(70% 60% at 12% 18%,color-mix(in srgb,var(--c) 22%,transparent),transparent 70%),radial-gradient(60% 60% at 90% 90%,rgba(201,162,39,.10),transparent 70%),linear-gradient(180deg,#151515,#0b0b0b)!important;background-size:auto!important}
+.efcarry.efqcar::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--stripe);z-index:2}
+
+
+/* v5.5 botão Abrir centralizado = mesmo desenho do Praticar */
+.efh .efc.efqc .efqa{left:50%!important;right:auto!important;bottom:calc(var(--cw)*.09);transform:translateX(-50%);width:auto;height:calc(var(--cw)*.13);min-height:34px;max-height:46px;padding:0 calc(var(--cw)*.085);gap:8px;border-radius:12px;justify-content:center;display:inline-flex;align-items:center;font:500 clamp(12px,calc(var(--cw)*.05),15px)/1 Inter,system-ui,sans-serif;letter-spacing:-.005em;font-style:normal;white-space:nowrap;background:rgba(250,249,245,.1);color:#FAF9F5;border:1px solid rgba(250,249,245,.14);box-shadow:none}
+.efh .efc.efqc .efqa svg{width:calc(var(--cw)*.045);height:calc(var(--cw)*.045);min-width:11px;min-height:11px}
+.efh .efc.efqc.c .efqa{background:#FAF9F5;color:#1f1e1b;border-color:transparent;box-shadow:0 1px 2px rgba(0,0,0,.2),0 8px 22px rgba(0,0,0,.35)}
+.efh .efc.efqc:hover .efqa{transform:translateX(-50%) translateY(-1px)}
+/* v5.7 nome Everfinger mais baixo, sem encostar nos botões; trilha desce junto */
+@media (min-width:761px){
+ #v-inicio .efname{top:calc(clamp(10px,4vh,40px) + 58px)!important}
+ #v-inicio .efh-rack{transform:translateY(52px)}
+}
+/* v5.8 Quem te guia abre centralizado na tela */
+.efq{left:50%!important;right:auto!important;top:50%!important;width:min(900px,calc(100vw - 24px))!important;max-height:calc(100vh - 48px);transform:translate(-50%,-48%) scale(.985);transform-origin:center;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 30px 80px rgba(0,0,0,.6),0 0 0 100vmax rgba(0,0,0,0);transition:opacity .25s,transform .45s cubic-bezier(.16,.84,.32,1),box-shadow .35s}
+.efq.open{transform:translate(-50%,-50%);box-shadow:0 0 0 1px rgba(255,255,255,.1),0 30px 80px rgba(0,0,0,.6),0 0 0 100vmax rgba(0,0,0,.5)}
+/* v5.9 tema claro: os quadros do rack ficam iguais ao do tema escuro (vidro escuro, cores vivas dos níveis) */
+html[data-ui=light] .efh .efc.efqc>*{filter:invert(1) hue-rotate(180deg)}
+html[data-ui=light] .efh .efc.efqc{box-shadow:0 18px 40px -14px rgba(255,255,255,.35)}
+/* ===== Everfinger · linguagem do novo Início (giga) no resto do app =====
+   Só pele: mesma tipografia, vidro, botões e movimento. Nada de conteúdo muda. */
+:root{--efe:cubic-bezier(.16,.84,.32,1);--efg:rgba(255,255,255,.12);--efg2:rgba(255,255,255,.22)}
+@keyframes efrise{from{opacity:0;transform:translateY(16px);filter:blur(6px)}}
+@keyframes efpop{from{opacity:0;transform:translateY(10px) scale(.985);filter:blur(4px)}}
+@keyframes efveil{from{opacity:0;filter:blur(8px)}}
+
+/* --- tipografia --- */
+main.content .view:not(.efh-on) .head h2:not(.efanchor){font-family:Inter,system-ui,sans-serif!important;font-weight:500!important;letter-spacing:-.045em!important;color:#f6f4f1!important;
+ background:transparent!important;border-color:transparent!important;box-shadow:none!important;font-size:clamp(40px,4.6vw,76px)!important;line-height:1!important}
+main.content .view h3{font-weight:500!important;letter-spacing:-.02em}
+main.content .view .head p,main.content .view .hdesc{color:#a9a9a4;letter-spacing:-.005em}
+
+/* --- pílulas (chips) como os botões do Início --- */
+main.content .view .chip{border-radius:12px!important;font-family:Inter,system-ui,sans-serif;font-weight:500;letter-spacing:-.005em;
+ transition:background .3s,color .3s,box-shadow .3s,transform .25s var(--efe)!important}
+main.content .view .chip:not([aria-pressed=true]):not([aria-selected=true]){border-color:transparent!important;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--efg)}
+main.content .view .chip:not([aria-pressed=true]):not([aria-selected=true]):hover{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px var(--efg2)}
+main.content .view .chip:active,main.content .view .tlbtn:active,main.content .view .practice:active,main.content .view .matbtn:active{transform:scale(.97)}
+main.content .view .chip[aria-pressed="true"],main.content .view .chip.on,main.content .view .chip[aria-selected="true"]{box-shadow:0 1px 2px rgba(0,0,0,.2),0 6px 16px rgba(0,0,0,.25)}
+main.content .view .tlbtn{border-radius:12px!important;transition:background .3s,color .3s,transform .25s var(--efe)}
+
+/* --- botões --- */
+main.content .view .btn.small,main.content .view .matbtn{border-radius:12px!important;border-color:transparent!important;background:rgba(255,255,255,.04)!important;box-shadow:inset 0 0 0 1px var(--efg);font-family:Inter,system-ui,sans-serif;font-weight:500;transition:background .3s,box-shadow .3s,transform .25s var(--efe)}
+main.content .view .btn.small:hover,main.content .view .matbtn:hover{background:rgba(255,255,255,.09)!important;box-shadow:inset 0 0 0 1px var(--efg2)}
+/* Praticar = botão principal branco, como "Abrir" das trilhas */
+main.content .view .practice{border-radius:12px!important;border:0!important;background:#f4f4f2!important;color:#141414!important;font-family:Inter,system-ui,sans-serif;font-weight:500!important;letter-spacing:-.005em;
+ box-shadow:0 1px 2px rgba(0,0,0,.2),0 8px 22px rgba(0,0,0,.35)!important;transition:background .2s,transform .25s var(--efe)}
+main.content .view .practice:hover{background:#fff!important}
+main.content .view .practice svg,main.content .view .practice *{color:#141414!important;fill:currentColor}
+
+/* --- cartões: contorno de vidro, brilho que segue o mouse (sem painel cinza) --- */
+main.content .view .shape,main.content .view .acvid,main.content .view .aprc,main.content .view .drop,main.content .view .sinfo,main.content .view .neckwrap{
+ border-color:rgba(255,255,255,.11);border-radius:18px!important;transition:border-color .4s,box-shadow .4s,transform .5s var(--efe)}
+main.content .view .shape{position:relative;overflow:hidden}
+main.content .view .shape::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .5s;
+ background:radial-gradient(60% 45% at calc(50% + var(--mx,0)*80%) calc(40% + var(--my,0)*60%),rgba(255,255,255,.09),transparent 70%)}
+main.content .view .shape:hover{border-color:rgba(255,255,255,.24);box-shadow:0 24px 50px rgba(0,0,0,.45);transform:translateY(-3px)}
+main.content .view .shape:hover::after{opacity:1}
+main.content .view .panel.sub{border-radius:20px!important}
+main.content .view .panel.sub:not(.acp){border-color:rgba(255,255,255,.1)}
+/* cartões com cor do nível: mantêm a cor, mas no mesmo traço fino */
+main.content .view .arow{transition:background .3s}
+main.content .view .arow:hover{background:rgba(255,255,255,.04)}
+main.content .view .ai{border-color:var(--efg)!important}
+
+/* Escalas: lista de desenhos e seletor */
+main.content .view .prow{transition:background .3s,padding-left .4s var(--efe)}
+main.content .view .prow:hover{background:rgba(255,255,255,.05)}
+main.content .view .prow.all{background:rgba(255,255,255,.07)}
+main.content .view select{border-radius:12px!important}
+main.content .view .mmsel{border-color:rgba(255,255,255,.14)!important;border-radius:20px!important}
+
+/* --- barra do Início no topo de cada tela --- */
+main.content .view .efbar{width:100%;align-self:stretch;box-sizing:border-box;margin:0 0 clamp(10px,2vh,22px);padding-top:clamp(6px,1.4vh,16px);position:relative;z-index:30}
+main.content .view .efbar .efh-vid,main.content .view .efbar .efh-lv{font-family:Inter,system-ui,sans-serif}
+html:not([data-vt=inicio]):not([data-vt=trilhas]) .lvtag{display:none!important}
+/* cartões de acorde com o mesmo acabamento dos cartões das trilhas */
+main.content .view .shape{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,0) 46%)!important;box-shadow:0 18px 40px -12px rgba(0,0,0,.55)}
+main.content .view .acvid,main.content .view .aprc{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0) 50%)!important}
+/* --- movimento: cada tela entra como o Início (sobe, desfoca → foca) --- */
+main.content .view:not([hidden]):not(.efh-on)>.head{animation:efrise .9s var(--efe) both}
+main.content .view:not([hidden]):not(.efh-on)>:not(.head):not(.efname):not(.efh){animation:efrise 1s var(--efe) .12s both}
+main.content .view:not([hidden]) .chips>.chip{animation:efpop .7s var(--efe) both}
+main.content .view:not([hidden]) .chips>.chip:nth-child(2){animation-delay:.04s}
+main.content .view:not([hidden]) .chips>.chip:nth-child(3){animation-delay:.08s}
+main.content .view:not([hidden]) .chips>.chip:nth-child(4){animation-delay:.12s}
+main.content .view:not([hidden]) .chips>.chip:nth-child(5){animation-delay:.16s}
+main.content .view:not([hidden]) .chips>.chip:nth-child(n+6){animation-delay:.2s}
+main.content .view:not([hidden]) .acgrid>*,main.content .view:not([hidden]) .shapes>*{animation:efpop .8s var(--efe) both;animation-delay:calc(.18s + var(--efi,0)*.05s)}
+main.content .view:not([hidden]) .prow{animation:efpop .7s var(--efe) both;animation-delay:calc(.15s + var(--efi,0)*.035s)}
+/* telas de prática abrem com o mesmo véu */
+.study:not([hidden]){animation:efveil .55s var(--efe) both}
+.study:not([hidden]) .study-in{animation:efrise .8s var(--efe) .05s both}
+
+@media (prefers-reduced-motion:reduce){main.content .view *,.study,.study *{animation:none!important;transition:none!important}}
+main.content .view .efbar .efanchor{position:absolute!important;left:0;top:0;width:1px!important;height:0!important;margin:0!important;padding:0!important;border:0!important;font-size:0!important;overflow:hidden;box-shadow:none!important;background:none!important}
+main.content .view .efbar .efanchor::before,main.content .view .efbar .efanchor::after{content:none!important;display:none!important}
+main.content .view .head>.efbar{animation:none}
+@media (max-width:760px){main.content .view>.efbar{padding-left:44px}}
+/* entrada direta pelo Praticar da trilha: título, nível e barra ficam fora da tela */
+main.content .view.efcmp>.efbar{position:relative;z-index:40}
+main.content .view.efcmp>.efbar::before{content:"";position:absolute;left:-60vw;right:-60vw;top:-600px;bottom:-10px;background:var(--efbg,#050505);z-index:-1;pointer-events:none}
+main.content .view.efcmp>.head{position:relative;z-index:1;align-self:start}
+main.content .view.efcmp .lvtag{visibility:hidden}
+#v-repertorio.efcmp>.head h2,#v-ritmos.efcmp>.head h2{visibility:hidden}
+main.content .view.efcmp:not([hidden]){display:flex!important;flex-direction:column;gap:18px}
+main.content .view.efcmp:not([hidden])>*{flex:none;min-width:0}
+/* ===== branco quente, como o da interface do Claude (Rafael 17/12) ===== */
+:root{--efw:#FAF9F5;--efw2:#FFFDF8;--pill:#FAF9F5!important;--pill-ink:#1f1e1b}
+.efh-lv .go,.efh .efopen,.efh .efc.efqc.c .efqa,.efst .efgo,main.content .view .practice,.tbcta{background:var(--efw)!important;color:#1f1e1b!important}
+.efh-lv .go:hover,.efh .efopen:hover,.efst .efgo:hover,main.content .view .practice:hover{background:var(--efw2)!important}
+main.content .view .chip[aria-pressed=true]:not([data-lv]):not([data-l]):not([data-lvc]){background:var(--efw)!important;color:#1f1e1b!important;border-color:var(--efw)!important}
+.efh .efgt b,.efst h2,main.content .view:not(.efh-on) .head h2{color:var(--efw)!important}
+/* ===== sem os botões do meio: escolha pela pílula da Aula ===== */
+main.content .view.efcmp.efnomid .secpick,main.content .view.efcmp.efnomid #sp-acordes,main.content .view.efcmp.efnomid #sp-pestanas,main.content .view.efcmp.efnomid #mpick,main.content .view.efcmp.efnomid #sform,main.content .view.efcmp.efnomid .ch-kslot,main.content .view.efcmp.efnomid #ch-kind,main.content .view.efcmp.efnomid #ch-modes,main.content .view.efcmp.efnomid #cg-keys,main.content .view.efcmp.efnomid >.mmsvg,main.content .view.efcmp.efnomid .mmsvg{display:none!important}
+.efbar .efh-vid{position:relative}
+.efbar .efh-vid .ch{flex:none;display:grid;place-items:center;width:28px;height:28px;margin-left:2px;border-radius:8px;color:#a9a9a4;transition:background .2s,transform .3s var(--efe)}
+.efbar .efh-vid .ch:hover{background:rgba(255,255,255,.08);color:var(--efw)}
+.efbar .efh-vid .ch svg{width:12px;height:12px}
+.efbar.vopen .efh-vid .ch{transform:rotate(180deg)}
+.efbar .efvm{position:absolute;left:0;top:calc(100% + 8px);z-index:60;min-width:300px;max-width:min(560px,92vw);max-height:min(60vh,520px);overflow:auto;padding:8px;border-radius:14px;
+ background:#0e0e0ef2;-webkit-backdrop-filter:blur(24px) saturate(1.2);backdrop-filter:blur(24px) saturate(1.2);box-shadow:0 0 0 1px rgba(255,255,255,.1),0 20px 50px rgba(0,0,0,.5);
+ opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .25s,transform .35s var(--efe)}
+.efbar.vopen .efvm{opacity:1;transform:none;pointer-events:auto}
+.efbar .efvm p{margin:8px 10px 6px;font:600 11px Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#77776f}
+.efbar .efvm .g{display:flex;flex-wrap:wrap;gap:6px;padding:0 4px 6px}
+.efbar .efvm button{height:36px;padding:0 14px;border:0;border-radius:10px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);color:rgba(255,255,255,.82);font:500 14px Inter,system-ui,sans-serif;cursor:pointer;transition:background .2s}
+.efbar .efvm button:hover{background:rgba(255,255,255,.1)}
+.efbar .efvm button.on{background:var(--efw);color:#1f1e1b;box-shadow:none}
+.efbar .efvm button.on[style*="--n"]{background:var(--n)}
+/* v5.6 Ritmos: todos os ritmos em cima, chips no desenho do menu Escolha */
+#v-ritmos.efcmp>.mmsvg,#v-ritmos.efcmp .mmsvg{display:none!important}
+main.content #v-ritmos.efcmp #mpick{display:flex!important;flex-wrap:wrap!important;justify-content:flex-start;gap:8px!important;overflow:visible!important;max-width:none;width:100%;padding:14px!important;margin:0;border-radius:18px;background:rgba(255,255,255,.025);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+main.content #v-ritmos.efcmp #mpick::before{content:'Escolha';flex:0 0 100%;margin:0 4px 2px;font:600 11px Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#77776f}
+main.content #v-ritmos.efcmp #mpick .chip{flex:none!important;width:auto!important;min-width:0!important;height:44px!important;padding:0 20px!important;border:0!important;border-radius:12px!important;background:rgba(255,255,255,.05)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)!important;color:rgba(255,255,255,.84)!important;font:500 15px Inter,system-ui,sans-serif!important;letter-spacing:.01em!important;transition:background .2s,color .2s}
+main.content #v-ritmos.efcmp #mpick .chip:hover{background:rgba(255,255,255,.1)!important}
+main.content #v-ritmos.efcmp #mpick .chip[aria-pressed=true]{background:var(--efw,#FAF9F5)!important;color:#1f1e1b!important;box-shadow:none!important}
+main.content #v-ritmos.efcmp #mpick .chip::before,main.content #v-ritmos.efcmp #mpick .chip::after{display:none!important}
+@media (max-width:760px){main.content #v-ritmos.efcmp #mpick{padding:10px!important;gap:6px!important}main.content #v-ritmos.efcmp #mpick .chip{height:38px!important;padding:0 13px!important;font-size:13px!important}}
+/* v5.6b uma linha horizontal só */
+main.content #v-ritmos.efcmp #mpick{flex-wrap:nowrap!important;gap:6px!important;padding:8px!important}
+main.content #v-ritmos.efcmp #mpick::before{display:none!important}
+main.content #v-ritmos.efcmp #mpick .chip{flex:1 1 auto!important;justify-content:center;padding:0 clamp(6px,.8vw,16px)!important;font-size:clamp(11px,.95vw,15px)!important;white-space:nowrap}
+@media (max-width:760px){main.content #v-ritmos.efcmp #mpick{overflow-x:auto!important;scrollbar-width:none;-webkit-overflow-scrolling:touch}main.content #v-ritmos.efcmp #mpick::-webkit-scrollbar{display:none}main.content #v-ritmos.efcmp #mpick .chip{flex:none!important;padding:0 14px!important;font-size:13px!important}}
+main.content #v-ritmos.efcmp #mpick{align-self:stretch!important;box-sizing:border-box;width:100%!important;max-width:100%!important;justify-self:stretch!important}
+/* v5.8 mesma linha do tempo em todas as páginas (Rafael 18/12) */
+html:not([data-vt=arpejo]) #v-ritmos>.efbar{display:none!important}
+html[data-vt=arpejo] main.content #v-ritmos.efcmp #mpick,html[data-vt=arpejo] main.content #v-ritmos.efcmp>.mmsvg{display:none!important}
+html[data-vt=arpejo] main.content #v-ritmos.efcmp>.head h2{visibility:hidden}
+main.content .view.efcmp>.efbar{padding-top:0!important;margin-bottom:clamp(14px,2.4vh,26px)!important}
+html[data-dock=bottom] main.content{padding-bottom:calc(var(--efdock,84px) + 28px)!important}
+/* TV e telas grandes: a página inteira cresce junto */
+@media (min-width:1800px){.side,.efbar,.efh-type,.topbar{zoom:1.18}}
+@media (min-width:2300px){.side,.efbar,.efh-type,.topbar{zoom:1.4}}
+@media (min-width:3000px){.side,.efbar,.efh-type,.topbar{zoom:1.8}}
+/* v5.9 tema claro no tom Hanzo: cinza claro suave, quadros brancos, diagramas nítidos (Rafael 18/12)
+   o tema claro é o escuro invertido, então as cores aqui são as do escuro que viram as finais */
+html[data-ui=light],html[data-ui=light] body,html[data-ui=light] .app,html[data-ui=light] main.content,html[data-ui=light] .side,html[data-ui=light] .topbar{--bg:#000;--side:#000;background-color:#000!important}
+
+html[data-ui=light] main.content{background-color:transparent!important}
+html[data-ui=light] main.content .view .shape,html[data-ui=light] main.content .view .card,html[data-ui=light] main.content .view .rcard,html[data-ui=light] main.content .view .acvid,html[data-ui=light] main.content .view .acsug{background:#000!important;background-image:none!important;box-shadow:0 0 0 1px rgba(255,255,255,.09),0 1px 2px rgba(255,255,255,.04),0 12px 30px -12px rgba(255,255,255,.12)!important}
+html[data-ui=light] main.content .view .shape::after,html[data-ui=light] main.content .view .shape .shine{display:none!important}
+html[data-ui=light] svg [stroke="#8a8a8a"]{stroke:#cfcfcf}
+html[data-ui=light] svg [stroke="#c9c9c9"]{stroke:#ececec}
+html[data-ui=light] svg text[fill="#8a8a8a"]{fill:#b4b4b4}
+html[data-ui=light] .shape svg,html[data-ui=light] .pchart svg{shape-rendering:geometricPrecision;text-rendering:geometricPrecision}
+/* v5.10 (Rafael 18/12): Ritmos/Dedilhado Praticar always visible, centered right under the strum (in flow, not floating over it) */
+#v-ritmos .rprow{position:static!important;transform:none!important;left:auto!important;bottom:auto!important;margin:clamp(14px,2.2vh,24px) auto 0!important;display:flex!important;justify-content:center;pointer-events:auto}
+#v-ritmos .rprow .practice.prhide{opacity:1!important;filter:none!important;pointer-events:auto!important}
+/* v5.10 top menu in two pills */
+.topbar.tbsplit{background:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;padding-left:0!important;padding-right:0!important;pointer-events:none}
+.topbar.tbsplit>.efpill-edge{display:none!important}
+.topbar.tbsplit>.tbsp{flex:1 1 auto}
+.topbar.tbsplit .tbpill{pointer-events:auto;display:flex;align-items:center;gap:12px;height:100%;padding:8px 10px 8px 14px;border-radius:999px;background:rgba(22,22,24,.72);box-shadow:0 10px 40px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.07);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);box-sizing:border-box}
+.topbar.tbsplit .tbR{padding-left:18px}
+html[data-ui=light] .topbar.tbsplit .tbpill{background:rgba(22,22,24,.72)}
+#v-ritmos>#stage{margin-top:clamp(14px,2.4vh,26px)!important}
+/* v5.10: on iPad/mobile the Repertório rhythm row scrolls sideways inside the screen (TODOS no longer cut off) */
+@media (max-width:1100px){#v-repertorio .rp-rit.chips{max-width:100%!important;width:auto!important;box-sizing:border-box;justify-content:flex-start!important;margin-left:0!important;margin-right:0!important;overflow-x:auto;scrollbar-width:none}#v-repertorio .rp-rit.chips::-webkit-scrollbar{display:none}}
+/* v5.10: iPad/mobile — the brand header hides on content pages (same as the desktop top menu), rhythm row scrolls sideways without squeezing */
+@media (max-width:900px){body:has(main.content>.view.efcmp:not([hidden])) .side>.brand,body:has(main.content>.view.efcmp:not([hidden])) .side>.efpill-edge{display:none!important}
+body:has(main.content>.view.efcmp:not([hidden])) .side{background:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important}}
+@media (max-width:1100px){main.content #v-ritmos.efcmp #mpick{overflow-x:auto!important;scrollbar-width:none;-webkit-overflow-scrolling:touch}main.content #v-ritmos.efcmp #mpick::-webkit-scrollbar{display:none}main.content #v-ritmos.efcmp #mpick .chip{flex:none!important;padding:0 14px!important;font-size:13px!important}}
+main.content #v-ritmos.efcmp #mpick{translate:none!important}
+/* v5.11 (Rafael 18/12): Pestanas "Casa da pestana" = one pill in the Seu nível style */
+html body main.content #v-pestanas .controls>label.f{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:12px;height:52px;padding:0 8px 0 20px!important;border-radius:14px!important;background:rgba(16,16,16,.88)!important;border:1px solid rgba(255,255,255,.1)!important;box-shadow:0 8px 24px rgba(0,0,0,.3);color:#9a9a95!important;font:500 15px/1 Inter,system-ui,sans-serif!important;letter-spacing:0;white-space:nowrap;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+html body main.content #v-pestanas .controls>label.f select{appearance:none;-webkit-appearance:none;height:38px!important;min-width:0!important;width:auto!important;margin:0!important;padding:0 34px 0 14px!important;border-radius:10px!important;border:0!important;background:#FAF9F5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%231f1e1b' stroke-width='1.6'%3E%3Cpath d='M3 4.5l3 3 3-3'/%3E%3C/svg%3E") no-repeat right 12px center/12px!important;color:#1f1e1b!important;font:600 15px/1 Inter,system-ui,sans-serif!important;box-shadow:none!important;cursor:pointer}
+html body main.content #v-pestanas .controls>label.f select:hover{background-color:#fff!important}
+html body main.content #v-pestanas .controls>label.f{align-self:center!important;margin:18px auto 6px!important;width:max-content}
+/* v5.11 level color on rhythm chips: short colored bar at the bottom of each chip (no width change) */
+html body main.content .chip.eflvc,html body main.content #v-ritmos #mpick .chip.eflvc{position:relative!important}
+html body main.content .chip.eflvc::after,html body main.content #v-ritmos.efcmp #mpick .chip.eflvc::after,html body main.content #v-ritmos #mpick .chip.eflvc::after{content:''!important;display:block!important;position:absolute!important;left:50%!important;bottom:5px!important;top:auto!important;right:auto!important;width:16px!important;height:2.5px!important;margin-left:-8px!important;border-radius:2px!important;background:var(--lvc)!important;opacity:.95;pointer-events:none;transform:none!important}
+/* v5.12 retracting top menu: two glass halves that stretch into one full bar (.tbfull) and retract into the two pills */
+.topbar.tbsplit .tbpill{background:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;position:relative;z-index:1}
+.topbar.tbsplit::before,.topbar.tbsplit::after{content:'';position:absolute;top:0;bottom:0;border-radius:999px;background:rgba(22,22,24,.72);box-shadow:0 10px 40px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.07);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);transition:width .7s cubic-bezier(.65,0,.25,1),border-radius .7s ease;z-index:0;pointer-events:none}
+.topbar.tbsplit::before{left:0;width:var(--lw,40%)}
+.topbar.tbsplit::after{right:0;width:var(--rw,35%)}
+.topbar.tbsplit.tbfull::before{width:50%;border-radius:999px 0 0 999px;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+.topbar.tbsplit.tbfull::after{width:50%;border-radius:0 999px 999px 0;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+/* v5.13 (Rafael 18/12): CAGED key choice back on the page — one pill "Tom" with the 12 keys in a row */
+html body main.content #v-caged .cg-ctl{display:flex!important;justify-content:center;margin:18px 0 14px!important}
+html body main.content #v-caged .cg-ctl>.f{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:14px;max-width:100%;box-sizing:border-box;height:56px;padding:0 8px 0 20px!important;border-radius:14px!important;background:rgba(16,16,16,.88)!important;border:1px solid rgba(255,255,255,.1)!important;box-shadow:0 8px 24px rgba(0,0,0,.3);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);margin:0!important}
+html body main.content #v-caged .cg-ctl>.f>span{all:unset;color:#9a9a95;font:500 15px/1 Inter,system-ui,sans-serif;white-space:nowrap}
+html body main.content #v-caged.efcmp.efnomid #cg-keys{display:flex!important;flex-wrap:nowrap!important;gap:4px!important;overflow-x:auto;scrollbar-width:none;margin:0!important;padding:0!important;border:0!important;background:none!important}
+html body main.content #v-caged #cg-keys::-webkit-scrollbar{display:none}
+html body main.content #v-caged #cg-keys .chip{flex:none!important;min-width:40px;height:38px!important;padding:0 10px!important;border-radius:10px!important;border:0!important;background:transparent!important;color:#d8d6d0!important;font:600 14px/1 Inter,system-ui,sans-serif!important;box-shadow:none!important;justify-content:center}
+html body main.content #v-caged #cg-keys .chip:hover{background:rgba(255,255,255,.07)!important}
+html body main.content #v-caged #cg-keys .chip[aria-pressed=true]{background:#FAF9F5!important;color:#1f1e1b!important}
+html body main.content #v-caged #cg-keys .chip::before,html body main.content #v-caged #cg-keys .chip::after{display:none!important}
+html body main.content #v-caged .cg-ctl>.f{width:max-content!important;flex:none!important;align-self:center!important;margin:0 auto!important}
+html body main.content #v-caged .cg-ctl>.f>span{background:transparent!important;color:#9a9a95!important;padding:0!important;border:0!important;box-shadow:none!important;height:auto!important;min-height:0!important;font:500 15px/1 Inter,system-ui,sans-serif!important;margin-right:4px!important}
+.topbar.tbsplit.tbhide::before,.topbar.tbsplit.tbhide::after{opacity:0;transition:width .7s cubic-bezier(.65,0,.25,1),opacity .3s ease}.topbar.tbsplit.tbhide .tbpill{opacity:0;transition:opacity .3s ease}.topbar.tbsplit .tbpill{transition:opacity .3s ease}
+/* v5.15 (Rafael 18/12): Repertório rhythm row = same look as Ritmos (boxed row, filled chips, level bar, no tree lines) */
+html body main.content #v-repertorio.efcmp>svg.mmsvg{display:none!important}
+html body main.content #v-repertorio .rp-rit.chips{translate:none!important;flex-wrap:nowrap!important;gap:6px!important;padding:8px!important;border-radius:18px!important;background:rgba(255,255,255,.024)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)!important;border:0!important;box-sizing:border-box;width:100%;max-width:100%}
+html body main.content #v-repertorio .rp-rit.chips::before{display:none!important}
+html body main.content #v-repertorio .rp-rit.chips .chip{flex:1 1 auto!important;justify-content:center;height:44px!important;padding:0 clamp(6px,.8vw,16px)!important;border-radius:12px!important;border:0!important;background:rgba(255,255,255,.05)!important;color:rgba(255,255,255,.84)!important;font-size:clamp(11px,.95vw,15px)!important;font-weight:500!important;white-space:nowrap;box-shadow:none!important}
+html body main.content #v-repertorio .rp-rit.chips .chip:hover{background:rgba(255,255,255,.09)!important}
+html body main.content #v-repertorio .rp-rit.chips .chip[aria-pressed=true],html body main.content #v-repertorio .rp-rit.chips .chip.on{background:#FAF9F5!important;color:#1f1e1b!important}
+@media (max-width:1100px){html body main.content #v-repertorio .rp-rit.chips{overflow-x:auto!important;scrollbar-width:none}html body main.content #v-repertorio .rp-rit.chips .chip{flex:none!important;padding:0 14px!important;font-size:13px!important}}
+/* fundo animado atrás de tudo */
+#efbg{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;transition:opacity .6s}#efbg.off{opacity:0}
+html[data-ui=light] #efbg,#efbg.lt{filter:invert(1) hue-rotate(180deg)}
+body>.app,body>#app,body>main,body>.wrap{position:relative;z-index:1}
+html body,html .app,html main.content,html[data-ui] body,html[data-ui] .app,html[data-ui] main.content,html[data-ui=light] body,html[data-ui=light] .app,html[data-ui=light] main.content{background-color:transparent!important;background-image:none!important}
+html{background:#070707}
+html[data-ui=light]{background:#000!important}
+main.content .view.efcmp>.efbar::before{background:transparent!important}
+main.content .view.efcmp:not(#v-repertorio):not(#v-ritmos)>.head{visibility:hidden}
+.efh-type .efh-vid,.efh-type .efh-lv,.efbar .efh-vid,.efbar .efh-lv,main.content .view .acsug,main.content .view .card,main.content .view .panel,main.content .view .rcard,main.content .view .rp-item{-webkit-backdrop-filter:blur(16px) saturate(1.1);backdrop-filter:blur(16px) saturate(1.1)}
+.efh-type .efh-vid,.efh-type .efh-lv,.efbar .efh-vid,.efbar .efh-lv{background-color:rgba(16,16,16,.88)!important}
+
+</style></head><body><title>Everfinger</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22gi%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%2295%22%20y1%3D%220%22%20x2%3D%22600%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%233ddc84%22/%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%23f5c542%22/%3E%3Cstop%20offset%3D%22.75%22%20stop-color%3D%22%23f08a3c%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e0646c%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22%230d0d0d%22/%3E%3Cg%20transform%3D%22translate%28-36.77%20123.15%29%20scale%280.8462%29%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22url%28%23gi%29%22%20stroke-width%3D%2222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M95%20212C108%20150%20175%20108%20240%20112C285%20116%20300%20140%20330%20138C352%20136%20362%20100%20398%20100C432%20100%20448%20138%20452%20179%22/%3E%3Cpath%20d%3D%22M318%20213C318%20190%20335%20172%20357%20174C370%20176%20376%20186%20386%20190L580%20162L597%20200%22/%3E%3C/g%3E%3Cg%20fill%3D%22url%28%23gi%29%22%3E%3Ccircle%20cx%3D%22520%22%20cy%3D%22142%22%20r%3D%2213%22/%3E%3Ccircle%20cx%3D%22546%22%20cy%3D%22139%22%20r%3D%2213%22/%3E%3Ccircle%20cx%3D%22572%22%20cy%3D%22136%22%20r%3D%2213%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Righteous&family=Source+Sans+3:wght@400;600;700;800&display=swap">
@@ -1530,7 +2026,7 @@ const appEl=document.querySelector('.app');if(store.get('rail3',false))appEl.cla
 const setDock=d=>{if(d!=='right'&&d!=='bottom')d='left';H.dataset.dock=d;store.set('dock',d);
 if(d==='bottom')appEl.classList.add('rail');else appEl.classList.toggle('rail',store.get('rail3',false));
 setTimeout(()=>{try{if(!$('#v-escalas').hidden)drawNeck()}catch(e){}},260)};
-window.setDock=setDock;setDock(store.get('dock','left'));
+window.setDock=setDock;setDock(store.get('dock','bottom'));
 const grip=document.createElement('div');grip.className='dockgrip';grip.title='Arraste para mover o menu';grip.setAttribute('aria-hidden','true');grip.innerHTML='<i></i><i></i><i></i><i></i><i></i><i></i>';side.prepend(grip);
 const hints=['left','right','bottom'].map(d=>{const e=document.createElement('div');e.className='dockhint';e.dataset.d=d;e.hidden=true;document.body.appendChild(e);return e});
 const pick=(x,y)=>y>innerHeight*.72&&x>innerWidth*.2&&x<innerWidth*.8?'bottom':x>innerWidth/2?'right':'left';
@@ -3494,8 +3990,8 @@ for(const k of ['r','s']){const el=k==='r'?rb:sb;if(el&&now-lt[k]>1.6&&!BQ.some(
 (()=>{const mv=()=>{const tm=document.querySelector('.tmbox'),mb=document.querySelector('.side [data-tab=metronomo]');if(tm&&mb&&mb.nextElementSibling!==tm){tm.classList.add('tmin');mb.after(tm)}};mv();setTimeout(mv,300);setTimeout(mv,1200)})();
 
 /* ao abrir uma seção: título inteiro no topo, barra superior recolhida e Praticar visível (tela de aula) */
-(()=>{const place=()=>{const v=[...document.querySelectorAll('section.view')].find(x=>!x.hidden);if(!v||document.querySelector('.study:not([hidden])'))return;const h=v.id==='v-inicio'?(v.querySelector('.inibrand')||v.querySelector('h3.mmh')||v.querySelector('h2')):(v.querySelector('.head h2')||v.querySelector('h2'));if(!h)return;
- const tb=document.querySelector('.topbar');const top=h.getBoundingClientRect().top+scrollY-(v.id==='v-inicio'?22:10)/* Início abre no quadro Trilhas + Quem te guia (Rafael 14/12) */;const mx=document.documentElement.scrollHeight-innerHeight;const y=Math.max(0,Math.min(mx,top));
+(()=>{const place=()=>{const v=[...document.querySelectorAll('section.view')].find(x=>!x.hidden);if(!v||document.querySelector('.study:not([hidden])'))return;const h=v.id==='v-inicio'?(v.querySelector('.inibrand')||v.querySelector('h3.mmh')||v.querySelector('h2')):(v.querySelector(':scope>.efbar')||v.querySelector('.head h2')||v.querySelector('h2'));if(!h)return;
+ const tb=document.querySelector('.topbar');const top=h.getBoundingClientRect().top+scrollY-(v.id==='v-inicio'?22:10)/* Início abre no quadro Trilhas + Quem te guia (Rafael 14/12) */;const mx=document.documentElement.scrollHeight-innerHeight;const y=v.classList.contains('efcmp')?0:Math.max(0,Math.min(mx,top));
  if(y>0&&tb)tb.classList.add('tbhide');else if(tb)tb.classList.remove('tbhide');scrollTo(0,y)};
  const t0=tab;tab=function(){const r=t0.apply(this,arguments);requestAnimationFrame(()=>requestAnimationFrame(place));setTimeout(place,350);return r};try{window.tab=tab}catch(e){}
  setTimeout(place,900)})();
@@ -3503,7 +3999,7 @@ for(const k of ['r','s']){const el=k==='r'?rb:sb;if(el&&now-lt[k]>1.6&&!BQ.some(
 /* Rolagem com encaixe: ou a página mostra o título, ou o conteúdo começa limpo no topo, sem título ou texto cortado (Rafael 10/12) */
 (()=>{let last=scrollY,tm=0,lock=0;
  const view=()=>[...document.querySelectorAll('section.view')].find(x=>!x.hidden);
- const target=()=>{const v=view();if(!v||document.querySelector('.study:not([hidden])'))return 0;if(v.id==='v-inicio'){const pr0=v.querySelector('.hx-prof'),pr=pr0&&(pr0.firstElementChild||pr0);if(!pr||!pr.offsetHeight)return 0;const mx=document.documentElement.scrollHeight-innerHeight;return Math.max(0,Math.min(mx,Math.round(pr.getBoundingClientRect().top+scrollY-24)))}if(v.id==='v-trilhas'){const me=v.querySelector('.trme');if(me&&me.offsetHeight){const mx=document.documentElement.scrollHeight-innerHeight;return Math.max(0,Math.min(mx,Math.round(me.getBoundingClientRect().top+scrollY-30)))}}const h=v.querySelector(':scope>.head');if(!h||!h.offsetHeight)return 0;
+ const target=()=>{const v=view();if(!v||document.querySelector('.study:not([hidden])')||v.classList.contains('efcmp'))return 0;if(v.id==='v-inicio'){const pr0=v.querySelector('.hx-prof'),pr=pr0&&(pr0.firstElementChild||pr0);if(!pr||!pr.offsetHeight)return 0;const mx=document.documentElement.scrollHeight-innerHeight;return Math.max(0,Math.min(mx,Math.round(pr.getBoundingClientRect().top+scrollY-24)))}if(v.id==='v-trilhas'){const me=v.querySelector('.trme');if(me&&me.offsetHeight){const mx=document.documentElement.scrollHeight-innerHeight;return Math.max(0,Math.min(mx,Math.round(me.getBoundingClientRect().top+scrollY-30)))}}const h=v.querySelector(':scope>.head');if(!h||!h.offsetHeight)return 0;
   const hb=h.getBoundingClientRect().bottom;let best=null;
   for(const c of v.children){if(c===h||c.classList.contains('snapsp')||!c.offsetHeight)continue;const ps=getComputedStyle(c).position;if(ps==='fixed'||ps==='absolute')continue;let t;if(ps==='sticky'){const o=c.style.position;c.style.position='static';t=c.getBoundingClientRect().top;c.style.position=o}else t=c.getBoundingClientRect().top;if(t>=hb-1&&(best===null||t<best))best=t}
   const y=(best===null?hb:best)+scrollY-14;
@@ -3514,7 +4010,7 @@ for(const k of ['r','s']){const el=k==='r'?rb:sb;if(el&&now-lt[k]>1.6&&!BQ.some(
  let anim=0;const go=y=>{const y0=scrollY,d=y-y0,D=Math.min(1100,Math.max(550,Math.abs(d)*2.2));lock=Date.now()+D+250;const tb=document.querySelector('.topbar');if(tb)tb.classList.add('tbhide');cancelAnimationFrame(anim);if(Math.abs(d)<2)return;
   fade.T=y;const t0=performance.now(),e=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;const st=()=>{const k=Math.min(1,(performance.now()-t0)/D);scrollTo(0,Math.round(y0+d*e(k)));fade();if(k<1)anim=requestAnimationFrame(st)};anim=requestAnimationFrame(st)};
  addEventListener('wheel',()=>{cancelAnimationFrame(anim)},{passive:true});addEventListener('touchstart',()=>{cancelAnimationFrame(anim)},{passive:true});
- const home=()=>{const v=view(),h=v&&(v.id==='v-inicio'?(v.querySelector('.inibrand')||v.querySelector('h3.mmh')):v.querySelector(':scope>.head h2'));if(h&&v.id==='v-inicio')return Math.max(0,Math.round(h.getBoundingClientRect().top+scrollY-22));return h?Math.max(0,Math.round(h.getBoundingClientRect().top+scrollY-10)):0};
+ const home=()=>{const v=view(),h=v&&(v.id==='v-inicio'?(v.querySelector('.inibrand')||v.querySelector('h3.mmh')):(v.querySelector(':scope>.efbar')||v.querySelector(':scope>.head h2')));if(h&&v.id==='v-inicio')return Math.max(0,Math.round(h.getBoundingClientRect().top+scrollY-22));return h?Math.max(0,Math.round(h.getBoundingClientRect().top+scrollY-10)):0};
  let g0=null;const settle=dir=>{const T=target(),P=home(),y=scrollY,st=g0;g0=null;if(T-P<24)return;if(y<=P+2){auto(1);return}if(y>=T-2){if(dir>0&&st!==null&&st<T-2&&y<T+220)go(T);return}if(dir>0)go(T);else{go(P);auto(1)}};
  addEventListener('scroll',()=>{const y=scrollY,dir=y-last;if(Math.abs(dir)>0.5)settle.dir=dir>0?1:-1;if(Date.now()<lock){last=y;return}if(g0===null)g0=last;last=y;clearTimeout(tm);tm=setTimeout(()=>settle(settle.dir||1),140)},{passive:true});
  let at=0;const auto=soft=>{if(soft&&at)return;clearTimeout(at);at=setTimeout(()=>{at=0;const v=view();if(!v||v.id==='v-inicio'||v.id==='v-escalas'||document.querySelector('.study:not([hidden])'))return;const T=target(),P=home();if(T-P<24||scrollY>P+30)return;go(T)},2000)};
@@ -3879,7 +4375,7 @@ html[data-ui=light] .inibrand .ibic{filter:invert(1) hue-rotate(180deg)!importan
  b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
  document.body.appendChild(b);
  b.onclick=()=>{const so=[...document.querySelectorAll('.study:not([hidden])')].pop();const sc=so&&so.querySelector('.stclose');if(sc){sc.click();return}let t=H.pop();while(t&&t===cur)t=H.pop();back=true;(window.tab||tab)(t||'inicio')};
- function pos(){const m=document.querySelector('main.content');const t=de.dataset.vt||'inicio';const so=!!document.querySelector('.study:not([hidden]) .stclose');b.classList.toggle('instudy',so);b.hidden=t==='inicio'&&!so;if(!m)return;const r=m.getBoundingClientRect(),tb=document.querySelector('.topbar');let top=17;if(tb&&!tb.classList.contains('tbhide')){const q=tb.getBoundingClientRect();if(q.bottom>0)top=Math.max(17,q.bottom+10)}if(so)top=17;b.style.left=(so?14:r.left+6)+'px';b.style.top=top+'px'}
+ function pos(){const m=document.querySelector('main.content');const t=de.dataset.vt||'inicio';const so=!!document.querySelector('.study:not([hidden]) .stclose');b.classList.toggle('instudy',so);b.hidden=t==='inicio'&&!so;if(!m)return;const r=m.getBoundingClientRect(),tb=document.querySelector('.topbar');let top=17;if(tb&&!tb.classList.contains('tbhide')){const q=tb.getBoundingClientRect();if(q.bottom>0)top=Math.max(17,q.bottom+10)}if(so)top=17;if(!(window.EFBACK&&window.EFBACK(b,so))){b.style.left=(so?14:r.left+6)+'px';b.style.top=top+'px'}}
  addEventListener('scroll',()=>requestAnimationFrame(pos),{passive:true});addEventListener('resize',pos);setInterval(pos,600);pos()})();
 </script>
 <style id="rvback">.rvback{position:fixed;z-index:29;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;padding:0;cursor:pointer;background:var(--card,#161616);color:var(--fg,#f2f2f2);border:1px solid var(--line,rgba(255,255,255,.14));box-shadow:0 6px 18px rgba(0,0,0,.35);transition:top .25s ease}.rvback:hover{border-color:#5a5a5a}.rvback svg{width:18px;height:18px}.rvback[hidden]{display:none}.rvback.instudy{z-index:1200}.app.peek~.rvback,body:has(.app.peek) .rvback:not(.instudy){display:none}</style>
@@ -3962,4 +4458,413 @@ html[data-ui=light] .efname .gh{color:rgba(0,0,0,.03)}
  const boot=()=>{edge(document.querySelector('.topbar'));edge(document.querySelector('.side'));const lg=document.getElementById('rvlogin');if(lg)edge(lg.querySelector('form'))};
  if(document.readyState==='loading')addEventListener('DOMContentLoaded',boot);else boot();setTimeout(boot,800);setTimeout(boot,3000)})();
 </script>
-</body></html>
+<script id="ef-v3-js">
+/* ===== Everfinger · Vitrine de Trilhas: núcleo (arco côncavo, arrastar, setas, teclado, abertura FLIP) ===== */
+(function(){
+const PLAY='<svg viewBox="0 0 20 20"><path d="M6 3.5l11 6.5-11 6.5z" fill="currentColor"/></svg>';
+const LOCK='<svg class="eflk" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V7a5 5 0 0110 0v3h1a1 1 0 011 1v9a1 1 0 01-1 1H6a1 1 0 01-1-1v-9a1 1 0 011-1zm2 0h6V7a3 3 0 00-6 0z"/></svg>';
+const esc=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+function Rack(root,{list,levels,start=0,cta='Acessar',onOpen,onFocus}){
+ root.classList.add('efr');
+ root.innerHTML='<div class="efr-glow"></div><div class="efr-stage" tabindex="0" aria-roledescription="vitrine" aria-label="Trilhas"></div>'+
+  '<button class="efr-nav p" aria-label="Anterior"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12.5 4l-6 6 6 6"/></svg></button>'+
+  '<button class="efr-nav n" aria-label="Próxima"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7.5 4l6 6-6 6"/></svg></button>'+
+  (levels?'<div class="efr-lv">'+levels.map((L,j)=>'<button type="button" data-j="'+j+'" style="--n:'+L.n+'">'+esc(L.nv)+' <i>'+L.count+'</i></button>').join('')+'</div><p class="efr-d"></p>':'');
+ const st=root.querySelector('.efr-stage');let act=Math.max(0,Math.min(list.length-1,start)),items=[],lastLv=-1;
+ items=list.map((x,i)=>{const c=document.createElement('div');c.className='efc';c.style.setProperty('--c',x.c);c.style.setProperty('--n',x.n);c.dataset.i=i;
+  if(x.pic)c.innerHTML='<div class="efff"><div class="efart efpic" style="background-image:'+x.pic.replace(/"/g,'&quot;')+'"></div><div class="efsh"></div><div class="efdp"></div></div><i class="efdot"></i>'+(x.lock?LOCK:'')+
+   '<div class="efgt"><b>'+esc(x.t)+'</b><span>'+esc(x.s||x.d||'')+'</span></div><em class="efopen" role="button" tabindex="-1">'+esc(cta)+'</em>';
+  else c.innerHTML='<div class="efff"><div class="efart"></div><div class="efgl">'+esc(x.g||x.t)+'</div><div class="efsh"></div><div class="efdp"></div></div><span class="eflv">'+esc(x.nv)+'</span>'+(x.lock?LOCK:'')+
+   '<div class="eftx"><small>'+esc(x.cat)+'</small><b>'+esc(x.t)+'</b><span>'+esc(x.d||'')+'</span><em role="button" tabindex="-1">'+esc(cta)+' '+PLAY+'</em></div>';
+  c.addEventListener('click',e=>{if(moved)return;if(i!==act){act=i;lay()}else if(e.target.closest('em')||e.target.closest('.efff'))open(i)});
+  st.appendChild(c);return c});
+ function lay(off=0){const w=items[0]?items[0].offsetWidth:200,gap=w*.1;
+  items.forEach((c,i)=>{const d=i-act+off,a=Math.abs(d),s=Math.sign(d);
+   const e=Math.min(a,1)*(w+gap)+Math.max(0,a-1)*(w*.84+gap);
+   c.style.transform='translate3d('+(s*e)+'px,0,'+(Math.min(a,3)*18)+'px) rotateY('+(-s*Math.min(a,2.5)*12)+'deg)';
+   c.style.filter=a>1.4?'blur('+Math.min(7,(a-1.2)*3.2).toFixed(2)+'px) brightness('+Math.max(.55,1-(a-1.2)*.14).toFixed(2)+')':'none';
+   c.style.zIndex=50-Math.round(a*2);c.style.opacity=a>4.6?0:1;c.style.pointerEvents=a>4.6?'none':'';
+   c.classList.toggle('c',Math.round(d)===0&&off===0);c.classList.toggle('l',d<-.5);c.classList.toggle('r',d>.5)});
+  if(!off){const x=list[act];if(!x)return;root.style.setProperty('--efg',x.c);root.style.setProperty('--efg2',x.n);
+   if(levels&&x.j!==lastLv){lastLv=x.j;root.querySelectorAll('.efr-lv button').forEach(b=>b.classList.toggle('on',+b.dataset.j===x.j));
+    const p=root.querySelector('.efr-d');p.classList.add('out');setTimeout(()=>{p.textContent=levels[x.j].d||'';p.classList.remove('out')},220)}
+   onFocus&&onFocus(x,act)}}
+ function go(n){act=Math.max(0,Math.min(items.length-1,act+n));lay()}
+ function to(i){act=Math.max(0,Math.min(items.length-1,i));lay()}
+ let sx=null,moved=false,last=0;
+ st.addEventListener('pointerdown',e=>{if(e.button)return;sx=e.clientX;moved=false;last=0});
+ addEventListener('pointermove',e=>{if(sx===null)return;const dx=e.clientX-sx;if(!moved&&Math.abs(dx)>7){moved=true;st.classList.add('drag')}if(moved){last=-dx/(items[0].offsetWidth*1.05);lay(-last)}});
+ addEventListener('pointerup',()=>{if(sx===null)return;sx=null;st.classList.remove('drag');if(moved){act=Math.max(0,Math.min(items.length-1,Math.round(act+last)));lay();setTimeout(()=>moved=false,60)}});
+ st.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)&&Math.abs(e.deltaX)>10){e.preventDefault();if(!st._w){st._w=1;go(e.deltaX>0?1:-1);setTimeout(()=>st._w=0,380)}}},{passive:false});
+ st.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(1);e.preventDefault()}else if(e.key==='ArrowLeft'){go(-1);e.preventDefault()}else if(e.key==='Enter')open(act)});
+ root.querySelector('.efr-nav.p').onclick=()=>go(-1);root.querySelector('.efr-nav.n').onclick=()=>go(1);
+ root.querySelectorAll('.efr-lv button').forEach(b=>b.onclick=()=>{const j=+b.dataset.j,i=list.findIndex(x=>x.j===j);if(i>=0)to(i)});
+ const ro=new ResizeObserver(()=>lay());ro.observe(st);
+ function open(i){const c=items[i],x=list[i];if(!c)return;onOpen&&onOpen(x,c,i)}
+ requestAnimationFrame(()=>lay());
+ return {lay,go,to,get act(){return act},items,list,root}}
+/* cartão → tela cheia (ou um retângulo alvo). Devolve uma função que desfaz no sentido contrário. */
+function grow(card,target,{dur=900}={}){const ff=card.querySelector('.efff');
+ const k=document.createElement('div');k.className='efcarry'+(card.classList.contains('efqc')?' efqcar':'');if(card.classList.contains('efqc'))k.style.setProperty('--stripe',card.style.getPropertyValue('--stripe'));k.style.setProperty('--c',getComputedStyle(card).getPropertyValue('--c'));
+ const pic=card.querySelector('.efpic');k.innerHTML='<div class="efart'+(pic?' efpic':'')+'"'+(pic?' style="background-image:'+pic.style.backgroundImage.replace(/"/g,'&quot;')+'"':'')+'></div><div class="efkgl">'+(pic?'':card.querySelector('.efgl').innerHTML)+'</div>';document.body.appendChild(k);
+ const ins=(r,rad)=>{const W=innerWidth,H=innerHeight;return 'inset('+r.top+'px '+(W-r.left-r.width)+'px '+(H-r.top-r.height)+'px '+r.left+'px round '+rad+'px)'};
+ const r=ff.getBoundingClientRect();const FULL='inset(0px 0px 0px 0px round 0px)';
+ Object.assign(k.style,{display:'block',clipPath:ins(r,20)});card.classList.add('hid');
+ const gle=card.querySelector('.efgl')||card.querySelector('.efff'),gr=gle.getBoundingClientRect(),kg=k.querySelector('.efkgl');kg.style.fontSize=getComputedStyle(gle).fontSize;
+ if(pic){const ap=k.querySelector('.efart');ap.animate([{transform:'scale(1)'},{transform:'scale(1.07)'}],{duration:9000,easing:'linear',fill:'forwards'})}
+ k._g0='translate('+(gr.left+gr.width/2)+'px,'+(gr.top+gr.height/2)+'px) translate(-50%,-50%) scale(1)';k._g1='translate('+(innerWidth*.7)+'px,'+(innerHeight*.4)+'px) translate(-50%,-50%) scale(3.4)';kg.style.transform=k._g0;
+ const an=k.animate([{clipPath:ins(r,20)},{clipPath:FULL}],{duration:dur,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'});
+ return {el:k,done:an.finished,back(d2=1300){const r2=ff.getBoundingClientRect(),W=innerWidth,H=innerHeight,fw=Math.min(W*.52,760),fh=Math.min(H*.6,fw*.62);
+   const M={offset:.45,clipPath:ins({left:(W-fw)/2,top:(H-fh)/2,width:fw,height:fh},18)};
+   const b=k.animate([{clipPath:FULL},M,{clipPath:ins(r2,20)}],{duration:d2,easing:'cubic-bezier(.65,0,.25,1)',fill:'forwards'});return b.finished.then(()=>{card.classList.remove('hid');k.remove()})},
+  fade(d2=450){const f=k.animate([{opacity:1},{opacity:0}],{duration:d2,fill:'forwards'});return f.finished.then(()=>{card.classList.remove('hid');k.remove()})}}}
+window.EFR={Rack,grow,esc};
+})();
+/* abrir uma trilha: cartão cresce até a tela cheia, mostra a trilha; Voltar = tela cheia → quadro no centro → cartão */
+(function(){const E=window.EFR,PLAY='<svg viewBox="0 0 20 20"><path d="M6 3.5l11 6.5-11 6.5z" fill="currentColor"/></svg>';let busy=false;
+E.story=function(x,card,{go,goLabel='Começar',sec,chapters=[]}={}){if(busy)return;busy=true;
+ const g=E.grow(card,null,{dur:1050});const ov=document.createElement('div');ov.className='efst';ov.style.setProperty('--c',x.c);ov.style.setProperty('--n',x.n);
+ ov.innerHTML='<div class="eftop"><span class="eftag">'+E.esc(x.tag||(x.nv+' · '+x.cat))+'</span><button class="efx" type="button">Voltar</button></div>'+
+  '<div class="efsay"><small>'+E.esc(x.kicker||('Trilha '+x.nv))+'</small><h2>'+E.esc(x.t)+'</h2><p>'+E.esc(x.d||'')+'</p><div class="efacts"><button class="efgo" type="button">'+E.esc(goLabel)+' '+PLAY+'</button>'+(sec?'<a class="efsec" href="'+E.esc(sec.href)+'">'+E.esc(sec.label)+'</a>':'')+'</div></div>'+
+  (chapters.length?'<div class="efchs"><b>Nesta trilha</b>'+chapters.map((c,i)=>'<span><i>'+String(i+1).padStart(2,'0')+'</i>'+E.esc(c)+'</span>').join('')+'</div>':'');
+ document.body.appendChild(ov);const kgl=g.el.querySelector('.efkgl');if(kgl)kgl.animate([{opacity:1,transform:g.el._g0},{opacity:.5,transform:g.el._g1}],{duration:1300,easing:'cubic-bezier(.16,.84,.32,1)',fill:'forwards'});
+ setTimeout(()=>ov.classList.add('in'),620);
+ const close=()=>{ov.classList.remove('in');if(kgl)kgl.animate([{opacity:.5,transform:g.el._g1},{opacity:1,transform:g.el._g0}],{duration:1350,easing:'cubic-bezier(.65,0,.25,1)',fill:'forwards'});
+  setTimeout(()=>{ov.remove();g.back().then(()=>busy=false)},250);removeEventListener('keydown',k)};
+ const k=e=>{if(e.key==='Escape')close()};addEventListener('keydown',k);
+ ov.querySelector('.efx').onclick=close;
+ ov.querySelector('.efgo').onclick=()=>{removeEventListener('keydown',k);if(go)go();ov.classList.remove('in');setTimeout(()=>{ov.remove();g.fade(500).then(()=>busy=false)},200)};
+ const s=ov.querySelector('.efsec');if(s)s.addEventListener('click',()=>{removeEventListener('keydown',k);ov.classList.remove('in');setTimeout(()=>{ov.remove();g.fade(500).then(()=>busy=false)},150)})};
+})();
+
+(function(){const E=window.EFR;
+E.name=function(host,word='Everfinger'){if(!host||host.querySelector(':scope>.efname'))return;const n=document.createElement('div');n.className='efname';n.setAttribute('aria-hidden','true');
+ n.innerHTML='<span class="gh">'+word+'</span><span class="lit">'+word+'</span>';host.prepend(n);
+ host.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=n.getBoundingClientRect();n.style.setProperty('--bx',(e.clientX-r.left)+'px');n.style.setProperty('--by',(e.clientY-r.top)+'px');n.classList.add('on')});
+ host.addEventListener('pointerleave',()=>n.classList.remove('on'));return n};
+E.edge=function(el){if(!el||el.querySelector(':scope>.efpill-edge'))return;const d=document.createElement('i');d.className='efpill-edge';el.appendChild(d)};
+E.CHAP={Acordes:['Diagrama e som de cada acorde','Vídeo da lista','Estudo de mudanças','Praticar com ritmo','Sugestões de músicas'],Ritmos:['Ouvir a batida','Desenho da mão','Praticar no metrônomo','Praticar com bateria','Músicas no repertório'],
+ Escalas:['Notas no braço','Graus da escala','Praticar no tempo'],Pestanas:['Formas na 6ª e na 5ª corda','Estudo de mudanças','Praticar'],Dedilhado:['Fórmulas P I M A','Praticar com o acorde'],
+ Repertório:['Músicas do nível','Cifra e vídeo','Tocar junto'],CAGED:['As cinco formas','Pelo braço em qualquer tom'],Harmonia:['Tríades','Tétrades','Tom maior e modos menores'],Ferramentas:[]};
+E.CC={Acordes:'#dcc49c',Ritmos:'#e0646c',Escalas:'#3ddc84',Ferramentas:'#9fb4c7',Repertório:'#c79fd8',Pestanas:'#e0a15a',Dedilhado:'#e07f9a',CAGED:'#dcc49c',Harmonia:'#7fc4c4'};
+E.NVC=['#3ddc84','#f5c542','#e0646c'];
+E.flat=T=>T.flatMap((L,j)=>L.itens.map(x=>({...x,nv:L.nv,j,c:E.CC[x.cat]||'#dcc49c',n:E.NVC[j%3]})));
+E.levels=T=>T.map((L,j)=>({nv:L.nv,d:L.d,n:E.NVC[j%3],count:L.itens.length}));
+})();
+
+(function(){
+const PAL={ // parede: escuro, meio, luz
+ plum:['#2a1426','#6e3a5e','#c98aa8'], amber:['#2b1a0e','#7a4a22','#e0a66a'], rose:['#2e1218','#7d3442','#e08a8f'],
+ violet:['#1c1630','#4c3a7a','#a592e0'], teal:['#0f1f22','#2c5a5e','#8cc6c4'], wine:['#260c14','#6b1f33','#c4687c'],
+ olive:['#1a1c10','#4f5428','#c2c27a'], ink:['#121420','#34405e','#8fa2d4'], sand:['#241c14','#6a5238','#d8b98a'], wood:['#1e130c','#5a361e','#c98f5a']};
+function svgURI(s){return 'url("data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)+'")'}
+function bokeh(p,seed,n){let r='',x=seed*9301%233;for(let i=0;i<n;i++){x=(x*9301+49297)%233280;const cx=x%400,cy=(x/7)%300,rr=18+(x%40);r+=`<circle cx="${cx}" cy="${cy}" r="${rr}" fill="${i%2?p[2]:'#fff'}" opacity="${.05+(i%3)*.05}"/>`}return `<g filter="url(#b)">${r}</g>`}
+function scene(kind,p,seed,opt={}){
+ const lv=opt.c||'#ffd28a';let body='';
+ const defs=`<defs><filter id="b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter><filter id="s"><feGaussianBlur stdDeviation="2.2"/></filter><filter id="g"><feGaussianBlur stdDeviation="6"/></filter>
+  <linearGradient id="room" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p[1]}"/><stop offset=".55" stop-color="${p[0]}"/><stop offset="1" stop-color="#050404"/></linearGradient>
+  <radialGradient id="lamp" cx="${opt.lx||.75}" cy=".18" r=".7"><stop offset="0" stop-color="${p[2]}" stop-opacity=".75"/><stop offset="1" stop-color="${p[2]}" stop-opacity="0"/></radialGradient>
+  <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1d0f07"/><stop offset=".5" stop-color="#4a2a15"/><stop offset="1" stop-color="#170b05"/></linearGradient>
+  <linearGradient id="spruce" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0d39a"/><stop offset=".6" stop-color="#c9964f"/><stop offset="1" stop-color="#6b4420"/></linearGradient>
+  <linearGradient id="nick" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7c776f"/><stop offset=".5" stop-color="#f2ece2"/><stop offset="1" stop-color="#7c776f"/></linearGradient>
+  <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient></defs>`;
+ const bg=`<rect width="400" height="640" fill="url(#room)"/><rect width="400" height="640" fill="url(#lamp)"/>${bokeh(p,seed,9)}`;
+ if(kind==='neck'){ // braço em perspectiva, saindo do canto
+  const ang=opt.ang??-24, dots=opt.dots||[[2,3],[3,2],[4,2]];
+  let frets='',strs='',d='';const L=760;
+  for(let i=1;i<14;i++){const y=640-i*58+(i*i*1.1);frets+=`<rect x="-6" y="${y}" width="132" height="5" rx="2" fill="url(#nick)" opacity=".95"/>`}
+  [3,5,7,9].forEach(f=>{const y=640-f*58+(f*f*1.1)+29;d+=`<circle cx="60" cy="${y}" r="6" fill="#efe6d6" opacity=".8"/>`});
+  for(let s=0;s<6;s++){const x=8+s*22.5;strs+=`<line x1="${x}" y1="-60" x2="${x}" y2="700" stroke="${s<3?'#d9cbb2':'#efe9df'}" stroke-width="${3.2-s*.38}"/><line x1="${x-.8}" y1="-60" x2="${x-.8}" y2="700" stroke="#fff" stroke-opacity=".35" stroke-width=".7"/>`}
+  let fd='';dots.forEach(([s,f],i)=>{const x=8+s*22.5,y=640-f*58+(f*f*1.1)+30;fd+=`<circle cx="${x}" cy="${y}" r="17" fill="${lv}" opacity=".55" filter="url(#g)"/><circle cx="${x}" cy="${y}" r="11" fill="${lv}"/><circle cx="${x-3}" cy="${y-3}" r="4" fill="#fff" opacity=".55"/>`});
+  body=`<g transform="translate(${opt.tx??150} ${opt.ty??60}) rotate(${ang} 60 320)"><rect x="-6" y="-80" width="132" height="${L}" fill="url(#wood)"/>${frets}${d}${strs}${fd}<rect x="-6" y="-80" width="132" height="${L}" fill="url(#fade)" opacity=".4"/></g>`;
+  body+=`<g filter="url(#s)" opacity=".9"><rect x="0" y="0" width="400" height="120" fill="${p[0]}" opacity=".35"/></g>`;
+ }
+ if(kind==='hole'){ // boca do violão com roseta
+  const cx=opt.cx||200,cy=opt.cy||380;
+  body=`<rect x="-40" y="120" width="480" height="600" rx="60" fill="url(#spruce)" transform="rotate(${opt.ang||-8} 200 400)"/>
+  <g transform="rotate(${opt.ang||-8} 200 400)"><circle cx="${cx}" cy="${cy}" r="112" fill="none" stroke="#3a2210" stroke-width="10"/><circle cx="${cx}" cy="${cy}" r="100" fill="none" stroke="#7a3b1c" stroke-width="7" stroke-dasharray="4 3"/><circle cx="${cx}" cy="${cy}" r="92" fill="none" stroke="#e8cf9a" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="84" fill="#0b0604"/>
+  ${[0,1,2,3,4,5].map(s=>`<line x1="${cx-56+s*22.5}" y1="60" x2="${cx-56+s*22.5}" y2="700" stroke="#efe9df" stroke-width="${3.2-s*.38}"/>`).join('')}</g>
+  <rect width="400" height="640" fill="url(#fade)"/>`;
+  if(opt.arrows)body+=`<g fill="${lv}" opacity=".95" font-family="Inter,Arial" font-size="58" font-weight="500" text-anchor="middle"><text x="380" y="590" text-anchor="end" font-size="52">${opt.arrows}</text></g>`;
+ }
+ if(kind==='chart'){ // folha de cifra sobre a mesa
+  body=`<g transform="rotate(${opt.ang||-9} 200 360)"><rect x="70" y="150" width="270" height="380" rx="6" fill="#f4ede0"/><rect x="70" y="150" width="270" height="380" rx="6" fill="url(#fade)" opacity=".5"/>
+  ${Array.from({length:9},(_,i)=>`<rect x="96" y="${200+i*34}" width="${150+(i*37%80)}" height="5" rx="2" fill="#6b6257" opacity=".55"/><text x="${96+(i*53%120)}" y="${193+i*34}" font-family="Geist Mono,monospace" font-size="13" fill="#b5462c">${['C','G','Am','F','Dm','E7','A','D'][i%8]}</text>`).join('')}</g>`;
+ }
+ if(kind==='tuner'){
+  body=`<circle cx="200" cy="420" r="150" fill="#0c0b0a" stroke="#ffffff22"/><g stroke="#ffffff55">${Array.from({length:21},(_,i)=>{const a=(-60+i*6)*Math.PI/180;return `<line x1="${200+Math.sin(a)*120}" y1="${420-Math.cos(a)*120}" x2="${200+Math.sin(a)*(i%5?132:140)}" y2="${420-Math.cos(a)*(i%5?132:140)}"/>`}).join('')}</g>
+  <line x1="200" y1="420" x2="${200+Math.sin(.08)*125}" y2="${420-Math.cos(.08)*125}" stroke="${lv}" stroke-width="3"/><circle cx="200" cy="420" r="8" fill="${lv}"/><text x="200" y="500" text-anchor="middle" font-family="Inter,Arial" font-size="64" font-weight="500" fill="#fff">${opt.txt||"E"}</text>`;
+ }
+ if(kind==='photo'){body=`<image href="${opt.href}" x="-120" y="0" width="640" height="${640}" preserveAspectRatio="xMidYMin slice"/><rect width="400" height="640" fill="url(#fade)" opacity=".6"/>`}
+ return svgURI(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 640" preserveAspectRatio="xMidYMid slice">${defs}${bg}${body}</svg>`);
+}
+
+/* ============ dados das trilhas (do app) ============ */
+
+window.EFSC={scene,PAL};})();
+
+(function(){const E=window.EFR;
+function boot(){E.name(document.getElementById('v-inicio'));E.edge(document.querySelector('.topbar'));E.edge(document.querySelector('.side'));
+ document.querySelectorAll('.study').forEach(x=>E.name(x));const lg=document.getElementById('rvlogin');if(lg){const n=E.name(lg);if(n){lg.addEventListener('pointerenter',()=>n.classList.add('on'))}E.edge(lg.querySelector('form'))}}
+if(document.readyState==='loading')addEventListener('DOMContentLoaded',boot);else boot();setTimeout(boot,800);
+})();
+
+(function(){const E=window.EFR,S=window.EFSC;if(!E||!S)return;
+const PK=['plum','amber','rose','violet','teal','wine','olive','ink','sand','wood'];
+const DOTS={l1:[[2,2],[3,2],[4,2]],l2:[[1,3],[2,2],[4,1]],l3:[[0,1],[1,1],[2,3],[3,3],[4,2],[5,1]],ab:[[1,2],[2,2],[3,1]],c9:[[1,3],[2,2],[4,3]],sus:[[2,2],[3,2],[4,3]],c7:[[1,3],[2,2],[3,4],[4,3]],pest:[[0,3],[1,5],[2,5],[3,4]],caged:[[0,5],[1,7],[2,7],[3,6],[4,5]],'esc-M':[[1,3],[2,2],[2,3],[3,2],[4,1],[4,3]],'esc-m':[[0,5],[1,3],[2,2],[3,5],[4,3]],'esc-pm':[[0,5],[1,5],[2,5],[3,5],[0,8],[1,7]],'esc-pM':[[0,2],[1,2],[2,4],[3,4],[4,2]],'esc-bl':[[0,5],[1,5],[1,6],[2,5],[3,5],[3,7]]};
+function picFor(x,i){const pal=S.PAL[PK[(i*3+x.j)%PK.length]],ang=[-26,-18,-30,-22,-34,-20][i%6],seed=7+i*13;let k='neck',o={c:x.n,ang,tx:[150,170,140,160,130][i%5]};
+ if(x.cat==='Ritmos'||x.cat==='Dedilhado'){k='hole';o={c:x.n,arrows:(x.g||'↓ ↑').replace(/·/g,' '),ang:[-8,6,-14,-4,10,-10][i%6],cy:[380,360,370,390][i%4]}}
+ else if(x.cat==='Repertório'||x.cat==='Harmonia'){k='chart';o={c:x.n,ang:[-9,7,-5][i%3]}}
+ else if(x.cat==='Ferramentas'){k='tuner';o={c:x.n,txt:x.id==='metronomo'?'60':'E'}}
+ else o.dots=DOTS[x.id]||[[2,3],[3,2],[4,2]];
+ return {pic:S.scene(k,pal,seed,o),pal}}
+const PLAY='<svg viewBox="0 0 20 20"><path d="M6 3.5l11 6.5-11 6.5z" fill="currentColor"/></svg>';
+const CHEV='<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4.5l3 3 3-3"/></svg>';
+const ARR=d=>'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="'+(d<0?'M12.5 4l-6 6 6 6':'M7.5 4l6 6-6 6')+'"/></svg>';
+const LOCK='<svg class="eflk" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V7a5 5 0 0110 0v3h1a1 1 0 011 1v9a1 1 0 01-1 1H6a1 1 0 01-1-1v-9a1 1 0 011-1zm2 0h6V7a3 3 0 00-6 0z"/></svg>';
+const NVN=['Iniciante','Intermediário','Avançado'];
+/* Início = acesso rápido aos principais conteúdos (Rafael 17/12) */
+const QUICK=[{id:'l1',t:'Acordes',d:'Listas I, II, III e sétimas',cat:'Acordes',lv:[0,1,2],tab:'acordes'},
+ {id:'pest',t:'Pestanas',d:'Formas e estudo de mudanças',cat:'Pestanas',lv:[1],tab:'pestanas'},
+ {id:'esc-M',t:'Escalas',d:'Desenhos e prática',cat:'Escalas',lv:[1,2],tab:'escalas'},
+ {id:'caged',t:'CAGED',d:'As cinco formas pelo braço',cat:'CAGED',lv:[2],tab:'caged'},
+ {id:'cph',t:'Campo Harmônico',d:'Tríades e tétrades',cat:'Harmonia',lv:[2],tab:'quintas'},
+ {id:'rock',t:'Ritmos',d:'Batidas com metrônomo',cat:'Ritmos',g:'↓ ↓ ↑ ↑ ↓ ↑',lv:[0,1,2],tab:'ritmos'},
+ {id:'pima',t:'Dedilhado',d:'Padrões P I M A',cat:'Dedilhado',g:'P I M A',lv:[1],tab:'arpejo'},
+ {id:'rep',t:'Repertório',d:'Músicas por ritmo e nível',cat:'Repertório',lv:[0,1,2],tab:'repertorio'}];
+let QL=null;function quick(){if(!QL)QL=QUICK.map((x,i)=>{const j=x.lv[0],y={...x,j,n:E.NVC[j%3],c:E.NVC[j%3],nv:NVN[j],tag:'Acesso rápido · '+x.t,kicker:x.lv.map(k=>NVN[k]).join(' · ')};const p=picFor(y,i*2+1);return {...y,pic:p.pic,pal:p.pal}});return QL}
+let LIST=null;function list(){if(!LIST)LIST=E.flat(window.TRILHAS).map((x,i)=>{const p=picFor(x,i);return {...x,pic:p.pic,pal:p.pal}});return LIST}
+/* nível do aluno: o mesmo da aba Trilhas (compra, perfil escolhido ou professor) */
+function lvInfo(){const a=window.RV_AUTH,n=a&&a.nivel?a.nivel():null;if(n===3)return {j:3,fix:1};const t=document.querySelector('#v-trilhas .trlv.on');return {j:t?+t.dataset.lv:null,fix:!!document.querySelector('#v-trilhas .trlv[disabled]')}}
+function setLv(j){const t=document.querySelector('#v-trilhas .trlv[data-lv="'+j+'"]');if(t&&!t.disabled&&!t.classList.contains('on'))t.click()}
+/* ===== a vitrine: arco côncavo, espaço entre os cartões, volta sem fim ===== */
+function HRack(root,{items,start=0,onOpen,onFocus}){
+ root.innerHTML='<div class="efh-stage" tabindex="0" aria-label="Trilhas"></div><button class="efh-nav p" aria-label="Anterior">'+ARR(-1)+'</button><button class="efh-nav n" aria-label="Próxima">'+ARR(1)+'</button>';
+ const st=root.querySelector('.efh-stage'),N=items.length;let pos=start,target=start,raf=0,drag=null,focus=-1,W=200;
+ const cards=items.map((x,i)=>{const c=document.createElement('div');c.className='efc'+(x.lv?' efqc':'');if(x.lv){const L=x.lv.length;c.style.setProperty('--stripe','linear-gradient(180deg,'+x.lv.map((j,k)=>E.NVC[j%3]+' '+(k*100/L)+'% '+((k+1)*100/L)+'%').join(',')+')')}c.style.setProperty('--n',x.n);c.style.setProperty('--c',x.c);
+  c.innerHTML='<div class="efff"><div class="efpic" style="background-image:'+x.pic.replace(/"/g,'&quot;')+'"></div><div class="efsh"></div><div class="shine"></div><div class="efdp"></div></div>'+(x.lv?'':'<i class="efdot"></i>')+(x.lock?LOCK:'')+'<div class="efgt"><b>'+E.esc(x.t)+'</b><span>'+E.esc(x.d||'')+'</span>'+(x.lv?'<ul class="eflvs">'+x.lv.map(j=>'<li style="--n:'+E.NVC[j%3]+'">'+NVN[j]+'</li>').join('')+'</ul>':'')+'</div>'+(x.lv?'<em class="efopen efqa" role="button"><svg viewBox="0 0 20 20"><path d="M6 3.5l11 6.5-11 6.5z" fill="currentColor"/></svg>Abrir</em>':'<em class="efopen" role="button">Abrir</em>');
+  c.addEventListener('pointermove',e=>{if(drag)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5).toFixed(3));c.style.setProperty('--my',((e.clientY-r.top)/r.height-.5).toFixed(3))});
+  c.addEventListener('pointerleave',()=>{c.style.setProperty('--mx',0);c.style.setProperty('--my',0)});
+  c.addEventListener('click',()=>{if(moved)return;const d=wrap(i-target);if(Math.abs(d)>.5){target=Math.round(target+d);run()}else onOpen&&onOpen(x,c,i)});
+  st.appendChild(c);return c});
+ const wrap=d=>{d=((d%N)+N)%N;return d>=N/2?d-N:d};
+ function bleed(){const vw=document.documentElement.clientWidth,pr=root.parentElement.getBoundingClientRect();if(!pr.width)return;root.style.marginLeft=(-pr.left)+'px';root.style.marginRight='0';root.style.width=vw+'px'}
+ function size(){bleed();W=cards[0].offsetWidth||200;const H=root.clientHeight,ch=cards[0].offsetHeight,cy=Math.max(10,(H-ch)/2-14);root.style.setProperty('--cy',cy+'px');st.style.setProperty('--py',(cy+ch/2)+'px')}
+ function lay(){cards.forEach((c,i)=>{const d=wrap(i-pos),a=Math.abs(d),s=Math.sign(d),m=Math.min(a,1);
+   const o=Math.max(0,a-1),X=s*(m*1.39+o*1.42)*W,Z=(-m*.4-o*.2)*W,R=-s*(m*33-Math.min(o,1)*5);
+   c.style.transform='translate3d('+X.toFixed(1)+'px,0,'+Z.toFixed(1)+'px) rotateY('+R.toFixed(2)+'deg)';
+   const b=a>2.4?Math.min(1.6,(a-2.4)*1.2):0;c.style.filter=b?'blur('+b.toFixed(2)+'px)':'none';
+   c.style.opacity=a>3.6?Math.max(0,1-(a-3.6)*1.6):1;c.style.zIndex=100-Math.round(a*10);
+   c.style.setProperty('--dk',(m*.85).toFixed(3));c.style.setProperty('--dg',s<0?'90deg':'270deg');
+   c.classList.toggle('c',a<.5&&Math.abs(target-pos)<.02&&!drag)});
+  const f=((Math.round(pos)%N)+N)%N;if(f!==focus){focus=f;onFocus&&onFocus(items[f],f)}}
+ let vel=0,lst=0;function run(){if(raf)return;lst=performance.now();const step=t=>{const dt=Math.min(.034,Math.max(0,(t-lst)/1000));lst=t;const d=target-pos;if(Math.abs(d)<.0012&&Math.abs(vel)<.004&&!drag){pos=target;vel=0;raf=0;lay();return}if(!drag){const k=78,c=2*Math.sqrt(k);vel+=(k*d-c*vel)*dt;pos+=vel*dt}lay();raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
+ function go(n){target=Math.round(target)+n;run()}
+ function to(i){target=Math.round(target)+wrap(i-Math.round(target));run()}
+ let moved=false,sx=0,p0=0,vx=0,lx=0,lt=0;
+ st.addEventListener('pointerdown',e=>{if(e.button)return;drag=true;moved=false;vel=0;sx=lx=e.clientX;lt=performance.now();p0=pos;vx=0});
+ addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-sx;if(!moved&&Math.abs(dx)>6){moved=true;st.classList.add('drag')}if(moved){const now=performance.now();vx=(e.clientX-lx)/Math.max(1,now-lt);lx=e.clientX;lt=now;pos=p0-dx/(W*1.33);target=pos;lay()}});
+ addEventListener('pointerup',()=>{if(!drag)return;drag=false;st.classList.remove('drag');if(moved){vel=-vx*1000/(W*1.33);target=Math.round(pos+vel*.32);run();setTimeout(()=>moved=false,60)}else run()});
+ let wt=0;st.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();target+=e.deltaX/(W*1.6);run();clearTimeout(wt);wt=setTimeout(()=>{target=Math.round(target);run()},140)},{passive:false});
+ st.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(1);e.preventDefault()}else if(e.key==='ArrowLeft'){go(-1);e.preventDefault()}else if(e.key==='Enter'){onOpen&&onOpen(items[focus],cards[focus],focus)}});
+ root.querySelector('.efh-nav.p').onclick=()=>go(-1);root.querySelector('.efh-nav.n').onclick=()=>go(1);
+ new ResizeObserver(()=>{size();lay()}).observe(root);
+ addEventListener('resize',()=>{size();lay()});
+ requestAnimationFrame(()=>{size();lay()});
+ return {go,to,lay,size,get focus(){return focus},items,cards}}
+/* ===== a primeira dobra: título, aula do assunto, Seu nível, vitrine ===== */
+const GOI='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
+function logo(host,sec){if(sec.querySelector('.eflogo'))return;const d=document.createElement('div');d.className='eflogo';d.setAttribute('aria-hidden','true');
+ const m=c=>'<svg class="'+c+'" viewBox="78 84 538 146">'+(c==='lit'?'<defs><linearGradient id="eflg" gradientUnits="userSpaceOnUse" x1="95" y1="0" x2="600" y2="0"><stop offset="0" stop-color="#3ddc84"/><stop offset=".45" stop-color="#f5c542"/><stop offset=".75" stop-color="#f08a3c"/><stop offset="1" stop-color="#e0646c"/></linearGradient></defs>':'')+'<g fill="none" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><path d="M95 212C108 150 175 108 240 112C285 116 300 140 330 138C352 136 362 100 398 100C432 100 448 138 452 179"/><path d="M318 213C318 190 335 172 357 174C370 176 376 186 386 190L580 162L597 200"/></g><g class="dt"><circle cx="520" cy="142" r="13"/><circle cx="546" cy="139" r="13"/><circle cx="572" cy="136" r="13"/></g>'+'</svg>';
+ d.innerHTML=m('gh')+m('lit');sec.appendChild(d);
+ host.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=d.getBoundingClientRect();d.style.setProperty('--lx',(e.clientX-r.left)+'px');d.style.setProperty('--ly',(e.clientY-r.top)+'px');d.classList.add('on')});
+ host.addEventListener('pointerleave',()=>d.classList.remove('on'))}
+function Stage({h1,p,items:its,byLv}){const T=window.TRILHAS,all=its||list();let shown=null;const pick=()=>{const L=lvInfo();return byLv&&L.j!=null&&L.j!==3?all.filter(x=>(x.lv||[x.j]).includes(L.j)):all};let items=pick();
+ const sec=document.createElement('section');sec.className='efh';
+ sec.innerHTML='<div class="efh-type"><button class="efh-vid" type="button"><span class="pl">'+PLAY+'</span><span class="t"></span><span class="d">em breve</span></button>'+
+  '<div class="efh-lv"><button class="sel" type="button" aria-haspopup="true">Seu nível <b></b>'+CHEV+'</button><button class="go" type="button" title="Ir para o meu nível" aria-label="Ir para o meu nível">'+GOI+'</button><div class="menu" role="menu"></div></div></div><div class="efh-rack"></div>';
+ const vid=sec.querySelector('.efh-vid'),lvb=sec.querySelector('.efh-lv'),sel=lvb.querySelector('.sel b'),menu=lvb.querySelector('.menu');let cur=null;
+ const open=(x,c)=>E.story(x,c,{goLabel:'Praticar',chapters:E.CHAP[x.cat]||[],go:()=>{if(x.tab&&typeof tab==='function'){tab(x.tab)}else{const b=[...document.querySelectorAll('#v-trilhas .trq[data-id]')].find(q=>q.dataset.id===x.id);if(b)b.click()}if(window.EFDirect)window.EFDirect()}});
+ let rack;const mk=()=>{const o=sec.querySelector('.efh-rack'),n=o.cloneNode(false);o.replaceWith(n);shown=items.map(x=>x.id).join();rack=HRack(n,{items,start:0,onOpen:open,onFocus:x=>{cur=x;vid.classList.add('sw');setTimeout(()=>{vid.querySelector('.t').innerHTML='Aula · <b>'+E.esc(x.t)+'</b>';vid.classList.remove('sw')},180)}});sec._rack=rack};mk();const refit=()=>{if(!byLv)return;items=pick();if(items.map(x=>x.id).join()!==shown)mk()};
+ vid.onclick=()=>{if(cur)open(cur,rack.cards[rack.focus])};
+ function paint(){refit();const L=lvInfo();if(L.j===3){sel.textContent='Professor · todos os níveis';sel.style.setProperty('--n','#dcc49c')}else if(L.j!=null&&T[L.j]){sel.textContent=T[L.j].nv;sel.style.setProperty('--n',E.NVC[L.j%3])}else{sel.textContent='escolha';sel.style.setProperty('--n','#8b8b86')}
+  menu.innerHTML=T.map((x,j)=>'<button type="button" data-j="'+j+'" style="--n:'+E.NVC[j%3]+'"'+(L.j===j?' class="on"':'')+(L.fix&&L.j!==j?' disabled':'')+'>'+E.esc(x.nv)+'<small>'+x.itens.length+' trilhas</small></button>').join('')+(L.fix?'<p>Nível definido pela sua compra.</p>':'')}
+ const first=j=>{const k=items.findIndex(x=>x.lv?x.lv.includes(j):x.j===j);return k};
+ const goLv=j=>{refit();const i=first(j);if(i>=0)rack.to(i)};
+ lvb.querySelector('.sel').onclick=e=>{e.stopPropagation();paint();lvb.classList.toggle('open')};
+ menu.onclick=e=>{const b=e.target.closest('button[data-j]');if(!b||b.disabled)return;const j=+b.dataset.j;setLv(j);lvb.classList.remove('open');setTimeout(()=>{paint();goLv(j)},60)};
+ document.addEventListener('click',e=>{if(!lvb.contains(e.target))lvb.classList.remove('open')});
+ lvb.querySelector('.go').onclick=()=>{const L=lvInfo();if(L.j==null){paint();lvb.classList.add('open');return}goLv(L.j===3?0:L.j)};
+ sec._paint=paint;setTimeout(paint,50);addEventListener('rvauth',paint);return sec}
+window.EFH={HRack,list,lvInfo,setLv};
+/* ===== Quem te guia no menu de cima ===== */
+function qtg(){const tb=document.querySelector('.topbar');if(!tb||tb.querySelector('.tbqtg'))return;const q=document.querySelector('#v-inicio .qtg');if(!q)return;
+ const b=document.createElement('button');b.type='button';b.className='tbqtg';b.setAttribute('aria-expanded','false');b.innerHTML='Seu Professor '+CHEV;
+ const cta=tb.querySelector('.tbcta');(cta||tb.lastElementChild).before(b);
+ const ml=[...document.querySelectorAll('.lgbtn')].find(x=>!tb.contains(x));let bm=null;if(ml){bm=b.cloneNode(true);bm.classList.add('m');bm.innerHTML='Seu Professor';ml.before(bm)}
+ const p=document.createElement('div');p.className='efq';p.innerHTML='<p class="efq-h">Seu Professor</p>';p.appendChild(q);document.body.appendChild(p);
+ const place=()=>{const r=(anchor.offsetParent?anchor:(bm&&bm.offsetParent?bm:b)).getBoundingClientRect();p.style.top=(r.bottom+10)+'px';if(innerWidth<=760){p.style.left='12px';p.style.right='12px';p.style.width='auto'}else{p.style.left='auto';p.style.width='';p.style.right=Math.max(16,document.documentElement.clientWidth-r.right)+'px'}};
+ const set=o=>{b.setAttribute('aria-expanded',o);p.classList.toggle('open',o);if(o)place()};
+ let anchor=b;const tog=x=>e=>{e.stopPropagation();anchor=x;set(!p.classList.contains('open'))};b.onclick=tog(b);if(bm)bm.onclick=tog(bm);document.addEventListener('click',e=>{if(!p.contains(e.target)&&!e.target.closest('.tbqtg'))set(false)});addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});addEventListener('resize',()=>p.classList.contains('open')&&place())}
+/* ===== montar no Início e na aba Trilhas ===== */
+let SI=null,ST=null;
+function mount(){if(!window.TRILHAS)return;qtg();
+ const vi=document.getElementById('v-inicio');if(vi&&document.querySelector('.topbar .tbqtg')){if(!SI)SI=Stage({items:quick(),h1:'Violão no seu nível',p:'Acordes, ritmos, pestanas e escalas em trilhas por nível. Escolha uma trilha, assista à aula do assunto e pratique junto com o violão.'});if(SI.parentNode!==vi){vi.appendChild(SI);vi.classList.add('efh-on')}}
+ const vt=document.getElementById('v-trilhas');if(vt&&vt.querySelector('.trcols')){if(!ST)ST=Stage({byLv:true,items:list().map(x=>({...x,lv:[x.j]})),h1:'Trilhas',p:'Escolha o seu nível e siga a trilha. Cada etapa abre o conteúdo certo do curso, do primeiro acorde ao repertório.'});if(ST.parentNode!==vt){vt.prepend(ST);vt.classList.add('efh-on');ST._paint();SI&&SI._paint()}}
+ if(SI&&ST&&!mount.sync){mount.sync=1;setInterval(()=>{const vt=document.getElementById('v-trilhas');if(vt&&!vt.hidden)ST._paint()},1500)}}
+new MutationObserver(()=>mount()).observe(document.querySelector('main.content')||document.body,{childList:true,subtree:true});
+if(document.readyState==='loading')addEventListener('DOMContentLoaded',mount);else mount();setTimeout(mount,900);
+/* no Início a barra de cima fica visível (tem o botão Quem te guia) */
+})();
+
+/* Everfinger · movimento do novo Início no resto do app (só pele) */
+(function(){
+const idx=()=>{document.querySelectorAll('main.content .view:not([hidden])').forEach(v=>{
+  v.querySelectorAll('.acgrid,.shapes').forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty('--efi',Math.min(i,12))));
+  [...v.querySelectorAll('.prow')].forEach((c,i)=>c.style.setProperty('--efi',Math.min(i,14)))})};
+new MutationObserver(()=>{clearTimeout(idx.t);idx.t=setTimeout(idx,30)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-vt']});
+setTimeout(idx,600);
+document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('main.content .view .shape');if(!c)return;const r=c.getBoundingClientRect();
+  c.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5).toFixed(3));c.style.setProperty('--my',((e.clientY-r.top)/r.height-.5).toFixed(3))},{passive:true});
+})();
+/* mesma barra do Início no topo de cada tela: aula do assunto + seu nível */
+(function(){const E=window.EFR;if(!E)return;
+const PLAY='<svg viewBox="0 0 20 20"><path d="M6 3.5l11 6.5-11 6.5z" fill="currentColor"/></svg>';
+const CHEV='<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4.5l3 3 3-3"/></svg>';
+const GOI='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
+const NV=['Iniciante','Intermediário','Avançado'];
+function bar(V){if(V.querySelector('.efbar'))return;const b=document.createElement('div');b.className='efh-type efbar';
+ b.innerHTML='<button class="efh-vid" type="button"><span class="pl">'+PLAY+'</span><span class="t"></span><span class="d">em breve</span><span class="ch" role="button" aria-label="Escolher conteúdo">'+CHEV+'</span></button><div class="efvm" role="menu"></div><div class="efh-lv"><button class="sel" type="button" aria-haspopup="true">Seu nível <b></b>'+CHEV+'</button><button class="go" type="button" title="Ir para o meu nível" aria-label="Ir para o meu nível">'+GOI+'</button><div class="menu" role="menu"></div></div>';
+ V.prepend(b);V.classList.add('efnomid');const vm=b.querySelector('.efvm'),vch=b.querySelector('.efh-vid .ch');const lvb=b.querySelector('.efh-lv'),sel=b.querySelector('.sel b'),menu=b.querySelector('.menu'),vt=b.querySelector('.t');
+ const chips=()=>[...V.querySelectorAll('.chip[data-lv]')].filter(c=>c.offsetParent);
+ const cur=()=>{const c=chips();if(c.length){const p=c.find(x=>x.getAttribute('aria-pressed')==='true');return {j:p?+p.dataset.lv:null,own:1,list:c.map(x=>+x.dataset.lv)}}
+   const H=window.EFH,L=H&&H.lvInfo?H.lvInfo():{j:null};return {j:L.j,fix:L.fix,list:[0,1,2]}};
+ function paint(){const L=cur();if(L.j===3){sel.textContent='Professor';sel.style.setProperty('--n','#dcc49c')}else if(L.j!=null){sel.textContent=NV[L.j]||'';sel.style.setProperty('--n',E.NVC[L.j%3])}else{sel.textContent='escolha';sel.style.setProperty('--n','#8b8b86')}
+  menu.innerHTML=L.list.map(j=>'<button type="button" data-j="'+j+'" style="--n:'+E.NVC[j%3]+'"'+(L.j===j?' class="on"':'')+(L.fix&&L.j!==j?' disabled':'')+'>'+NV[j]+'</button>').join('');
+  const grp=groups(),last=grp[grp.length-1],sp=last&&last.find(c=>c.getAttribute('aria-pressed')==='true'),h=V.querySelector('.head h2');vt.innerHTML='Aula · <b>'+E.esc(((sp&&sp.textContent)||(h?h.textContent:'')).trim())+'</b>';vch.style.display=grp.length?'':'none'}
+ function groups(){const G=[];V.querySelectorAll('.secpick .chips,#mpick,#sform,#ch-kind,#ch-modes,#cg-keys').forEach(r=>{if(r.closest('.efbar'))return;const c=[...r.querySelectorAll('.chip,button')].filter(x=>!x.hasAttribute('data-lv')&&!x.closest('.chips.aclv'));if(c.length&&!G.some(g=>g[0]===c[0]))G.push(c)});return G}
+ function vmenu(){const grp=groups();vm.innerHTML=grp.map((g,i)=>'<p>'+(grp.length>1?(i?'Variação':'Tipo'):'Escolha')+'</p><div class="g">'+g.map((c,k)=>'<button type="button" data-g="'+i+'" data-k="'+k+'"'+(c.getAttribute('aria-pressed')==='true'?' class="on"':'')+'>'+E.esc(c.textContent.trim())+'</button>').join('')+'</div>').join('')}
+ vch.onclick=e=>{e.stopPropagation();vmenu();b.classList.toggle('vopen');lvb.classList.remove('open')};
+ vm.onclick=e=>{e.stopPropagation();const k=e.target.closest('button[data-g]');if(!k)return;const g=groups()[+k.dataset.g],c=g&&g[+k.dataset.k];if(c)c.click();b.classList.remove('vopen');setTimeout(paint,80);setTimeout(paint,400)};
+ document.addEventListener('click',e=>{if(!b.contains(e.target))b.classList.remove('vopen')});
+ b.querySelector('.sel').onclick=e=>{e.stopPropagation();paint();lvb.classList.toggle('open')};
+ document.addEventListener('click',e=>{if(!lvb.contains(e.target))lvb.classList.remove('open')});
+ menu.onclick=e=>{const k=e.target.closest('button[data-j]');if(!k||k.disabled)return;const j=+k.dataset.j;const c=chips().find(x=>+x.dataset.lv===j);if(c)c.click();else if(window.EFH&&window.EFH.setLv)window.EFH.setLv(j);lvb.classList.remove('open');setTimeout(paint,60)};
+ b.querySelector('.go').onclick=()=>{if(typeof tab==='function')tab('trilhas')};
+ b.querySelector('.efh-vid').onclick=()=>{const v=V.querySelector('.acvid,.video');if(v&&v.offsetParent)v.scrollIntoView({behavior:'smooth',block:'center'})};
+ new MutationObserver(ms=>{if(ms.every(m=>b.contains(m.target)))return;clearTimeout(paint.t);paint.t=setTimeout(paint,40)}).observe(V,{subtree:true,attributes:true,attributeFilter:['aria-pressed'],childList:true});
+ paint()}
+function all(){document.querySelectorAll('main.content>.view').forEach(V=>{if(!['v-inicio','v-trilhas','v-repertorio'].includes(V.id))bar(V)})}
+if(document.readyState==='loading')addEventListener('DOMContentLoaded',()=>setTimeout(all,300));else setTimeout(all,300);setTimeout(all,1500);
+})();
+/* Todas as telas abrem direto no conteúdo: a barra do Início no topo e, logo abaixo, a última linha do mapa.
+   Título e nível ficam escondidos atrás da barra. Repertório: sem barra, abre na linha dos ritmos. (Rafael 17/12) */
+(function(){const SKIP=['v-inicio','v-trilhas'];let busy=false;
+const vis=()=>[...document.querySelectorAll('main.content>.view')].find(x=>!x.hidden);
+const ok=r=>r&&r.offsetHeight&&!r.querySelector('.chip[data-lv]');
+function compact(V,fromResize){if(!V||SKIP.includes(V.id))return;const hd=V.querySelector(':scope>.head');if(!hd)return;
+ const T=window.EFTOP?EFTOP():20,REP=V.id==='v-repertorio'||(V.id==='v-ritmos'&&document.documentElement.dataset.vt!=='arpejo');
+ const bar=V.querySelector(':scope>.efbar'),rows=[...V.querySelectorAll('.mmrow')];let row;
+ if(REP){row=rows.find(r=>r.offsetHeight)}else{const L=V.querySelector('.mmrow.mmlast');row=ok(L)?L:rows.filter(ok).pop()}
+ if(REP){V.style.marginTop='';hd.style.cssText='';const h=hd.offsetHeight;hd.style.cssText='height:0;margin:0;padding:0;visibility:hidden;transform:translateY('+(-h-40)+'px)';const nx=hd.nextElementSibling;if(nx&&row){const cm=()=>parseFloat(nx.style.marginTop)||0;const rc=row.querySelector('.chip')||row;for(let k=0;k<4;k++){const d=rc.getBoundingClientRect().top+scrollY-T;if(Math.abs(d)<1)break;nx.style.setProperty('margin-top',Math.min(0,cm()-d)+'px','important')}}V.classList.add('efcmp');const tb=document.querySelector('.topbar');if(tb)tb.classList.add('tbhide');if(!fromResize&&!busy){busy=true;dispatchEvent(new Event('resize'));busy=false}return}
+ if(V.id==='v-ritmos'){if(hd.style.height)hd.style.cssText='';const nx=hd.nextElementSibling;if(nx)nx.style.marginTop=''}
+ V.style.marginTop='';const el=hd,cur=()=>parseFloat(el.style.marginTop)||0;
+ for(let k=0;k<4;k++){const want=bar?bar.getBoundingClientRect().bottom+(row?22:4):30;
+  const at=row?row.getBoundingClientRect().top:hd.getBoundingClientRect().bottom;const d=at-want;if(Math.abs(d)<1)break;el.style.marginTop=(cur()-d)+'px'}
+ if(bar&&bar.offsetHeight){const cv=()=>parseFloat(V.style.marginTop)||0;for(let k=0;k<3;k++){const d=bar.getBoundingClientRect().top+scrollY-T;if(Math.abs(d)<1)break;V.style.marginTop=(cv()-d)+'px'}const tb=document.querySelector('.topbar');if(tb)tb.classList.add('tbhide')}
+ V.classList.add('efcmp');if(!bar){const tb=document.querySelector('.topbar');if(tb)tb.classList.add('tbhide')}document.documentElement.style.setProperty('--efbg',getComputedStyle(document.body).backgroundColor);
+ if(!fromResize&&!busy){busy=true;dispatchEvent(new Event('resize'));busy=false}}
+window.EFCompact=()=>compact(vis());window.EFDirect=()=>[420,1000,1400].forEach(t=>setTimeout(window.EFCompact,t));
+const later=()=>[60,450,1000,1500].forEach(t=>setTimeout(()=>compact(vis()),t));
+new MutationObserver(ms=>{if(ms.some(m=>m.target.matches&&m.target.matches('main.content>.view')))later()}).observe(document.querySelector('main.content')||document.body,{attributes:true,subtree:true,attributeFilter:['hidden']});
+document.addEventListener('click',e=>{const V=vis();if(V&&V.contains(e.target)&&e.target.closest('.chip,button'))[80,400].forEach(t=>setTimeout(()=>compact(V),t))});
+addEventListener('resize',()=>{if(!busy)compact(vis(),true)});
+new MutationObserver(later).observe(document.documentElement,{attributes:true,attributeFilter:['data-vt']});
+window.EFTOP=()=>Math.round(Math.max(14,Math.min(28,innerHeight*.024)));
+if(document.readyState==='loading')addEventListener('DOMContentLoaded',later);else later();
+})();
+
+/* v5.10 (Rafael 18/12): topbar stays hidden on content pages (it covered the Aula/Seu nível pills);
+   Voltar sits on the same top line, left of the pills / rhythm row, never on top of them. */
+(function(){
+ const tb=document.querySelector('.topbar');
+ const cur=()=>document.querySelector('main.content>.view.efcmp:not([hidden])');
+ if(tb)new MutationObserver(()=>{if(cur()&&!tb.classList.contains('tbhide'))tb.classList.add('tbhide')}).observe(tb,{attributes:true,attributeFilter:['class']});
+ let padEl=null;
+ function anchor(v){const b=v.querySelector(':scope>.efbar');if(b&&b.offsetHeight)return b;const c=[...v.querySelectorAll('.chip')].find(x=>x.offsetHeight&&x.getBoundingClientRect().top<200);return c?c.parentElement:null}
+ window.EFBACK=function(btn,so){
+  if(padEl&&(!cur()||!cur().contains(padEl))){['padding-left','margin-left','width','translate'].forEach(k=>padEl.style.removeProperty(k));padEl=null}
+  if(so)return false;const v=cur();if(!v)return false;btn.hidden=false;const a=anchor(v);if(!a)return false;
+  const r=a.getBoundingClientRect();if(r.bottom<0)return false;
+  const isBar=a.classList.contains('efbar');const first=isBar?a.firstElementChild:a.querySelector('.chip');
+  const fl=(first||a).getBoundingClientRect();const top=Math.round((isBar&&first?fl.top+fl.height/2:r.top+r.height/2)-16);
+  if(padEl!==a&&padEl){['padding-left','margin-left','width','translate'].forEach(k=>padEl.style.removeProperty(k));padEl=null}
+  let left=Math.round(fl.left-44);
+  if(padEl===a){left=Math.round(fl.left-44)}
+  else if(left<6){if(isBar)a.style.setProperty('padding-left','44px','important');else{a.style.setProperty('margin-left','44px','important');a.style.setProperty('width','calc(100% - 44px)','important');a.style.setProperty('translate','none','important')}padEl=a;const f2=(first||a).getBoundingClientRect();left=Math.round(f2.left-40)}
+  btn.style.left=Math.max(6,left)+'px';btn.style.top=top+'px';return true};
+})();
+
+/* v5.10 (Rafael 18/12): top menu split in two pills (left: menu + search, right: Quem te guia, Agendar, idioma) — the empty middle is gone */
+(function(){const t=document.querySelector('.topbar');if(!t||t.querySelector('.tbL'))return;
+ const L=document.createElement('div'),R=document.createElement('div');L.className='tbL tbpill';R.className='tbR tbpill';
+ const kids=[...t.children];const sp=t.querySelector('.tbsp');
+ kids.forEach(k=>{if(k===sp||k.classList.contains('efpill-edge'))return;(k.matches('.tbtg,.srch')?L:R).appendChild(k)});
+ t.insertBefore(L,t.firstChild);if(sp)t.insertBefore(sp,L.nextSibling);t.insertBefore(R,sp?sp.nextSibling:L.nextSibling);t.classList.add('tbsplit')})();
+
+/* v5.14 (Rafael 18/12): Início + Trilhas — the top menu arrives as one full bar, retracts into the two pills after 1.5 s,
+   then, as soon as the mouse moves (away from the top), it slides away and the Aula / Seu nível pills glide up into its place.
+   Mouse at the top (or a touch there) brings it back. */
+(function(){const tb=document.querySelector('.topbar');if(!tb)return;
+ const home=()=>['v-inicio','v-trilhas'].some(id=>{const v=document.getElementById(id);return v&&!v.hidden})&&!document.querySelector('.study:not([hidden])');
+ let tm=0,lastHome=false,state='full';
+ const busy=()=>tb.matches(':hover,:focus-within')||!!document.querySelector('.efq.open')||!!tb.querySelector('[aria-expanded=true]');
+ const meas=()=>{const L=tb.querySelector('.tbL'),R=tb.querySelector('.tbR');if(!L||!R)return;tb.style.setProperty('--lw',L.offsetWidth+'px');tb.style.setProperty('--rw',R.offsetWidth+'px')};
+ const bar=()=>{for(const id of ['v-inicio','v-trilhas']){const v=document.getElementById(id);if(v&&!v.hidden)return v.querySelector('.efbar,.efh-type')}return null};
+ const want=()=>state!=='gone';
+ const glide=y=>{if(Math.abs(y-scrollY)>2)scrollTo({top:y,behavior:'smooth'})};
+ const open=()=>{state='full';meas();tb.classList.remove('tbhide');tb.classList.add('tbfull');glide(0);clearTimeout(tm);tm=setTimeout(close,1500)};
+ function close(){if(busy()){clearTimeout(tm);tm=setTimeout(close,1500);return}meas();tb.classList.remove('tbfull');state='pills'}
+ function away(){if(state!=='pills'||busy())return;state='gone';tb.classList.add('tbhide');const b=bar();if(b){const T=window.EFTOP?EFTOP():20;glide(Math.max(0,b.getBoundingClientRect().top+scrollY-T))}}
+ new MutationObserver(()=>{if(!home())return;const h=tb.classList.contains('tbhide');if(want()&&h)tb.classList.remove('tbhide');else if(!want()&&!h)tb.classList.add('tbhide')}).observe(tb,{attributes:true,attributeFilter:['class']});
+ setInterval(()=>{const h=home();if(h&&!lastHome)open();lastHome=h},250);
+ addEventListener('pointermove',e=>{if(!home())return;if(e.clientY<90){if(state==='gone')open()}else if(state==='pills')away()},{passive:true});
+ addEventListener('touchstart',e=>{if(!home())return;const y=e.touches[0]&&e.touches[0].clientY;if(y<90){if(state==='gone')open()}else if(state==='pills')away()},{passive:true});
+ addEventListener('resize',meas);setTimeout(meas,400)})();
+
+/* v5.11 (Rafael 18/12): Repertório + Ritmos rhythm chips show the level color of each rhythm */
+(function(){const LV={country:0,valsa:0,guarania:0,rock:0,pop:0,worship:0,fox:0,funk:1,reggae:1,balada:1,baiao:1,vanera:1,vanerao:1,arrocha:1,bossa:2,'bossa nova':2,samba:2};
+ const nrm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
+ function paint(){const C=(window.EFR&&EFR.NVC)||['#3ddc84','#f5c542','#e5484d'];
+  document.querySelectorAll('#v-repertorio .rp-rit .chip,#v-ritmos #mpick .chip').forEach(c=>{const k=nrm(c.textContent);const j=LV[k]!=null?LV[k]:LV[k.split(' ')[0]];if(j==null){c.classList.remove('eflvc');return}c.style.setProperty('--lvc',C[j%3]);c.classList.add('eflvc')})}
+ setInterval(paint,1200);setTimeout(paint,300)})();
+
+/* v5.16: gradient defs (#gi...) live in the side .brand logo, which is display:none with the bottom dock; copy them into an always-rendered sprite placed first in <body> so every logo keeps its colors. */
+(()=>{const fix=()=>{let s=document.getElementById('efdefs');if(!s){s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.id='efdefs';s.setAttribute('width','0');s.setAttribute('height','0');s.setAttribute('aria-hidden','true');s.style.cssText='position:absolute;width:0;height:0;overflow:hidden;pointer-events:none';s.appendChild(document.createElementNS('http://www.w3.org/2000/svg','defs'));document.body.insertBefore(s,document.body.firstChild)}const d=s.firstChild,have=new Set([...d.children].map(x=>x.id));document.querySelectorAll('svg linearGradient[id], svg radialGradient[id], svg pattern[id], svg clipPath[id], svg mask[id], svg filter[id]').forEach(g=>{if(s.contains(g)||have.has(g.id))return;have.add(g.id);d.appendChild(g.cloneNode(true))})};const go=()=>{fix();setTimeout(fix,1500);setTimeout(fix,4000)};if(document.body)go();else addEventListener('DOMContentLoaded',go)})();
+
+/* Fundo animado (Rafael 18/12): tema escuro = grade de pontos que respira em manchas (ref. Aurora Garden);
+   tema claro = faixa de partículas azul/rosa + grade de quadradinhos suaves. */
+(function(){if(window.EFBG)return;window.EFBG=1;
+const cv=document.createElement('canvas');cv.id='efbg';cv.setAttribute('aria-hidden','true');
+const mount=()=>{if(!document.body)return setTimeout(mount,50);document.body.prepend(cv);size();requestAnimationFrame(loop)};
+const x=cv.getContext('2d');let W=0,H=0,D=1,P=[],light=false,last=0;
+const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function isLight(){const h=document.documentElement;return h.dataset.ui==='light'||/invert/.test(getComputedStyle(h).filter)}
+function size(){D=Math.min(1.5,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*D|0;cv.height=H*D|0;x.setTransform(D,0,0,D,0,0);seed()}
+function seed(){const n=Math.round(Math.min(2600,W*H/520));P=[];for(let i=0;i<n;i++){const g=(Math.random()+Math.random()+Math.random()-1.5)/1.5;
+ const far=Math.random()<.18;P.push({x:Math.random()*W,y:H*.52+g*H*(far?.55:.16),v:.06+Math.random()*.22,ph:Math.random()*6.28,r:Math.random()<.012?2.2+Math.random()*2.5:.6+Math.random()*1.1,p:Math.random()<.24})}}
+const N=(a,b,t)=>(Math.sin(a*.0042+t*.21)+Math.sin(b*.0061-t*.16)+Math.sin((a+b)*.0029+t*.12)+Math.sin((a-b*.7)*.0051-t*.09))/4;
+function dots(t,c){x.clearRect(0,0,W,H);const s=14;x.fillStyle=c;x.beginPath();
+ for(let j=s/2;j<H;j+=s)for(let i=s/2;i<W;i+=s){let v=N(i,j,t);v=(v+.05)*2;if(v<=.1)continue;const r=Math.min(1.35,.3+v*1.1);x.moveTo(i+r,j);x.arc(i,j,r,0,6.2832)}x.fill()}
+function rays(t,lt){x.clearRect(0,0,W,H);const s=12,top=Math.min(H*.55,520),c=lt?'70,88,120':(getComputedStyle(document.documentElement).getPropertyValue('--efdot').trim()?'170,145,122':'150,175,210');
+ for(const [a,th] of [[.62,.36],[.3,.14]]){x.fillStyle='rgba('+c+','+a*(lt?.7:1)+')';x.beginPath();
+  for(let j=s/2;j<top;j+=s){const fy=1-j/top;const fe=fy*fy*(3-2*fy);
+   for(let i=s/2;i<W;i+=s){const d=(i+j*.75)*.0022-t*.11;const beam=Math.pow(.5+.5*Math.sin(d*6.2832),3)*.75+.25*(.5+.5*Math.sin(d*2.7+1.3));
+    const v=(N(i,j,t*.6)*.5+.5)*beam*fe;if(v<th||v>=th+(a>.3?9:.24))continue;const r=.4+Math.min(1,v)*1.25;x.moveTo(i+r,j);x.arc(i,j,r,0,6.2832)}}x.fill()}
+}
+function on(){if(!document.querySelector('main.content'))return true;const v=document.querySelector('main.content>.view:not([hidden])');return !!v&&(v.id==='v-inicio'||v.id==='v-trilhas')&&!document.querySelector('.study:not([hidden])')}
+function loop(ms){requestAnimationFrame(loop);if(document.hidden)return;if(ms-last<33&&last)return;last=ms;const show=on();cv.classList.toggle('off',!show);if(!show)return;const t=red?4:ms/1000;light=isLight();cv.classList.toggle('lt',light);window.EFBG_RAYS?rays(t,light):dots(t,light?'rgba(70,88,120,.2)':(getComputedStyle(document.documentElement).getPropertyValue('--efdot').trim()||'rgba(140,165,200,.3)'))}
+addEventListener('resize',size);if(document.readyState==='loading')addEventListener('DOMContentLoaded',mount);else mount();
+})();
+
+</script></body></html>
