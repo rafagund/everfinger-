@@ -498,6 +498,11 @@ html body main.content #v-acordes .controls:has(#c7rsel)>label.f:has(#c7root){di
 html body main.content #v-acordes #c7root{appearance:none;-webkit-appearance:none;height:38px!important;min-width:0!important;width:auto!important;margin:0!important;padding:0 34px 0 14px!important;border-radius:10px!important;border:0!important;background:#FAF9F5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%231f1e1b' stroke-width='1.6'%3E%3Cpath d='M3 4.5l3 3 3-3'/%3E%3C/svg%3E") no-repeat right 12px center/12px!important;color:#1f1e1b!important;font:600 15px/1 Inter,system-ui,sans-serif!important;box-shadow:none!important;cursor:pointer}
 html body main.content #v-acordes .controls>.f:has(>#c7rsel)>.mmlab{background:transparent!important;outline:0!important;border:0!important;box-shadow:none!important;padding:0!important;height:auto!important;text-decoration:none!important}
 .topbar.tbsplit .tbR{flex:none!important}
+/* v5.18: the Aula / Seu nível row (and its menus) always above the rack cards (cards have z-index 100; the level menu was under them) */
+.efh>.efh-type,.efh .efh-type{position:relative;z-index:300}
+/* v5.18: Sair inside the right pill, same look as the PT button */
+.topbar.tbsplit .tbR .lg-out{height:34px;padding:0 14px!important;margin-left:2px!important;border-radius:999px!important;border:1px solid rgba(255,255,255,.14)!important;background:transparent!important;color:#d8d6d0!important;font:500 13px/1 Inter,system-ui,sans-serif!important;display:inline-flex;align-items:center;cursor:pointer}
+.topbar.tbsplit .tbR .lg-out:hover{background:rgba(255,255,255,.08)!important;color:#FAF9F5!important}
 /* fundo animado atrás de tudo */
 #efbg{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;transition:opacity .6s}#efbg.off{opacity:0}
 html[data-ui=light] #efbg,#efbg.lt{filter:invert(1) hue-rotate(180deg)}
@@ -4831,7 +4836,9 @@ if(document.readyState==='loading')addEventListener('DOMContentLoaded',later);el
  const L=document.createElement('div'),R=document.createElement('div');L.className='tbL tbpill';R.className='tbR tbpill';
  const kids=[...t.children];const sp=t.querySelector('.tbsp');
  kids.forEach(k=>{if(k===sp||k.classList.contains('efpill-edge'))return;(k.matches('.tbtg,.srch')?L:R).appendChild(k)});
- t.insertBefore(L,t.firstChild);if(sp)t.insertBefore(sp,L.nextSibling);t.insertBefore(R,sp?sp.nextSibling:L.nextSibling);t.classList.add('tbsplit')})();
+ t.insertBefore(L,t.firstChild);if(sp)t.insertBefore(sp,L.nextSibling);t.insertBefore(R,sp?sp.nextSibling:L.nextSibling);t.classList.add('tbsplit');
+ /* v5.18 (Rafael 18/12): buttons added later to the top bar (e.g. Sair after login) go inside the right pill, at its end */
+ new MutationObserver(()=>{[...t.children].forEach(k=>{if(k===L||k===R||k===sp||k.classList.contains('efpill-edge'))return;R.appendChild(k)})}).observe(t,{childList:true})})();
 
 /* v5.14 (Rafael 18/12): Início + Trilhas — the top menu arrives as one full bar, retracts into the two pills after 1.5 s,
    then, as soon as the mouse moves (away from the top), it slides away and the Aula / Seu nível pills glide up into its place.
