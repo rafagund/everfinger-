@@ -1989,7 +1989,7 @@ songs:['Tocando em Frente','Flor e o Beija-Flor','Meu Abrigo'],
 bases:[['Balada 60 BPM','1Yvih0FW95NY3asWpy9RKORe9YhsqWjNF'],['Balada 70 BPM','1-pKbou_vbxlnyFOryCLc9f7WRwtGJ28v']]}
 ];
 /* Ritmos em ordem de nível: Iniciante, Intermediário, Avançado (Rafael 14/12) */
-(()=>{const O=['country','valsa','guarania','rock','worship','fox','funk','reggae','balada','baiao','vanera','arrocha','bossa','samba'],k=r=>{const j=O.indexOf(r.id);return j<0?1e3:j};const S=R.map((r,i)=>[r,i]).sort((a,b)=>(k(a[0])-k(b[0]))||(a[1]-b[1])).map(x=>x[0]);R.length=0;S.forEach(r=>R.push(r))})();
+(()=>{const O=['country','valsa','guarania','rock','worship','fox','funk','reggae','balada','baiao','vanera','arrocha','bossa'],_ns=(()=>{const z=R.findIndex(r=>r.id==='samba');if(z>=0)R.splice(z,1)})(),k=r=>{const j=O.indexOf(r.id);return j<0?1e3:j};const S=R.map((r,i)=>[r,i]).sort((a,b)=>(k(a[0])-k(b[0]))||(a[1]-b[1])).map(x=>x[0]);R.length=0;S.forEach(r=>R.push(r))})();
 const LV={i:'INICIANTE',m:'INTERMEDIÁRIO',a:'AVANÇADO'};
 const FINGER=new Set(['p','i','m','a','T','F','B','G']);
 const OK=new Set(['-','D','U','x','o','p','i','m','a','T','F','B','G']);
@@ -3226,7 +3226,7 @@ const RFIX={'Trem Bala':'baiao','Trevo (Tu)':'baiao','Evidências':'funk','Gosta
   ['Ilusão de Ótica','Matheus & Kauan e Ana Castela','vanera',2],['Cowboy Chora','Rionegro & Solimões e Luan Pereira','vanera',2],['Vítima da Vez','Henrique & Juliano','vanera',2],['Só Lembro da Briga','Henrique & Juliano','vanera',2],['Índole','Rayane & Rafaela','vanera',2],['Obrigado Por Estragar Tudo','Marília Mendonça','vanera',2],
   ['Erro Gostoso','Simone Mendes','arrocha',2],['Leão','Marília Mendonça','arrocha',2],['Saudade Proibida','Simone Mendes','arrocha',2],['Saudade do Carai','Mari Fernandez, Grelo e Natanzinho Lima','arrocha',2],['Oi, Tudo Bem?','Zé Neto & Cristiano','arrocha',2],['Haverá Sinais','Jorge & Mateus e Lauana Prado','arrocha',2],['Barulho do Foguete','Zé Neto & Cristiano','arrocha',2],['Mega Hair','Netto Brito e Luan Pereira','arrocha',2],['Vem Ni Mim Dodge Ram','Israel Novaes','arrocha',2],['Camaro Amarelo','Munhoz & Mariano','arrocha',2],['360 O Arrocha do Poder','Thiago Brava','arrocha',2],['Sinal Disfarçado','Zé Ricardo & Thiago part. Israel Novaes','arrocha',2],['Eu Quero Tchu, Eu Quero Tcha','João Lucas & Marcelo','arrocha',2],['Gatinha Assanhada','Gusttavo Lima','arrocha',2],['Maus Bocados','Cristiano Araújo','arrocha',2],['Lê Lê Lê','João Neto & Frederico','arrocha',2],['Aquele 1%','Marcos & Belutti part. Wesley Safadão','arrocha',2],
   ['O Pato','João Gilberto','bossa',2],['Samba da Bênção','Baden Powell & Vinicius de Moraes','bossa',2],['Corcovado','Tom Jobim','bossa',2],['Insensatez','João Gilberto','bossa',2],
-  ['Canta Canta, Minha Gente','Martinho da Vila','samba',2],['A Semente','Bezerra da Silva','samba',2],['Sequestraram Minha Sogra','Bezerra da Silva','samba',2],['Casa de Bamba','Jair Rodrigues','samba',2],['Fui a um Pagode na Casa do Gago','Gracia do Salgueiro','samba',2],
+  
   ['Ele Exaltado','Adhemar de Campos','balada',2],['Ousado Amor','Isaías Saad','balada',2],['Vim para Adorar','Vineyard','balada',2]];
  NEW.forEach(([t,a,r,lv])=>{const h=ix[k(t)];if(h)h.forEach(m=>m.r=r);else{const m={t,a,lv,r};MUS.push(m);ix[k(t)]=[m]}});
  for(let i=MUS.length-1;i>=0;i--)if(k(MUS[i].t)===k('Sorri, Sou Rei'))MUS.splice(i,1);}
@@ -3363,7 +3363,7 @@ window.TRILHAS=[
  {id:'esc-pM',cat:'Escalas',t:'Pentatônica maior',d:'Som alegre, muito usado no country e no sertanejo.',g:'5',tab:'escalas',e:'pM'},
  {id:'esc-bl',cat:'Escalas',t:'Escala blues',d:'A pentatônica menor com a blue note.',g:'♭5',tab:'escalas',e:'bl'},
  {id:'bossa',cat:'Ritmos',t:'Bossa Nova',d:'A batida da bossa, com baixo e acordes separados.',g:'BOSSA NOVA',tab:'ritmos',r:'bossa'},
- {id:'samba',cat:'Ritmos',t:'Samba',d:'Baixo no polegar e acordes sincopados, no balanço do samba.',g:'SAMBA',tab:'ritmos',r:'samba'},
+ 
  {id:'esc-m',cat:'Escalas',t:'Menor natural',d:'A relativa menor, com as mesmas notas da maior.',g:'♭3',tab:'escalas',e:'m'},
  {id:'esc-bl',cat:'Escalas',t:'Blues',d:'Pentatônica menor com a blue note.',g:'♭5',tab:'escalas',e:'bl'},
  {id:'rep-a',cat:'Repertório',t:'Músicas do nível Avançado',d:'Músicas com tétrades, ritmos avançados e transposição.',g:'♫',tab:'repertorio'}]}];
