@@ -1128,6 +1128,11 @@ main.content{margin-left:auto!important;margin-right:auto!important}
 /* v5.33 (Rafael 19/12): Modo Aula no canto esquerdo, tema no direito; lembrete abre para a direita */
 #efaulafab .efa-tip{right:auto;left:calc(100% + 10px);transform:translate(-6px,-50%)}
 #efaulafab:hover .efa-tip,#efaulafab:focus-visible .efa-tip,#efaulafab.hint .efa-tip{transform:translate(0,-50%)}
+/* v5.34 (Rafael 19/12): quadradinhos da pagina inicial tambem no Seu espaco e, nos cantos de baixo, nas paginas de conteudo */
+.efsx>#efbg{position:absolute;inset:0;z-index:0;width:100%;height:100%}
+.efsx>.efsx-body{z-index:1}
+#efbg.cn{opacity:1;-webkit-mask-image:radial-gradient(30vw 46vh at 0 100%,#000 0,rgba(0,0,0,.6) 45%,transparent 100%),radial-gradient(30vw 46vh at 100% 100%,#000 0,rgba(0,0,0,.6) 45%,transparent 100%);mask-image:radial-gradient(30vw 46vh at 0 100%,#000 0,rgba(0,0,0,.6) 45%,transparent 100%),radial-gradient(30vw 46vh at 100% 100%,#000 0,rgba(0,0,0,.6) 45%,transparent 100%)}
+#efbg.cn.off{opacity:0}
 </style></head><body><title>Everfinger</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20512%20512%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22gi%22%20gradientUnits=%22userSpaceOnUse%22%20x1=%22190%22%20y1=%220%22%20x2=%221010%22%20y2=%220%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%233ddc84%22/%3E%3Cstop%20offset=%22.45%22%20stop-color=%22%23f5c542%22/%3E%3Cstop%20offset=%22.75%22%20stop-color=%22%23f08a3c%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23e0646c%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22512%22%20height=%22512%22%20rx=%22112%22%20fill=%22%230d0d0d%22/%3E%3Cg%20transform=%22translate%28-65.95%20129.37%29%20scale%280.5366%29%22%3E%3Cpath%20d=%22M190%20362C192%20252%20262%20132%20382%20110C482%2092%20556%20146%20598%20184C624%20207%20652%20214%20692%20197C764%20167%20824%20206%20832%20278%22%20fill=%22none%22%20stroke=%22url%28%23gi%29%22%20stroke-width=%2234%22%20stroke-linecap=%22round%22/%3E%3Cg%20stroke=%22url%28%23gi%29%22%20stroke-linecap=%22round%22%20stroke-width=%2217%22%3E%3Cpath%20d=%22M832%20285H1010%22/%3E%3Cpath%20d=%22M812%20317H1010%22/%3E%3Cpath%20d=%22M812%20348H1010%22/%3E%3C/g%3E%3Cg%20stroke=%22url%28%23gi%29%22%20stroke-linecap=%22round%22%20stroke-width=%2211%22%20stroke-opacity=%22.75%22%3E%3Cpath%20d=%22M706%20285H832%22/%3E%3Cpath%20d=%22M706%20317H812%22/%3E%3Cpath%20d=%22M706%20348H812%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -5545,14 +5550,15 @@ function seed(){const n=Math.round(Math.min(2600,W*H/520));P=[];for(let i=0;i<n;
  const far=Math.random()<.18;P.push({x:Math.random()*W,y:H*.52+g*H*(far?.55:.16),v:.06+Math.random()*.22,ph:Math.random()*6.28,r:Math.random()<.012?2.2+Math.random()*2.5:.6+Math.random()*1.1,p:Math.random()<.24})}}
 const N=(a,b,t)=>(Math.sin(a*.0042+t*.21)+Math.sin(b*.0061-t*.16)+Math.sin((a+b)*.0029+t*.12)+Math.sin((a-b*.7)*.0051-t*.09))/4;
 function dots(t,c){x.clearRect(0,0,W,H);const s=14;x.fillStyle=c;x.beginPath();
- for(let j=s/2;j<H;j+=s)for(let i=s/2;i<W;i+=s){let v=N(i,j,t);v=(v+.05)*2;if(v<=.1)continue;const r=Math.min(1.35,.3+v*1.1);x.moveTo(i+r,j);x.arc(i,j,r,0,6.2832)}x.fill()}
+ for(let j=s/2;j<H;j+=s)for(let i=s/2;i<W;i+=s){let v=N(i,j,t);v=(v+.05+(cv.classList.contains('cn')?.32:0))*2;if(v<=.1)continue;const r=Math.min(1.35,.3+v*1.1);x.moveTo(i+r,j);x.arc(i,j,r,0,6.2832)}x.fill()}
 function rays(t,lt){x.clearRect(0,0,W,H);const s=12,top=Math.min(H*.55,520),c=lt?'70,88,120':(getComputedStyle(document.documentElement).getPropertyValue('--efdot').trim()?'170,145,122':'150,175,210');
  for(const [a,th] of [[.62,.36],[.3,.14]]){x.fillStyle='rgba('+c+','+a*(lt?.7:1)+')';x.beginPath();
   for(let j=s/2;j<top;j+=s){const fy=1-j/top;const fe=fy*fy*(3-2*fy);
    for(let i=s/2;i<W;i+=s){const d=(i+j*.75)*.0022-t*.11;const beam=Math.pow(.5+.5*Math.sin(d*6.2832),3)*.75+.25*(.5+.5*Math.sin(d*2.7+1.3));
     const v=(N(i,j,t*.6)*.5+.5)*beam*fe;if(v<th||v>=th+(a>.3?9:.24))continue;const r=.4+Math.min(1,v)*1.25;x.moveTo(i+r,j);x.arc(i,j,r,0,6.2832)}}x.fill()}
 }
-function on(){if(!document.querySelector('main.content'))return true;const v=document.querySelector('main.content>.view:not([hidden])');return !!v&&(v.id==='v-inicio'||v.id==='v-trilhas')&&!document.querySelector('.study:not([hidden])')}
+function mode(){if(!document.querySelector('main.content'))return 'full';if(document.querySelector('.efsx.on'))return 'hub';if(document.querySelector('.study:not([hidden])'))return 'off';const v=document.querySelector('main.content>.view:not([hidden])');if(!v)return 'off';return v.id==='v-inicio'||v.id==='v-trilhas'?'full':'corner'}
+function on(){const m=mode();cv.classList.toggle('cn',m==='corner');const hb=m==='hub'?document.querySelector('.efsx.on'):null;if(hb){if(cv.parentNode!==hb)hb.prepend(cv)}else if(cv.parentNode!==document.body&&document.body)document.body.prepend(cv);return m!=='off'}
 function loop(ms){requestAnimationFrame(loop);if(document.hidden)return;if(ms-last<33&&last)return;last=ms;const show=on();cv.classList.toggle('off',!show);if(!show)return;const t=red?4:ms/1000;light=isLight();cv.classList.toggle('lt',light);window.EFBG_RAYS?rays(t,light):dots(t,light?'rgba(70,88,120,.2)':(getComputedStyle(document.documentElement).getPropertyValue('--efdot').trim()||'rgba(140,165,200,.3)'))}
 addEventListener('resize',size);if(document.readyState==='loading')addEventListener('DOMContentLoaded',mount);else mount();
 })();
@@ -5651,7 +5657,7 @@ function toast(m,ic){let t=$('#efp-toast');if(!t){t=document.createElement('div'
 
 /* ---------- paginas do "Seu espaço": cada item do menu abre sozinho, no conceito das Trilhas (tela cheia, editorial) ---------- */
 let hub=null,hubTab='jornada';
-const TT={jornada:'Minha jornada',desafios:'Desafios',professor:'Professor',resumo:'Resumo da aula'};
+const TT={jornada:'Minha Jornada',desafios:'Desafios',professor:'Professor',resumo:'Resumo da aula'};
 const n2=i=>String(i+1).padStart(2,'0');
 function openHub(t){hubTab=t||hubTab;if(!isProf()&&(hubTab==='professor'||hubTab==='resumo'))hubTab='jornada';
  if(!hub){hub=document.createElement('div');hub.className='efsx';hub.setAttribute('role','dialog');hub.setAttribute('aria-modal','true');hub.tabIndex=-1;
@@ -5680,7 +5686,7 @@ const sec=(t,h,m,id)=>'<section class="efsx-sec"'+(id?' id="'+id+'"':'')+'><head
 const go=(t,a,pri)=>'<button type="button" class="'+(pri?'efgo2':'efsec2')+'" '+a+'>'+t+(pri?' '+I.play:'')+'</button>';
 const list=(h,rows)=>'<div class="efsx-list">'+(h?'<b>'+h+'</b>':'')+rows.map((r,i)=>'<'+(r.btn?'button type="button" '+r.btn:'div')+' class="efsx-li'+(r.cls?' '+r.cls:'')+'"'+(r.c?' style="--c:'+r.c+'"':'')+'><i>'+(r.i||n2(i))+'</i><span><b>'+r.t+'</b>'+(r.s?'<small>'+r.s+'</small>':'')+'</span>'+(r.r?'<em>'+r.r+'</em>':'')+(r.p!=null?'<u style="--p:'+Math.min(1,r.p)+'"></u>':'')+'</'+(r.btn?'button':'div')+'>').join('')+'</div>';
 
-/* ---------- minha jornada ---------- */
+/* ---------- Minha Jornada ---------- */
 function ring(p,sz,sw,id){const r=(sz-sw)/2,C=2*Math.PI*r;return '<svg class="efj-ring" viewBox="0 0 '+sz+' '+sz+'" width="'+sz+'" height="'+sz+'" aria-hidden="true"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3ddc84"/><stop offset=".45" stop-color="#f5c542"/><stop offset=".75" stop-color="#f0904a"/><stop offset="1" stop-color="#e0646c"/></linearGradient></defs><circle cx="'+sz/2+'" cy="'+sz/2+'" r="'+r+'" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="'+sw+'"/><circle class="efj-arc" cx="'+sz/2+'" cy="'+sz/2+'" r="'+r+'" fill="none" stroke="url(#'+id+')" stroke-width="'+sw+'" stroke-linecap="round" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+C.toFixed(1)+'" data-to="'+(C*(1-Math.min(1,p))).toFixed(1)+'" transform="rotate(-90 '+sz/2+' '+sz/2+')"/></svg>'}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-onb]');if(b){e.preventDefault();onboarding()}});
 function vJornada(B){prog=P();const lv=myLv(),goal=(L.get('onb',{})||{}).min||20,today=mins(prog.days[day()]);const sq=streak(),tot=totalMin();
@@ -5693,7 +5699,7 @@ function vJornada(B){prog=P();const lv=myLv(),goal=(L.get('onb',{})||{}).min||20
  if(nxt)steps.push({t:'Ritmo '+nxt[1],s:'Faltam '+(3-mins(prog.rits[nxt[0]]))+' min para concluir',p:(prog.rits[nxt[0]]||0)/DOM_R,c:NVC[nxt[2]]});
  if(ch)steps.push({t:ch[0].t,s:Math.min(ch[1][0],ch[1][1])+' de '+ch[1][1]+' no desafio',p:ch[1][0]/ch[1][1]});
  tk.filter(t=>!t.ok).slice(0,1).forEach(t=>steps.push({t:t.x,s:'Tarefa do Professor'}));
- B.innerHTML=fold({k:lv>=0?'Nível '+NV[lv]:'Seu espaço',t:'Minha jornada',p:'Hoje você tocou '+today+' de '+goal+' min. '+sq+' dia'+(sq===1?'':'s')+' seguido'+(sq===1?'':'s')+', '+tot+' min no total.',
+ B.innerHTML=fold({k:lv>=0?'Nível '+NV[lv]:'Seu espaço',t:'Minha Jornada',p:'Hoje você tocou '+today+' de '+goal+' min. '+sq+' dia'+(sq===1?'':'s')+' seguido'+(sq===1?'':'s')+', '+tot+' min no total.',
   acts:go('Praticar','data-go="'+(nxt?'ritmos':'acordes')+'"',1)+go('Desafios','data-open="desafios"')+go('Por onde começar','data-onb'),
   side:'<div class="efj-ringw">'+ring(today/goal,200,7,'efjg1')+'<div class="efj-rt"><b>'+today+'</b><span>de '+goal+' min</span><small>hoje</small></div></div>'+list('Próximos passos',steps),more:'Seu progresso'})+
  sec('Esta semana','<div class="efj-week" style="--gy:'+(goal/mx*100).toFixed(1)+'%">'+wk.map(([x,v,t])=>'<div class="'+(t?'td ':'')+(v>=goal?'ok':'')+'"><em><i style="--h:'+(v?Math.max(3,v/mx*100):0).toFixed(1)+'%"></i></em><span>'+(t?'Hoje':['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'][x.getDay()])+'</span><small>'+(v?v+' min':'–')+'</small></div>').join('')+'</div>','meta de '+goal+' min por dia')+
@@ -5708,7 +5714,7 @@ let tmr=null,edit=false,edId=null;function stopTimer(){if(tmr){clearInterval(tmr
 function vDesafios(B){const pf=isProf();if(!pf)edit=false;const D=PD();const who=id=>{const a=D.al.find(x=>x.id===id);return a?a.n:''};
  const won=CHS.filter(c=>medals[c.id]).length;const tim=CHS.find(c=>c.k==='troca'&&!medals[c.id]);
  const run=CHS.filter(c=>!medals[c.id]).map(c=>[c,chAuto(c)]).sort((a,b)=>(b[1]?b[1][0]/b[1][1]:-1)-(a[1]?a[1][0]/a[1][1]:-1)).slice(0,4);
- B.innerHTML=fold({k:won+' de '+CHS.length+' conquistados',t:'Desafios',p:edit?'Monte os desafios de acordo com a aula. Crie, edite ou apague; as mudanças valem na hora.':'Pequenas metas para a semana. Cada uma vale uma medalha.',
+ B.innerHTML=fold({k:won+' de '+CHS.length+' conquistados',t:'Desafios',p:edit?'Monte os desafios de acordo com a aula. Crie, edite ou apague; as mudanças valem na hora.':'Pequenas ações levam você a aprender com consistência.',
   acts:(edit?go('Novo desafio','data-new',1)+go('Concluir edição','data-edit'):(tim?go('Começar '+esc(tim.t),'data-run="'+tim.id+'"',1):'')+(pf?go('Editar desafios','data-edit'):'')),
   side:list(edit?'Tipos de desafio':'Em andamento',edit?Object.values(CHK).slice(0,6).map(t=>({t})):run.map(([c,p])=>({t:esc(c.t),s:esc(chDesc(c)),r:p?Math.min(p[0],p[1])+' de '+p[1]:'',p:p?p[0]/p[1]:null}))),more:'Todos os desafios'})+
  (edit&&edId==='new'?sec('Novo desafio',chForm(null)):'')+
@@ -5892,7 +5898,7 @@ function onboarding(){/* Rafael 19/12: o aluno ja entra nivelado pelo plano comp
  ov.querySelector('.efsx-x').onclick=close;
  const A=window.RV_AUTH,pn=A&&A.nivel?A.nivel():null;let lv=pn!=null&&pn>=0&&pn<=2?pn:myLv();const fixo=pn!=null&&pn>=0&&pn<=2;if(lv<0)lv=0;
  const show=()=>{ov.style.setProperty('--n',NVC[lv]);const plan=trilha(lv);
-  B.innerHTML=fold({k:'Nível '+NV[lv],t:'Por onde começar',p:'Uma sugestão de ordem para os primeiros estudos. Siga no seu ritmo; tudo fica também em Minha jornada.',
+  B.innerHTML=fold({k:'Nível '+NV[lv],t:'Por onde começar',p:'Uma sugestão de ordem para os primeiros estudos. Siga no seu ritmo; tudo fica também em Minha Jornada.',
    acts:'<button type="button" class="efgo2" data-go>Começar agora '+I.play+'</button><button type="button" class="efsec2" data-x>Explorar o app</button>',
    side:(fixo?'':'<div class="efsx-lvb efonb-lv" role="tablist">'+NV.map((v,i)=>'<button type="button" role="tab" data-olv="'+i+'" aria-selected="'+(i===lv)+'">'+v+'</button>').join('')+'</div>')+list('Sugestão de estudos',plan.map(p=>({t:esc(p.t),s:esc(p.d),btn:'data-tab="'+p.tab+'"'})))});
   efName(B.querySelector('.efsx-fold'));
@@ -5925,7 +5931,7 @@ document.addEventListener('keydown',e=>{if((e.key==='m'||e.key==='M')&&(isProf()
 setInterval(paintAula,1000);
 
 /* ---------- 5. tudo no bloco "Seu espaço" do menu ---------- */
-const NAV=()=>[['jornada','Minha jornada',I.route,'Jornada'],['desafios','Desafios',I.medal,'Desafios']].concat(isProf()?[['professor','Professor',I.users,'Professor']]:[]).concat(isProf()?[['aula','Modo Aula',I.tv,'Aula']]:[]);
+const NAV=()=>[['jornada','Minha Jornada',I.route,'Jornada'],['desafios','Desafios',I.medal,'Desafios']].concat(isProf()?[['professor','Professor',I.users,'Professor']]:[]).concat(isProf()?[['aula','Modo Aula',I.tv,'Aula']]:[]);
 function mountBtn(force){const tabs=$('.side .tabs');if(!tabs)return;const tr=tabs.querySelector('[data-tab=trilhas]');if(!tr)return;
  const have=$$('.efp-nav',tabs).map(b=>b.dataset.k).join();if(!force&&have===NAV().map(n=>n[0]).join()){$$('.efp-nav',tabs).forEach(b=>b.dataset.gc=tr.dataset.gc||'0');return}
  $$('.efp-nav',tabs).forEach(b=>b.remove());let at=tr;
