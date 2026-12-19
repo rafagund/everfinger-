@@ -558,16 +558,16 @@ html[data-vt=arpejo] #v-ritmos .rprow{position:fixed!important;left:var(--mainc,
 
 /* v5.28 (Rafael 19/12, video "Camera faz zoom no violao"): ao abrir a pratica do acorde, a camera aproxima do violao e uma luz quente atravessa o corpo e o braco ate os dedos, que acendem */
 #cview .hneck{position:relative;overflow:hidden}
-#cview .hneck.cvz #cvsvg{animation:cvzPush 3.4s cubic-bezier(.22,.61,.2,1) both;transform-origin:var(--fx,72%) 50%}
+#cview .hneck.cvz #cvsvg{animation:cvzPush 3.4s cubic-bezier(.22,.61,.2,1) both!important;transform-origin:var(--fx,72%) 50%}
 @keyframes cvzPush{from{transform:scale(.9) translateX(-3%);opacity:.0;filter:brightness(.55)}18%{opacity:1}to{transform:none;opacity:1;filter:none}}
 #cview .hneck .cvzb{position:absolute;top:-30%;bottom:-30%;left:0;width:22%;pointer-events:none;z-index:2;mix-blend-mode:overlay;opacity:0;
  background:linear-gradient(90deg,rgba(255,206,140,0) 0%,rgba(255,214,160,.55) 35%,rgba(255,236,200,.95) 50%,rgba(255,214,160,.55) 65%,rgba(255,206,140,0) 100%);
  transform:translateX(-120%) skewX(-24deg);filter:blur(6px)}
-#cview .hneck.cvz .cvzb{animation:cvzBeam 3.1s cubic-bezier(.45,.05,.3,1) .25s both}
+#cview .hneck.cvz .cvzb{animation:cvzBeam 3.1s cubic-bezier(.45,.05,.3,1) .25s both!important}
 @keyframes cvzBeam{0%{opacity:0;transform:translateX(-120%) skewX(-24deg)}12%{opacity:1}78%{opacity:1;transform:translateX(var(--bx,300%)) skewX(-24deg)}100%{opacity:0;transform:translateX(var(--bx,300%)) skewX(-24deg)}}
-#cview .hneck.cvz g.fgn{animation:cvzDot 1.3s ease-out 2.55s both}
+#cview .hneck.cvz g.fgn{animation:cvzDot 1.3s ease-out 2.55s both!important}
 @keyframes cvzDot{0%{filter:none}35%{filter:drop-shadow(0 0 5px rgba(255,214,150,.95)) drop-shadow(0 0 12px rgba(255,190,110,.7)) brightness(1.15)}100%{filter:none}}
-@media (prefers-reduced-motion:reduce){#cview .hneck.cvz *{animation:none!important}}
+/* v5.30: a animacao do violao roda mesmo com 'Reduzir movimento' ligado no sistema (Rafael pediu a animacao) */
 /* fundo animado atrás de tudo */
 #efbg{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;transition:opacity .6s}#efbg.off{opacity:0}
 html[data-ui=light] #efbg,#efbg.lt{filter:invert(1) hue-rotate(180deg)}
