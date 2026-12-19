@@ -1131,7 +1131,7 @@ main.content{margin-left:auto!important;margin-right:auto!important}
 /* v5.34 (Rafael 19/12): quadradinhos da pagina inicial tambem no Seu espaco e, nos cantos de baixo, nas paginas de conteudo */
 .efsx>#efbg{position:absolute;inset:0;z-index:0;width:100%;height:100%}
 .efsx>.efsx-body{z-index:1}
-#efbg.cn{opacity:1;-webkit-mask-image:radial-gradient(30vw 46vh at 0 100%,#000 0,rgba(0,0,0,.6) 45%,transparent 100%),radial-gradient(30vw 46vh at 100% 100%,#000 0,rgba(0,0,0,.6) 45%,transparent 100%);mask-image:radial-gradient(30vw 46vh at 0 100%,#000 0,rgba(0,0,0,.6) 45%,transparent 100%),radial-gradient(30vw 46vh at 100% 100%,#000 0,rgba(0,0,0,.6) 45%,transparent 100%)}
+#efbg.cn{opacity:1;-webkit-mask-image:radial-gradient(32vw 48vh at 0 100%,#000 0,rgba(0,0,0,.6) 45%,transparent 100%),radial-gradient(32vw 48vh at 100% 100%,#000 0,rgba(0,0,0,.6) 45%,transparent 100%),radial-gradient(20vw 24vh at 0 0,rgba(0,0,0,.8) 0,rgba(0,0,0,.4) 45%,transparent 100%),radial-gradient(20vw 24vh at 100% 0,rgba(0,0,0,.8) 0,rgba(0,0,0,.4) 45%,transparent 100%);mask-image:radial-gradient(32vw 48vh at 0 100%,#000 0,rgba(0,0,0,.6) 45%,transparent 100%),radial-gradient(32vw 48vh at 100% 100%,#000 0,rgba(0,0,0,.6) 45%,transparent 100%),radial-gradient(20vw 24vh at 0 0,rgba(0,0,0,.8) 0,rgba(0,0,0,.4) 45%,transparent 100%),radial-gradient(20vw 24vh at 100% 0,rgba(0,0,0,.8) 0,rgba(0,0,0,.4) 45%,transparent 100%)}
 #efbg.cn.off{opacity:0}
 /* v5.35 (Rafael 19/12): no Modo Aula o botao Praticar fica acima da barra do Modo Aula, sem conflito */
 html.efaula:not(#efx) main.content .view :is(.prrow,#epract,.rprow){bottom:calc(var(--efab,86px) / var(--efaz,1))!important}
@@ -5567,7 +5567,7 @@ function seed(){const n=Math.round(Math.min(2600,W*H/520));P=[];for(let i=0;i<n;
  const far=Math.random()<.18;P.push({x:Math.random()*W,y:H*.52+g*H*(far?.55:.16),v:.06+Math.random()*.22,ph:Math.random()*6.28,r:Math.random()<.012?2.2+Math.random()*2.5:.6+Math.random()*1.1,p:Math.random()<.24})}}
 const N=(a,b,t)=>(Math.sin(a*.0042+t*.21)+Math.sin(b*.0061-t*.16)+Math.sin((a+b)*.0029+t*.12)+Math.sin((a-b*.7)*.0051-t*.09))/4;
 function dots(t,c){x.clearRect(0,0,W,H);const s=14;x.fillStyle=c;x.beginPath();
- for(let j=s/2;j<H;j+=s)for(let i=s/2;i<W;i+=s){let v=N(i,j,t);v=(v+.05+(cv.classList.contains('cn')?.32:0))*2;if(v<=.1)continue;const r=Math.min(1.35,.3+v*1.1);x.moveTo(i+r,j);x.arc(i,j,r,0,6.2832)}x.fill()}
+ for(let j=s/2;j<H;j+=s)for(let i=s/2;i<W;i+=s){let v=N(i,j,t);v=(v+.05+(cv.classList.contains('cn')?.4:0))*2;if(v<=.1)continue;const r=Math.min(1.35,.3+v*1.1);x.moveTo(i+r,j);x.arc(i,j,r,0,6.2832)}x.fill()}
 function rays(t,lt){x.clearRect(0,0,W,H);const s=12,top=Math.min(H*.55,520),c=lt?'70,88,120':(getComputedStyle(document.documentElement).getPropertyValue('--efdot').trim()?'170,145,122':'150,175,210');
  for(const [a,th] of [[.62,.36],[.3,.14]]){x.fillStyle='rgba('+c+','+a*(lt?.7:1)+')';x.beginPath();
   for(let j=s/2;j<top;j+=s){const fy=1-j/top;const fe=fy*fy*(3-2*fy);
