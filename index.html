@@ -506,7 +506,93 @@ main.content .view.efcmp:not(#v-repertorio):not(#v-ritmos)>.head{visibility:hidd
 .efh-type .efh-vid,.efh-type .efh-lv,.efbar .efh-vid,.efbar .efh-lv,main.content .view .acsug,main.content .view .card,main.content .view .panel,main.content .view .rcard,main.content .view .rp-item{-webkit-backdrop-filter:blur(16px) saturate(1.1);backdrop-filter:blur(16px) saturate(1.1)}
 .efh-type .efh-vid,.efh-type .efh-lv,.efbar .efh-vid,.efbar .efh-lv{background-color:rgba(16,16,16,.88)!important}
 
-</style></head>
+</style><style id="fc-test">/* FlowChord-inspired sales test — Everfinger colors */
+.fc-choice{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px;max-width:560px}
+.fc-ch{position:relative;display:grid;gap:6px;padding:18px 18px 16px;border-radius:18px;border:1px solid #262626;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));text-decoration:none;color:var(--ink);transition:border-color .25s,transform .25s,background .25s;overflow:hidden}
+.fc-ch:hover{transform:translateY(-2px);border-color:#3a3a3a;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015))}
+.fc-ch::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--grad);opacity:.85}
+.fc-ch.t::before{background:linear-gradient(90deg,#f0904a,#e8606a)}
+.fc-ch small{font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.fc-ch b{font:600 19px/1.15 Inter,system-ui,sans-serif;letter-spacing:-.02em}
+.fc-ch span{font-size:14px;color:#a9a9a4;line-height:1.4}
+.fc-ch i{font-style:normal;margin-top:4px;font-size:14px;font-weight:600;color:var(--ink);display:inline-flex;gap:6px;align-items:center}
+.fc-ch i::after{content:"→";transition:transform .2s}
+.fc-ch:hover i::after{transform:translateX(4px)}
+
+.fc-ver .fc-vgrid{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(20px,3vw,40px);align-items:center}
+.fc-vid{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid #262626;background:#0a0a0a;cursor:pointer}
+.fc-vid img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.55) saturate(.9);transition:filter .3s,transform .6s}
+.fc-vid:hover img{filter:brightness(.7);transform:scale(1.02)}
+.fc-vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.fc-play{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:#FAF9F5;display:grid;place-items:center;box-shadow:0 10px 40px rgba(0,0,0,.5);transition:transform .2s}
+.fc-vid:hover .fc-play{transform:scale(1.07)}
+.fc-play::after{content:"";margin-left:5px;border-left:20px solid #111;border-top:12px solid transparent;border-bottom:12px solid transparent}
+.fc-vcap{position:absolute;left:18px;bottom:16px;font-size:13px;color:#e8e6e1;background:rgba(0,0,0,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.12)}
+.fc-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fc-st{padding:18px;border:1px solid #262626;border-radius:16px;display:grid;gap:4px}
+.fc-st b{font:500 clamp(30px,3.4vw,44px)/1 Inter,system-ui,sans-serif;letter-spacing:-.04em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fc-st span{font-size:14px;color:#a9a9a4;line-height:1.35}
+
+.fc-tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:26px}
+.fc-tab{appearance:none;border:1px solid #2a2a2a;background:transparent;color:#cfcdc8;font:500 15px/1 Inter,system-ui,sans-serif;padding:11px 18px;border-radius:999px;cursor:pointer;position:relative;overflow:hidden;transition:color .2s,border-color .2s,background .2s}
+.fc-tab:hover{color:#fff;border-color:#3a3a3a}
+.fc-tab.on{background:#FAF9F5;color:#111;border-color:#FAF9F5}
+.fc-tab .bar{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--grad)}
+.fc-tab.on .bar{background:#111;opacity:.25}
+.fc-stage{display:grid;grid-template-columns:.9fr 1.5fr;gap:clamp(20px,3.5vw,52px);align-items:center;min-height:440px}
+.fc-pane{display:none}
+.fc-pane.on{display:contents}
+.fc-pane .fc-txt{animation:fcIn .55s cubic-bezier(.2,.7,.2,1) both}
+.fc-pane .fc-shot{animation:fcIn .7s .05s cubic-bezier(.2,.7,.2,1) both}
+@keyframes fcIn{from{opacity:0;transform:translateY(14px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.fc-txt h3{margin:0 0 10px;font:500 clamp(24px,2.6vw,34px)/1.1 Inter,system-ui,sans-serif;letter-spacing:-.035em;color:#f6f4f1}
+.fc-txt p{margin:0 0 16px;color:#a9a9a4;line-height:1.55}
+.fc-txt ul{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:10px}
+.fc-txt li{display:flex;gap:10px;color:#e6e4df;line-height:1.45;font-size:15px}
+.fc-txt li::before{content:"";flex:0 0 7px;height:7px;margin-top:8px;border-radius:50%;background:var(--grad)}
+.fc-lv{display:flex;gap:8px;flex-wrap:wrap}
+.fc-lv span{font-size:12px;font-weight:600;padding:6px 10px;border-radius:999px;border:1px solid #2a2a2a;color:#cfcdc8;display:inline-flex;align-items:center;gap:6px}
+.fc-lv span::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.fc-lv .i{color:#3ddc84}.fc-lv .m{color:#f5c542}.fc-lv .a{color:#e0646c}
+.fc-shot{position:relative;border-radius:16px;border:1px solid #2a2a2a;background:#0c0c0c;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.fc-shot .chrome{display:flex;gap:6px;align-items:center;padding:10px 12px;border-bottom:1px solid #1f1f1f;background:#111}
+.fc-shot .chrome i{width:10px;height:10px;border-radius:50%;background:#2c2c2c}
+.fc-shot .chrome em{margin-left:10px;font-style:normal;font-size:12px;color:#77756f;background:#1a1a1a;border-radius:999px;padding:4px 12px}
+.fc-shot img{display:block;width:100%;height:auto}
+.fc-shot::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(600px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.06),transparent 40%)}
+
+.fc-junto .fc-jgrid{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(20px,3.5vw,52px);align-items:center}
+.fc-feat{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 22px}
+.fc-f{padding:16px;border:1px solid #262626;border-radius:16px;display:grid;gap:6px;transition:border-color .25s}
+.fc-f:hover{border-color:#3a3a3a}
+.fc-f b{font:600 15px/1.2 Inter,system-ui,sans-serif;color:#f6f4f1}
+.fc-f span{font-size:13.5px;color:#a9a9a4;line-height:1.4}
+.fc-f svg{width:22px;height:22px;stroke:#FAF9F5;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+.fc-cta{text-align:center}
+.fc-cta .box{position:relative;border:1px solid #262626;border-radius:28px;padding:clamp(36px,6vw,72px) 24px;overflow:hidden;background:radial-gradient(800px 260px at 50% 0%,rgba(245,197,66,.08),transparent 70%)}
+.fc-cta .box::before{content:"";position:absolute;left:10%;right:10%;top:0;height:1px;background:var(--grad);opacity:.7}
+.fc-cta h2{margin:0 0 12px}
+.fc-cta p{color:#a9a9a4;margin:0 auto 24px;max-width:560px}
+.fc-cta .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+.fc-rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.fc-rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.fc-rv{opacity:1;transform:none;transition:none}.fc-pane *{animation:none!important}}
+
+@media (max-width:900px){
+  .fc-ver .fc-vgrid,.fc-stage,.fc-junto .fc-jgrid{grid-template-columns:1fr}
+  .fc-stage{min-height:0}
+  .fc-tabs{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;margin-left:-4px;margin-right:-4px;padding:0 4px}
+  .fc-tabs::-webkit-scrollbar{display:none}
+  .fc-tab{flex:0 0 auto}
+}
+@media (max-width:560px){
+  .fc-choice{grid-template-columns:1fr}
+  .fc-feat{grid-template-columns:1fr}
+}
+</style>
+</head>
 <body>
 
 <header class="top"><div class="wrap">
@@ -514,7 +600,7 @@ main.content .view.efcmp:not(#v-repertorio):not(#v-ritmos)>.head{visibility:hidd
     <svg aria-hidden="true" viewBox="0 0 512 512"><defs><linearGradient id="gih" gradientUnits="userSpaceOnUse" x1="190" y1="0" x2="1010" y2="0"><stop offset="0" stop-color="#3ddc84"/><stop offset=".45" stop-color="#f5c542"/><stop offset=".75" stop-color="#f08a3c"/><stop offset="1" stop-color="#e0646c"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="#0d0d0d"/><g transform="translate(-65.95 129.37) scale(0.5366)"><path d="M190 362C192 252 262 132 382 110C482 92 556 146 598 184C624 207 652 214 692 197C764 167 824 206 832 278" fill="none" stroke="url(#gih)" stroke-width="34" stroke-linecap="round"/><g stroke="url(#gih)" stroke-linecap="round" stroke-width="17"><path d="M832 285H1010"/><path d="M812 317H1010"/><path d="M812 348H1010"/></g><g stroke="url(#gih)" stroke-linecap="round" stroke-width="11" stroke-opacity=".75"><path d="M706 285H832"/><path d="M706 317H812"/><path d="M706 348H812"/></g></g></svg>
     <span><b>Everfinger</b></span>
   </a>
-  <nav aria-label="Seções"><a href="#metodo">Método</a><a href="#niveis">Níveis</a><a href="#modulos">Módulos</a><a href="#professor">Professor</a><a href="#faq">Dúvidas</a></nav>
+  <nav aria-label="Seções"><a href="#tour">O app</a><a href="#metodo">Método</a><a href="#niveis">Níveis</a><a href="#modulos">Módulos</a><a href="#professor">Professor</a><a href="#faq">Dúvidas</a></nav>
   <div class="topacts"><a class="btn pri" href="#planos">Planos</a><a class="btn sec" href="/app/">Entrar</a></div>
 </div></header>
 
@@ -523,9 +609,52 @@ main.content .view.efcmp:not(#v-repertorio):not(#v-ritmos)>.head{visibility:hidd
     <h1>Aprenda violão no seu nível, praticando junto com o violão.</h1>
     <div class="acts"><a class="btn pri" href="#planos">Quero começar</a><a class="btn sec" href="https://calendar.app.google/wFCp58vA7gLWtfPu7" target="_blank" rel="noopener">Agendar uma consultoria</a></div>
     <div class="facts"><span>3 níveis de conteúdo</span><span>Prática com áudio e bateria</span><span>Área para professores</span></div>
+    <div class="fc-choice">
+      <a class="fc-ch" href="#niveis"><small>Para alunos</small><b>Quero aprender</b><span>Comece no seu nível e pratique com o violão tocando junto.</span><i>Ver os níveis</i></a>
+      <a class="fc-ch t" href="#planos"><small>Para professores</small><b>Quero ensinar</b><span>Use o app nas suas aulas, com todos os níveis liberados.</span><i>Plano Professor</i></a>
+    </div>
   </div>
   <figure class="pic" style="margin:0" role="img" aria-label="Rafael Fagundes tocando violão clássico">
   </figure>
+</div></section>
+
+<section class="band fc-ver" id="ver"><div class="wrap">
+  <div class="sec-h fc-rv"><h2>Veja você mesmo.</h2><p class="lead">Uma aula de verdade, do jeito que ela aparece dentro do app.</p></div>
+  <div class="fc-vgrid fc-rv">
+    <div class="fc-vid" data-yt="5Ao-9GUJB4M" role="button" tabindex="0" aria-label="Assistir ao vídeo"><img src="img/vendas/rafa.jpg" alt="" style="object-position:center 28%"><div class="fc-play"></div><div class="fc-vcap">Lista de Acordes I · Prof. Rafael Fagundes</div></div>
+    <div class="fc-stats">
+      <div class="fc-st"><b>3</b><span>níveis de conteúdo, do primeiro acorde ao avançado</span></div>
+      <div class="fc-st"><b>13</b><span>ritmos com bateria real e metrônomo</span></div>
+      <div class="fc-st"><b>400+</b><span>músicas no repertório, por ritmo e nível</span></div>
+      <div class="fc-st"><b>12+</b><span>anos de experiência dando aula de violão</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band alt" id="tour"><div class="wrap">
+  <div class="sec-h fc-rv" style="text-align:center;justify-items:center"><h2>Tudo o que você estuda, em um só lugar.</h2><p class="lead">Conheça cada parte do app.</p></div>
+  <div class="fc-tabs fc-rv" role="tablist"><button class="fc-tab" role="tab" type="button">Acordes<span class="bar"></span></button><button class="fc-tab" role="tab" type="button">Ritmos<span class="bar"></span></button><button class="fc-tab" role="tab" type="button">Pestanas<span class="bar"></span></button><button class="fc-tab" role="tab" type="button">Escalas<span class="bar"></span></button><button class="fc-tab" role="tab" type="button">Campo Harmônico<span class="bar"></span></button><button class="fc-tab" role="tab" type="button">Repertório<span class="bar"></span></button></div>
+  <div class="fc-stage fc-rv"><div class="fc-pane" role="tabpanel"><div class="fc-txt"><h3>Do primeiro acorde às formas com sétima.</h3><p>Listas I, II e III em ordem de dificuldade, depois abertos, suspensos e com sétima.</p><ul><li>Diagramas claros, com dedos, tônica e cordas soltas</li><li>Ver no braço do violão e ouvir cada acorde</li><li>Praticar as trocas com ritmo e andamento</li></ul><div class="fc-lv"><span class="i">Iniciante</span><span class="m">Intermediário</span><span class="a">Avançado</span></div></div>
+      <div class="fc-shot"><div class="chrome"><i></i><i></i><i></i><em>everfinger.com.br/app · Acordes</em></div><img src="img/vendas/acordes.jpg" alt="Tela de Acordes no app Everfinger" loading="lazy" width="1200" height="658"></div></div><div class="fc-pane" role="tabpanel"><div class="fc-txt"><h3>As batidas que você vai usar de verdade.</h3><p>Cada ritmo com a levada desenhada, vídeo do professor e exemplos para ouvir.</p><ul><li>13 ritmos, do Country à Bossa Nova</li><li>Bateria real ou metrônomo, no andamento que você escolher</li><li>Exercícios de fixação com contagem e letra</li></ul><div class="fc-lv"><span class="i">Iniciante</span><span class="m">Intermediário</span><span class="a">Avançado</span></div></div>
+      <div class="fc-shot"><div class="chrome"><i></i><i></i><i></i><em>everfinger.com.br/app · Ritmos</em></div><img src="img/vendas/ritmos.jpg" alt="Tela de Ritmos no app Everfinger" loading="lazy" width="1200" height="658"></div></div><div class="fc-pane" role="tabpanel"><div class="fc-txt"><h3>A pestana sem trauma.</h3><p>Formas móveis explicadas passo a passo, com estudo de mudanças.</p><ul><li>Formas na 6ª e na 5ª corda</li><li>Escolha a casa e veja o acorde mudar</li><li>Estudo de mudanças com acordes do dia a dia</li></ul><div class="fc-lv"><span class="m">Intermediário</span></div></div>
+      <div class="fc-shot"><div class="chrome"><i></i><i></i><i></i><em>everfinger.com.br/app · Pestanas</em></div><img src="img/vendas/pestanas.jpg" alt="Tela de Pestanas no app Everfinger" loading="lazy" width="1200" height="658"></div></div><div class="fc-pane" role="tabpanel"><div class="fc-txt"><h3>Escalas para entender o braço.</h3><p>Maior, menor, pentatônicas e blues, com notas e graus no braço.</p><ul><li>Escolha o tom e veja todas as notas</li><li>Notas ou graus, no tempo que você quiser</li><li>Toque junto com a prática guiada</li></ul><div class="fc-lv"><span class="m">Intermediário</span><span class="a">Avançado</span></div></div>
+      <div class="fc-shot"><div class="chrome"><i></i><i></i><i></i><em>everfinger.com.br/app · Escalas</em></div><img src="img/vendas/escalas.jpg" alt="Tela de Escalas no app Everfinger" loading="lazy" width="1200" height="658"></div></div><div class="fc-pane" role="tabpanel"><div class="fc-txt"><h3>A teoria que vira música.</h3><p>Tríades e tétrades de cada tom, com a roda das quintas.</p><ul><li>Os acordes de cada tom em um clique</li><li>Tríades e tétrades lado a lado</li><li>Base para tirar músicas de ouvido</li></ul><div class="fc-lv"><span class="a">Avançado</span></div></div>
+      <div class="fc-shot"><div class="chrome"><i></i><i></i><i></i><em>everfinger.com.br/app · Campo Harmônico</em></div><img src="img/vendas/quintas.jpg" alt="Tela de Campo Harmônico no app Everfinger" loading="lazy" width="1200" height="658"></div></div><div class="fc-pane" role="tabpanel"><div class="fc-txt"><h3>Mais de 400 músicas por ritmo e nível.</h3><p>Encontre músicas que usam o que você já sabe tocar.</p><ul><li>Filtro por ritmo e por nível</li><li>Busca por nome da música ou artista</li><li>Do Iniciante ao Avançado</li></ul><div class="fc-lv"><span class="i">Iniciante</span><span class="m">Intermediário</span><span class="a">Avançado</span></div></div>
+      <div class="fc-shot"><div class="chrome"><i></i><i></i><i></i><em>everfinger.com.br/app · Repertório</em></div><img src="img/vendas/repertorio.jpg" alt="Tela de Repertório no app Everfinger" loading="lazy" width="1200" height="658"></div></div></div>
+</div></section>
+
+<section class="band fc-junto" id="junto"><div class="wrap fc-jgrid">
+  <div class="fc-shot fc-rv"><div class="chrome"><i></i><i></i><i></i><em>everfinger.com.br/app · Praticar</em></div><img src="img/vendas/pratica.jpg" alt="Tela de prática do app Everfinger" loading="lazy" width="1104" height="720"></div>
+  <div class="fc-rv">
+    <div class="sec-h" style="margin-bottom:18px"><h2>Você não só assiste. Você toca junto.</h2><p class="lead">Toda prática abre em tela cheia, com a barra de controle sempre à mão.</p></div>
+    <div class="fc-feat">
+      <div class="fc-f"><svg viewBox="0 0 24 24"><path d="M8 21h8l-2-17h-4z"/><path d="M12 15l5-8"/></svg><b>Andamento</b><span>Comece devagar e acelere quando estiver pronto.</span></div>
+      <div class="fc-f"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="8" rx="8" ry="3"/><path d="M4 8v8c0 1.7 3.6 3 8 3s8-1.3 8-3V8"/><path d="M15 3l3-2M9 3L6 1"/></svg><b>Bateria real</b><span>Gravações de bateria ou metrônomo, você escolhe.</span></div>
+      <div class="fc-f"><svg viewBox="0 0 24 24"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 014-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 01-4 4H4"/></svg><b>Repetições</b><span>Repita a mesma passagem quantas vezes precisar.</span></div>
+      <div class="fc-f"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><b>Tom</b><span>Troque o tom e pratique na sua voz.</span></div>
+    </div>
+    <a class="btn pri" href="#planos">Quero praticar assim</a>
+  </div>
 </div></section>
 
 <section class="band alt" id="porque"><div class="wrap story">
@@ -542,6 +671,57 @@ main.content .view.efcmp:not(#v-repertorio):not(#v-ritmos)>.head{visibility:hidd
     </div>
   </div>
 </div></section>
+
+
+<section class="band" id="niveis"><div class="wrap">
+  <div class="sec-h"><h2>Um caminho em três níveis</h2><p class="lead">Um teste rápido indica o seu nível. Cada assinatura de aluno libera o conteúdo de um nível (o Avançado inclui também o Intermediário); quando estiver pronto, você passa para o próximo.</p></div>
+  <div class="levels">
+    <div class="lv"><div class="dots"><i class="on"></i><i></i><i></i></div><h3>Iniciante</h3><p>Para quem nunca tocou ou sabe poucos acordes.</p><ul><li>Acordes abertos e troca de acordes</li><li>Ritmos Country, Valsa, Guarânia, Rock, Pop e Fox</li><li>Como ler diagrama e cifra</li><li>Repertório adequado ao nível Iniciante</li></ul></div>
+    <div class="lv"><div class="dots"><i class="on"></i><i class="on"></i><i></i></div><h3>Intermediário</h3><p>Para quem já troca acordes abertos com segurança.</p><ul><li>Pestanas e acordes com sétima</li><li>Funk, Reggae, Balada, Baião e Vanera</li><li>Arpejos e dedilhados</li><li>Escalas maior e menor</li><li>Repertório adequado ao nível Intermediário</li></ul></div>
+    <div class="lv"><div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></div><h3>Avançado</h3><p>Para quem já faz pestana e quer entender harmonia.</p><ul><li>Formas móveis pelo braço (CAGED)</li><li>Campo Harmônico com tríades e tétrades</li><li>Escalas pentatônicas e blues</li><li>Funk-Soul e Bossa nova</li><li>Transposição de tom</li><li>Repertório adequado ao nível Avançado</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="metodo"><div class="wrap">
+  <div class="sec-h"><h2>O que você encontra no Everfinger</h2></div>
+  <div class="feats">
+    <div class="ft"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="12" width="32" height="16" rx="3"/><path d="M12 12v16M20 12v16M28 12v16"/><circle cx="16" cy="20" r="3" fill="#a8323a" stroke="none"/></svg><h3>Prática guiada</h3><p>Cada acorde e exercício abre uma tela de prática com cifra, violão desenhado e áudio tocando junto.</p><span class="chip">Todos os níveis</span></div>
+    <div class="ft"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><circle cx="20" cy="22" r="12"/><path d="M8 22h24M20 10v24"/><path d="M14 6l6 4 6-4"/></svg><h3>Ritmos com bateria</h3><p>Doze levadas, do Country à Bossa nova, com bateria de fundo e controle de andamento.</p><span class="chip">Mão direita</span></div>
+    <div class="ft"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 32V20M16 32V14M26 32V8"/><circle cx="34" cy="8" r="3" fill="#a8323a" stroke="none"/></svg><h3>Conteúdo por nível</h3><p>Sua assinatura libera o conteúdo do seu nível, para você focar no que faz sentido agora.</p><span class="chip">Iniciante ao Avançado</span></div>
+    <div class="ft"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h20l6 6v22H8z"/><path d="M14 16h14M14 22h14M14 28h8"/></svg><h3>Repertório com cifra</h3><p>Músicas separadas por nível, com vídeo e cifra lado a lado, para aplicar o que você estudou.</p><span class="chip">Aplicação</span></div>
+    <div class="ft"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><circle cx="14" cy="14" r="5"/><circle cx="28" cy="16" r="4"/><path d="M5 32c1-6 5-9 9-9s8 3 9 9M22 32c1-5 3-7 6-7s5 2 6 7"/></svg><h3>Área do professor</h3><p>Professores acompanham seus alunos, enviam práticas e registram o resumo de cada aula.</p><span class="chip">Plano Professor</span></div>
+    <div class="ft"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6v18"/><circle cx="20" cy="28" r="6"/><path d="M8 34l4-6M32 34l-4-6"/></svg><h3>Afinador e metrônomo</h3><p>As ferramentas do dia a dia já estão dentro da plataforma, sem instalar outro app.</p><span class="chip">Ferramentas</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="modulos"><div class="wrap">
+  <div class="sec-h"><h2>Curso</h2><p class="lead">A mesma sequência que uso com meus alunos particulares.</p></div>
+  <div class="mods" id="mods"></div>
+</div></section>
+
+<section class="band alt" id="professor"><div class="wrap bio">
+  <div class="ph" role="img" aria-label="Rafael Fagundes tocando violão clássico"></div>
+  <div>
+    <div class="sec-h" style="margin-bottom:8px"><span class="tag">Quem ensina</span><h2>Rafael Fagundes</h2><p class="lead">Violão, Piano/Teclado, Educação Musical</p></div>
+    <div class="tl">
+      <div><h3>Ensino regular</h3><p>Mais de 12 anos trabalhando com ensino musical, com foco em educação musical e ensino do instrumento.</p></div>
+      <div><h3>Escola de música</h3><p>Mais de 12 anos ensinando instrumento em escolas, para alunos particulares e em igrejas.</p></div>
+      <div><h3>Formação acadêmica</h3><p>Licenciado em Educação Musical pela UFG. Bacharelando em Violão Clássico.</p></div>
+      <div><h3>Pesquisa</h3><p>Estudos em Musicologia e Educação Musical, premiado no Prêmio de Popularização da Ciência da SBPC/GO em 2018 e 2019.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="paraquem"><div class="wrap">
+  <div class="sec-h"><h2>Para quem é o Everfinger</h2></div>
+  <div class="fit" id="fit"></div>
+</div></section>
+
+<section class="band fc-cta alt" id="comece"><div class="wrap"><div class="box fc-rv">
+  <h2>Comece hoje no seu nível.</h2>
+  <p>Faça o teste rápido, descubra por onde começar e estude com o violão tocando junto.</p>
+  <div class="acts"><a class="btn pri" href="#planos">Ver planos</a><a class="btn sec" href="#niveis">Conhecer os níveis</a></div>
+</div></div></section>
 
 <section class="band" id="planos"><div class="wrap">
   <div class="sec-h"><h2>Escolha como quer estudar</h2><p class="lead">Todos os planos dão acesso pela área de membros, com login e senha, no computador ou no celular.</p></div>
@@ -576,61 +756,17 @@ main.content .view.efcmp:not(#v-repertorio):not(#v-ritmos)>.head{visibility:hidd
   <p class="note">Pagamento seguro pela Hotmart, com cartão, Pix ou boleto.</p>
 </div></section>
 
-<section class="band alt" id="niveis"><div class="wrap">
-  <div class="sec-h"><h2>Um caminho em três níveis</h2><p class="lead">Um teste rápido indica o seu nível. Cada assinatura de aluno libera o conteúdo de um nível (o Avançado inclui também o Intermediário); quando estiver pronto, você passa para o próximo.</p></div>
-  <div class="levels">
-    <div class="lv"><div class="dots"><i class="on"></i><i></i><i></i></div><h3>Iniciante</h3><p>Para quem nunca tocou ou sabe poucos acordes.</p><ul><li>Acordes abertos e troca de acordes</li><li>Ritmos Country, Valsa, Guarânia, Rock, Pop e Fox</li><li>Como ler diagrama e cifra</li><li>Repertório adequado ao nível Iniciante</li></ul></div>
-    <div class="lv"><div class="dots"><i class="on"></i><i class="on"></i><i></i></div><h3>Intermediário</h3><p>Para quem já troca acordes abertos com segurança.</p><ul><li>Pestanas e acordes com sétima</li><li>Funk, Reggae, Balada, Baião e Vanera</li><li>Arpejos e dedilhados</li><li>Escalas maior e menor</li><li>Repertório adequado ao nível Intermediário</li></ul></div>
-    <div class="lv"><div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></div><h3>Avançado</h3><p>Para quem já faz pestana e quer entender harmonia.</p><ul><li>Formas móveis pelo braço (CAGED)</li><li>Campo Harmônico com tríades e tétrades</li><li>Escalas pentatônicas e blues</li><li>Funk-Soul e Bossa nova</li><li>Transposição de tom</li><li>Repertório adequado ao nível Avançado</li></ul></div>
-  </div>
-</div></section>
-
-<section class="band" id="metodo"><div class="wrap">
-  <div class="sec-h"><h2>O que você encontra no Everfinger</h2></div>
-  <div class="feats">
-    <div class="ft"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="12" width="32" height="16" rx="3"/><path d="M12 12v16M20 12v16M28 12v16"/><circle cx="16" cy="20" r="3" fill="#a8323a" stroke="none"/></svg><h3>Prática guiada</h3><p>Cada acorde e exercício abre uma tela de prática com cifra, violão desenhado e áudio tocando junto.</p><span class="chip">Todos os níveis</span></div>
-    <div class="ft"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><circle cx="20" cy="22" r="12"/><path d="M8 22h24M20 10v24"/><path d="M14 6l6 4 6-4"/></svg><h3>Ritmos com bateria</h3><p>Doze levadas, do Country à Bossa nova, com bateria de fundo e controle de andamento.</p><span class="chip">Mão direita</span></div>
-    <div class="ft"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 32V20M16 32V14M26 32V8"/><circle cx="34" cy="8" r="3" fill="#a8323a" stroke="none"/></svg><h3>Conteúdo por nível</h3><p>Sua assinatura libera o conteúdo do seu nível, para você focar no que faz sentido agora.</p><span class="chip">Iniciante ao Avançado</span></div>
-    <div class="ft"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h20l6 6v22H8z"/><path d="M14 16h14M14 22h14M14 28h8"/></svg><h3>Repertório com cifra</h3><p>Músicas separadas por nível, com vídeo e cifra lado a lado, para aplicar o que você estudou.</p><span class="chip">Aplicação</span></div>
-    <div class="ft"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><circle cx="14" cy="14" r="5"/><circle cx="28" cy="16" r="4"/><path d="M5 32c1-6 5-9 9-9s8 3 9 9M22 32c1-5 3-7 6-7s5 2 6 7"/></svg><h3>Área do professor</h3><p>Professores acompanham seus alunos, enviam práticas e registram o resumo de cada aula.</p><span class="chip">Plano Professor</span></div>
-    <div class="ft"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6v18"/><circle cx="20" cy="28" r="6"/><path d="M8 34l4-6M32 34l-4-6"/></svg><h3>Afinador e metrônomo</h3><p>As ferramentas do dia a dia já estão dentro da plataforma, sem instalar outro app.</p><span class="chip">Ferramentas</span></div>
-  </div>
-</div></section>
-
-<section class="band alt" id="modulos"><div class="wrap">
-  <div class="sec-h"><h2>Curso</h2><p class="lead">A mesma sequência que uso com meus alunos particulares.</p></div>
-  <div class="mods" id="mods"></div>
-</div></section>
-
-<section class="band" id="professor"><div class="wrap bio">
-  <div class="ph" role="img" aria-label="Rafael Fagundes tocando violão clássico"></div>
-  <div>
-    <div class="sec-h" style="margin-bottom:8px"><span class="tag">Quem ensina</span><h2>Rafael Fagundes</h2><p class="lead">Violão, Piano/Teclado, Educação Musical</p></div>
-    <div class="tl">
-      <div><h3>Ensino regular</h3><p>Mais de 12 anos trabalhando com ensino musical, com foco em educação musical e ensino do instrumento.</p></div>
-      <div><h3>Escola de música</h3><p>Mais de 12 anos ensinando instrumento em escolas, para alunos particulares e em igrejas.</p></div>
-      <div><h3>Formação acadêmica</h3><p>Licenciado em Educação Musical pela UFG. Bacharelando em Violão Clássico.</p></div>
-      <div><h3>Pesquisa</h3><p>Estudos em Musicologia e Educação Musical, premiado no Prêmio de Popularização da Ciência da SBPC/GO em 2018 e 2019.</p></div>
-    </div>
-  </div>
-</div></section>
-
-<section class="band alt" id="paraquem"><div class="wrap">
-  <div class="sec-h"><h2>Para quem é o Everfinger</h2></div>
-  <div class="fit" id="fit"></div>
-</div></section>
-
-<section class="band"><div class="wrap gar">
+<section class="band alt"><div class="wrap gar">
   <div class="seal"><span><b>7</b>dias de<br>garantia</span></div>
   <div><h2 style="font-size:clamp(24px,3vw,34px)">Teste sem risco</h2><p class="lead" style="margin-top:12px">Assine, explore os conteúdos do seu nível e, se não for para você, peça o reembolso em até 7 dias direto pela Hotmart.</p></div>
 </div></section>
 
-<section class="band alt" id="faq"><div class="wrap">
+<section class="band" id="faq"><div class="wrap">
   <div class="sec-h"><h2>Perguntas Frequentes</h2></div>
   <div class="faq" id="faqs"></div>
 </div></section>
 
-<section class="band"><div class="wrap final">
+<section class="band alt"><div class="wrap final">
   <img class="biglogo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjYwIDcwIDczMCAzMjAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZ20iIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4MT0iOTUiIHkxPSIwIiB4Mj0iNzUwIiB5Mj0iMCI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjM2RkYzg0Ii8+PHN0b3Agb2Zmc2V0PSIuNDUiIHN0b3AtY29sb3I9IiNmNWM1NDIiLz48c3RvcCBvZmZzZXQ9Ii43NSIgc3RvcC1jb2xvcj0iI2YwOGEzYyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2UwNjQ2YyIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJndCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIHgxPSIxNTYiIHkxPSIwIiB4Mj0iNjkzIiB5Mj0iMCI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNmZkYzhjIi8+PHN0b3Agb2Zmc2V0PSIuMzgiIHN0b3AtY29sb3I9IiNmNWM1NDIiLz48c3RvcCBvZmZzZXQ9Ii43IiBzdG9wLWNvbG9yPSIjZjA5MDRhIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZTg2MDZhIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2dtKSIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik05NSAyMTJDMTA4IDE1MCAxNzUgMTA4IDI0MCAxMTJDMjg1IDExNiAzMDAgMTQwIDMzMCAxMzhDMzUyIDEzNiAzNjIgMTAwIDM5OCAxMDBDNDMyIDEwMCA0NDggMTM4IDQ1MiAxNzkiLz48cGF0aCBkPSJNMzE4IDIxM0MzMTggMTkwIDMzNSAxNzIgMzU3IDE3NEMzNzAgMTc2IDM3NiAxODYgMzg2IDE5MEw3MjggMTQwTDc0NSAxNzgiLz48L2c+PGcgZmlsbD0idXJsKCNnbSkiPjxjaXJjbGUgY3g9IjY2NiIgY3k9IjEyMiIgcj0iNyIvPjxjaXJjbGUgY3g9IjY5MiIgY3k9IjEyMCIgcj0iNyIvPjxjaXJjbGUgY3g9IjcxOCIgY3k9IjExOCIgcj0iNyIvPjwvZz48cGF0aCBmaWxsPSIjZjNlYWQ4IiBkPSIiLz48cGF0aCBmaWxsPSJ1cmwoI2d0KSIgZD0iTTIxNy43ODkwNjI1IDMwNS4wSDE2NC4wMzEyNVYyMjYuNTc4MTI1SDIxNy43ODkwNjI1VjI0Mi4yNzM0Mzc1SDE3OS43MjY1NjI1VjI1Ny45Njg3NUgyMDUuNDg0Mzc1VjI3My42NjQwNjI1SDE3OS43MjY1NjI1VjI4OS4zMDQ2ODc1SDIxNy43ODkwNjI1Wk0yNDMuODIwMzEyNSAzMDUuMCAyMjEuNTA3ODEyNSAyNDYuNDI5Njg3NUgyMzguNTE1NjI1TDI1MS4zMTI1IDI4Mi45NjA5Mzc1TDI2NC4wNTQ2ODc1IDI0Ni40Mjk2ODc1SDI4MS4xMTcxODc1TDI1OC44MDQ2ODc1IDMwNS4wWk0zMTAuMTAxNTYyNSAyOTAuNjcxODc1UTMxMC45NzY1NjI1IDI5MC45NDUzMTI1IDMxMS44NTE1NjI1IDI5MS4wMjczNDM3NVEzMTIuNzI2NTYyNSAyOTEuMTA5Mzc1IDMxMy42MDE1NjI1IDI5MS4xMDkzNzVRMzE1Ljc4OTA2MjUgMjkxLjEwOTM3NSAzMTcuODEyNSAyOTAuNTA3ODEyNVEzMTkuODM1OTM3NSAyODkuOTA2MjUgMzIxLjYxMzI4MTI1IDI4OC43ODUxNTYyNVEzMjMuMzkwNjI1IDI4Ny42NjQwNjI1IDMyNC43ODUxNTYyNSAyODYuMDUwNzgxMjVRMzI2LjE3OTY4NzUgMjg0LjQzNzUgMzI3LjA1NDY4NzUgMjgyLjQ2ODc1TDMzNy45OTIxODc1IDI5My40NjA5Mzc1UTMzNS45MTQwNjI1IDI5Ni40MTQwNjI1IDMzMy4yMDcwMzEyNSAyOTguNzY1NjI1UTMzMC41IDMwMS4xMTcxODc1IDMyNy4zNTU0Njg3NSAzMDIuNzU3ODEyNVEzMjQuMjEwOTM3NSAzMDQuMzk4NDM3NSAzMjAuNzM4MjgxMjUgMzA1LjI0NjA5Mzc1UTMxNy4yNjU2MjUgMzA2LjA5Mzc1IDMxMy42MDE1NjI1IDMwNi4wOTM3NVEzMDcuNDIxODc1IDMwNi4wOTM3NSAzMDEuOTgwNDY4NzUgMzAzLjc5Njg3NVEyOTYuNTM5MDYyNSAzMDEuNSAyOTIuNDY0ODQzNzUgMjk3LjM5ODQzNzVRMjg4LjM5MDYyNSAyOTMuMjk2ODc1IDI4Ni4wMzkwNjI1IDI4Ny42MzY3MTg3NVEyODMuNjg3NSAyODEuOTc2NTYyNSAyODMuNjg3NSAyNzUuMTk1MzEyNVEyODMuNjg3NSAyNjguMjUgMjg2LjAzOTA2MjUgMjYyLjUwNzgxMjVRMjg4LjM5MDYyNSAyNTYuNzY1NjI1IDI5Mi40NjQ4NDM3NSAyNTIuNzE4NzVRMjk2LjUzOTA2MjUgMjQ4LjY3MTg3NSAzMDEuOTgwNDY4NzUgMjQ2LjQyOTY4NzVRMzA3LjQyMTg3NSAyNDQuMTg3NSAzMTMuNjAxNTYyNSAyNDQuMTg3NVEzMTcuMjY1NjI1IDI0NC4xODc1IDMyMC43NjU2MjUgMjQ1LjA2MjVRMzI0LjI2NTYyNSAyNDUuOTM3NSAzMjcuNDEwMTU2MjUgMjQ3LjU3ODEyNVEzMzAuNTU0Njg3NSAyNDkuMjE4NzUgMzMzLjI4OTA2MjUgMjUxLjU5NzY1NjI1UTMzNi4wMjM0Mzc1IDI1My45NzY1NjI1IDMzOC4xMDE1NjI1IDI1Ni45Mjk2ODc1Wk0zMTcuNzU3ODEyNSAyNTkuODgyODEyNVEzMTYuNzE4NzUgMjU5LjUgMzE1LjcwNzAzMTI1IDI1OS4zOTA2MjVRMzE0LjY5NTMxMjUgMjU5LjI4MTI1IDMxMy42MDE1NjI1IDI1OS4yODEyNVEzMTAuNTM5MDYyNSAyNTkuMjgxMjUgMzA3LjgzMjAzMTI1IDI2MC40MDIzNDM3NVEzMDUuMTI1IDI2MS41MjM0Mzc1IDMwMy4xMjg5MDYyNSAyNjMuNjAxNTYyNVEzMDEuMTMyODEyNSAyNjUuNjc5Njg3NSAyOTkuOTg0Mzc1IDI2OC42MDU0Njg3NVEyOTguODM1OTM3NSAyNzEuNTMxMjUgMjk4LjgzNTkzNzUgMjc1LjE5NTMxMjVRMjk4LjgzNTkzNzUgMjc2LjAxNTYyNSAyOTguOTE3OTY4NzUgMjc3LjA1NDY4NzVRMjk5LjAgMjc4LjA5Mzc1IDI5OS4xOTE0MDYyNSAyNzkuMTYwMTU2MjVRMjk5LjM4MjgxMjUgMjgwLjIyNjU2MjUgMjk5LjY1NjI1IDI4MS4yMTA5Mzc1UTI5OS45Mjk2ODc1IDI4Mi4xOTUzMTI1IDMwMC4zNjcxODc1IDI4Mi45NjA5Mzc1Wk0zNjAuNTIzNDM3NSAzMDUuMEgzNDUuNTkzNzVWMjQ2LjQyOTY4NzVIMzQ5LjIwMzEyNUwzNTQuMTI1IDI1My4zNzVRMzU3LjczNDM3NSAyNTAuMDkzNzUgMzYyLjMyODEyNSAyNDguMzE2NDA2MjVRMzY2LjkyMTg3NSAyNDYuNTM5MDYyNSAzNzEuODQzNzUgMjQ2LjUzOTA2MjVIMzg1LjAyMzQzNzVWMjYxLjQxNDA2MjVIMzcxLjg0Mzc1UTM2OS40OTIxODc1IDI2MS40MTQwNjI1IDM2Ny40MTQwNjI1IDI2Mi4yODkwNjI1UTM2NS4zMzU5Mzc1IDI2My4xNjQwNjI1IDM2My44MDQ2ODc1IDI2NC42OTUzMTI1UTM2Mi4yNzM0Mzc1IDI2Ni4yMjY1NjI1IDM2MS4zOTg0Mzc1IDI2OC4zMDQ2ODc1UTM2MC41MjM0Mzc1IDI3MC4zODI4MTI1IDM2MC41MjM0Mzc1IDI3Mi43MzQzNzVaTTQxMC45NDUzMTI1IDMwNS4wSDM5Ni4wMTU2MjVWMjYxLjMwNDY4NzVIMzg4Ljc0MjE4NzVWMjQ2LjQyOTY4NzVIMzk2LjAxNTYyNVYyNDMuNjQwNjI1UTM5Ni4wMTU2MjUgMjM4LjIyNjU2MjUgMzk4LjA2NjQwNjI1IDIzMy40Njg3NVE0MDAuMTE3MTg3NSAyMjguNzEwOTM3NSA0MDMuNjk5MjE4NzUgMjI1LjE4MzU5Mzc1UTQwNy4yODEyNSAyMjEuNjU2MjUgNDEyLjAzOTA2MjUgMjE5LjYwNTQ2ODc1UTQxNi43OTY4NzUgMjE3LjU1NDY4NzUgNDIyLjIxMDkzNzUgMjE3LjU1NDY4NzVINDMzLjQyMTg3NVYyMzIuNDI5Njg3NUg0MjIuMjEwOTM3NVE0MTkuODA0Njg3NSAyMzIuNDI5Njg3NSA0MTcuNzUzOTA2MjUgMjMzLjI3NzM0Mzc1UTQxNS43MDMxMjUgMjM0LjEyNSA0MTQuMTk5MjE4NzUgMjM1LjYyODkwNjI1UTQxMi42OTUzMTI1IDIzNy4xMzI4MTI1IDQxMS44MjAzMTI1IDIzOS4xODM1OTM3NVE0MTAuOTQ1MzEyNSAyNDEuMjM0Mzc1IDQxMC45NDUzMTI1IDI0My42NDA2MjVWMjQ2LjQyOTY4NzVINDI5LjI2NTYyNVYyNjEuMzA0Njg3NUg0MTAuOTQ1MzEyNVpNNDUzLjkyOTY4NzUgMjMwLjUxNTYyNVE0NTMuOTI5Njg3NSAyMzIuNTkzNzUgNDUzLjEzNjcxODc1IDIzNC4zOTg0Mzc1UTQ1Mi4zNDM3NSAyMzYuMjAzMTI1IDQ1MC45NzY1NjI1IDIzNy41NDI5Njg3NVE0NDkuNjA5Mzc1IDIzOC44ODI4MTI1IDQ0Ny43NzczNDM3NSAyMzkuNjc1NzgxMjVRNDQ1Ljk0NTMxMjUgMjQwLjQ2ODc1IDQ0My44NjcxODc1IDI0MC40Njg3NVE0NDEuNzg5MDYyNSAyNDAuNDY4NzUgNDM5Ljk1NzAzMTI1IDIzOS42NzU3ODEyNVE0MzguMTI1IDIzOC44ODI4MTI1IDQzNi43ODUxNTYyNSAyMzcuNTQyOTY4NzVRNDM1LjQ0NTMxMjUgMjM2LjIwMzEyNSA0MzQuNjUyMzQzNzUgMjM0LjM5ODQzNzVRNDMzLjg1OTM3NSAyMzIuNTkzNzUgNDMzLjg1OTM3NSAyMzAuNTE1NjI1UTQzMy44NTkzNzUgMjI4LjQ5MjE4NzUgNDM0LjY1MjM0Mzc1IDIyNi42NjAxNTYyNVE0MzUuNDQ1MzEyNSAyMjQuODI4MTI1IDQzNi43ODUxNTYyNSAyMjMuNDg4MjgxMjVRNDM4LjEyNSAyMjIuMTQ4NDM3NSA0MzkuOTU3MDMxMjUgMjIxLjM1NTQ2ODc1UTQ0MS43ODkwNjI1IDIyMC41NjI1IDQ0My44NjcxODc1IDIyMC41NjI1UTQ0NS45NDUzMTI1IDIyMC41NjI1IDQ0Ny43NzczNDM3NSAyMjEuMzU1NDY4NzVRNDQ5LjYwOTM3NSAyMjIuMTQ4NDM3NSA0NTAuOTc2NTYyNSAyMjMuNDg4MjgxMjVRNDUyLjM0Mzc1IDIyNC44MjgxMjUgNDUzLjEzNjcxODc1IDIyNi42NjAxNTYyNVE0NTMuOTI5Njg3NSAyMjguNDkyMTg3NSA0NTMuOTI5Njg3NSAyMzAuNTE1NjI1Wk00NTEuMzU5Mzc1IDMwNS4wSDQzNi4zMjAzMTI1VjI0Ni40Mjk2ODc1SDQ1MS4zNTkzNzVaTTQ3Ny42NjQwNjI1IDMwNS4wSDQ2Mi43MzQzNzVWMjQ2LjQyOTY4NzVINDY2LjM0Mzc1TDQ3MS4yNjU2MjUgMjUyLjExNzE4NzVRNDc0Ljg3NSAyNDguODM1OTM3NSA0NzkuNDQxNDA2MjUgMjQ3LjA1ODU5Mzc1UTQ4NC4wMDc4MTI1IDI0NS4yODEyNSA0ODguOTg0Mzc1IDI0NS4yODEyNVE0OTQuMzQzNzUgMjQ1LjI4MTI1IDQ5OS4xMDE1NjI1IDI0Ny4zMzIwMzEyNVE1MDMuODU5Mzc1IDI0OS4zODI4MTI1IDUwNy40MTQwNjI1IDI1Mi45NjQ4NDM3NVE1MTAuOTY4NzUgMjU2LjU0Njg3NSA1MTMuMDE5NTMxMjUgMjYxLjMzMjAzMTI1UTUxNS4wNzAzMTI1IDI2Ni4xMTcxODc1IDUxNS4wNzAzMTI1IDI3MS41MzEyNVYzMDUuMEg1MDAuMTQwNjI1VjI3MS41MzEyNVE1MDAuMTQwNjI1IDI2OS4yMzQzNzUgNDk5LjI2NTYyNSAyNjcuMTgzNTkzNzVRNDk4LjM5MDYyNSAyNjUuMTMyODEyNSA0OTYuODU5Mzc1IDI2My42MDE1NjI1UTQ5NS4zMjgxMjUgMjYyLjA3MDMxMjUgNDkzLjMwNDY4NzUgMjYxLjE5NTMxMjVRNDkxLjI4MTI1IDI2MC4zMjAzMTI1IDQ4OC45ODQzNzUgMjYwLjMyMDMxMjVRNDg2LjYzMjgxMjUgMjYwLjMyMDMxMjUgNDg0LjU1NDY4NzUgMjYxLjE5NTMxMjVRNDgyLjQ3NjU2MjUgMjYyLjA3MDMxMjUgNDgwLjk0NTMxMjUgMjYzLjYwMTU2MjVRNDc5LjQxNDA2MjUgMjY1LjEzMjgxMjUgNDc4LjUzOTA2MjUgMjY3LjE4MzU5Mzc1UTQ3Ny42NjQwNjI1IDI2OS4yMzQzNzUgNDc3LjY2NDA2MjUgMjcxLjUzMTI1Wk01NjcuMzUxNTYyNSAyNzUuMTk1MzEyNVE1NjcuMzUxNTYyNSAyNzIuMTMyODEyNSA1NjYuMTc1NzgxMjUgMjY5LjI2MTcxODc1UTU2NS4wIDI2Ni4zOTA2MjUgNTYyLjk3NjU2MjUgMjY0LjE3NTc4MTI1UTU2MC45NTMxMjUgMjYxLjk2MDkzNzUgNTU4LjI0NjA5Mzc1IDI2MC42MjEwOTM3NVE1NTUuNTM5MDYyNSAyNTkuMjgxMjUgNTUyLjQ3NjU2MjUgMjU5LjI4MTI1UTU0OS40MTQwNjI1IDI1OS4yODEyNSA1NDYuNzA3MDMxMjUgMjYwLjMyMDMxMjVRNTQ0LjAgMjYxLjM1OTM3NSA1NDIuMDAzOTA2MjUgMjYzLjM4MjgxMjVRNTQwLjAwNzgxMjUgMjY1LjQwNjI1IDUzOC44NTkzNzUgMjY4LjM4NjcxODc1UTUzNy43MTA5Mzc1IDI3MS4zNjcxODc1IDUzNy43MTA5Mzc1IDI3NS4xOTUzMTI1UTUzNy43MTA5Mzc1IDI3OC44NTkzNzUgNTM4Ljg1OTM3NSAyODEuNzg1MTU2MjVRNTQwLjAwNzgxMjUgMjg0LjcxMDkzNzUgNTQyLjAwMzkwNjI1IDI4Ni43ODkwNjI1UTU0NC4wIDI4OC44NjcxODc1IDU0Ni43MDcwMzEyNSAyODkuOTg4MjgxMjVRNTQ5LjQxNDA2MjUgMjkxLjEwOTM3NSA1NTIuNDc2NTYyNSAyOTEuMTA5Mzc1UTU1NS41MzkwNjI1IDI5MS4xMDkzNzUgNTU4LjI0NjA5Mzc1IDI4OS43Njk1MzEyNVE1NjAuOTUzMTI1IDI4OC40Mjk2ODc1IDU2Mi45NzY1NjI1IDI4Ni4yMTQ4NDM3NVE1NjUuMCAyODQuMCA1NjYuMTc1NzgxMjUgMjgxLjEyODkwNjI1UTU2Ny4zNTE1NjI1IDI3OC4yNTc4MTI1IDU2Ny4zNTE1NjI1IDI3NS4xOTUzMTI1Wk01ODIuMzkwNjI1IDI5Ny42MTcxODc1UTU4Mi4zOTA2MjUgMzAzLjc5Njg3NSA1ODAuMDM5MDYyNSAzMDkuMjEwOTM3NVE1NzcuNjg3NSAzMTQuNjI1IDU3My42MTMyODEyNSAzMTguNjcxODc1UTU2OS41MzkwNjI1IDMyMi43MTg3NSA1NjQuMDk3NjU2MjUgMzI1LjA3MDMxMjVRNTU4LjY1NjI1IDMyNy40MjE4NzUgNTUyLjQ3NjU2MjUgMzI3LjQyMTg3NUw1NDQuOTg0Mzc1IDMyNy4zMTI1VjMxMi4zODI4MTI1TDU1Mi4zNjcxODc1IDMxMi40OTIxODc1UTU1NS44NjcxODc1IDMxMi40OTIxODc1IDU1OC4zMjgxMjUgMzExLjU4OTg0Mzc1UTU2MC43ODkwNjI1IDMxMC42ODc1IDU2Mi40ODQzNzUgMzA5LjEyODkwNjI1UTU2NC4xNzk2ODc1IDMwNy41NzAzMTI1IDU2NS4xOTE0MDYyNSAzMDUuNTQ2ODc1UTU2Ni4yMDMxMjUgMzAzLjUyMzQzNzUgNTY2LjgwNDY4NzUgMzAxLjI4MTI1UTU2NS45Mjk2ODc1IDMwMi43MDMxMjUgNTY0LjI4OTA2MjUgMzAzLjYwNTQ2ODc1UTU2Mi42NDg0Mzc1IDMwNC41MDc4MTI1IDU2MC42NTIzNDM3NSAzMDUuMDgyMDMxMjVRNTU4LjY1NjI1IDMwNS42NTYyNSA1NTYuNDk2MDkzNzUgMzA1Ljg3NVE1NTQuMzM1OTM3NSAzMDYuMDkzNzUgNTUyLjQ3NjU2MjUgMzA2LjA5Mzc1UTU0Ni4yOTY4NzUgMzA2LjA5Mzc1IDU0MC44NTU0Njg3NSAzMDMuOTYwOTM3NVE1MzUuNDE0MDYyNSAzMDEuODI4MTI1IDUzMS4zMzk4NDM3NSAyOTcuODYzMjgxMjVRNTI3LjI2NTYyNSAyOTMuODk4NDM3NSA1MjQuOTE0MDYyNSAyODguMTU2MjVRNTIyLjU2MjUgMjgyLjQxNDA2MjUgNTIyLjU2MjUgMjc1LjE5NTMxMjVRNTIyLjU2MjUgMjY4LjU3ODEyNSA1MjQuOTE0MDYyNSAyNjIuODkwNjI1UTUyNy4yNjU2MjUgMjU3LjIwMzEyNSA1MzEuMzM5ODQzNzUgMjUzLjA0Njg3NVE1MzUuNDE0MDYyNSAyNDguODkwNjI1IDU0MC44NTU0Njg3NSAyNDYuNTM5MDYyNVE1NDYuMjk2ODc1IDI0NC4xODc1IDU1Mi40NzY1NjI1IDI0NC4xODc1UTU1NS4zMjAzMTI1IDI0NC4xODc1IDU1OC4xMDkzNzUgMjQ0Ljg5ODQzNzVRNTYwLjg5ODQzNzUgMjQ1LjYwOTM3NSA1NjMuNTIzNDM3NSAyNDYuODY3MTg3NVE1NjYuMTQ4NDM3NSAyNDguMTI1IDU2OC41MjczNDM3NSAyNDkuODIwMzEyNVE1NzAuOTA2MjUgMjUxLjUxNTYyNSA1NzIuOTg0Mzc1IDI1My40ODQzNzVMNTc4Ljc4MTI1IDI0Ni41MzkwNjI1SDU4Mi4zOTA2MjVaTTYxNy4wNjI1IDI5MC42NzE4NzVRNjE3LjkzNzUgMjkwLjk0NTMxMjUgNjE4LjgxMjUgMjkxLjAyNzM0Mzc1UTYxOS42ODc1IDI5MS4xMDkzNzUgNjIwLjU2MjUgMjkxLjEwOTM3NVE2MjIuNzUgMjkxLjEwOTM3NSA2MjQuNzczNDM3NSAyOTAuNTA3ODEyNVE2MjYuNzk2ODc1IDI4OS45MDYyNSA2MjguNTc0MjE4NzUgMjg4Ljc4NTE1NjI1UTYzMC4zNTE1NjI1IDI4Ny42NjQwNjI1IDYzMS43NDYwOTM3NSAyODYuMDUwNzgxMjVRNjMzLjE0MDYyNSAyODQuNDM3NSA2MzQuMDE1NjI1IDI4Mi40Njg3NUw2NDQuOTUzMTI1IDI5My40NjA5Mzc1UTY0Mi44NzUgMjk2LjQxNDA2MjUgNjQwLjE2Nzk2ODc1IDI5OC43NjU2MjVRNjM3LjQ2MDkzNzUgMzAxLjExNzE4NzUgNjM0LjMxNjQwNjI1IDMwMi43NTc4MTI1UTYzMS4xNzE4NzUgMzA0LjM5ODQzNzUgNjI3LjY5OTIxODc1IDMwNS4yNDYwOTM3NVE2MjQuMjI2NTYyNSAzMDYuMDkzNzUgNjIwLjU2MjUgMzA2LjA5Mzc1UTYxNC4zODI4MTI1IDMwNi4wOTM3NSA2MDguOTQxNDA2MjUgMzAzLjc5Njg3NVE2MDMuNSAzMDEuNSA1OTkuNDI1NzgxMjUgMjk3LjM5ODQzNzVRNTk1LjM1MTU2MjUgMjkzLjI5Njg3NSA1OTMuMCAyODcuNjM2NzE4NzVRNTkwLjY0ODQzNzUgMjgxLjk3NjU2MjUgNTkwLjY0ODQzNzUgMjc1LjE5NTMxMjVRNTkwLjY0ODQzNzUgMjY4LjI1IDU5My4wIDI2Mi41MDc4MTI1UTU5NS4zNTE1NjI1IDI1Ni43NjU2MjUgNTk5LjQyNTc4MTI1IDI1Mi43MTg3NVE2MDMuNSAyNDguNjcxODc1IDYwOC45NDE0MDYyNSAyNDYuNDI5Njg3NVE2MTQuMzgyODEyNSAyNDQuMTg3NSA2MjAuNTYyNSAyNDQuMTg3NVE2MjQuMjI2NTYyNSAyNDQuMTg3NSA2MjcuNzI2NTYyNSAyNDUuMDYyNVE2MzEuMjI2NTYyNSAyNDUuOTM3NSA2MzQuMzcxMDkzNzUgMjQ3LjU3ODEyNVE2MzcuNTE1NjI1IDI0OS4yMTg3NSA2NDAuMjUgMjUxLjU5NzY1NjI1UTY0Mi45ODQzNzUgMjUzLjk3NjU2MjUgNjQ1LjA2MjUgMjU2LjkyOTY4NzVaTTYyNC43MTg3NSAyNTkuODgyODEyNVE2MjMuNjc5Njg3NSAyNTkuNSA2MjIuNjY3OTY4NzUgMjU5LjM5MDYyNVE2MjEuNjU2MjUgMjU5LjI4MTI1IDYyMC41NjI1IDI1OS4yODEyNVE2MTcuNSAyNTkuMjgxMjUgNjE0Ljc5Mjk2ODc1IDI2MC40MDIzNDM3NVE2MTIuMDg1OTM3NSAyNjEuNTIzNDM3NSA2MTAuMDg5ODQzNzUgMjYzLjYwMTU2MjVRNjA4LjA5Mzc1IDI2NS42Nzk2ODc1IDYwNi45NDUzMTI1IDI2OC42MDU0Njg3NVE2MDUuNzk2ODc1IDI3MS41MzEyNSA2MDUuNzk2ODc1IDI3NS4xOTUzMTI1UTYwNS43OTY4NzUgMjc2LjAxNTYyNSA2MDUuODc4OTA2MjUgMjc3LjA1NDY4NzVRNjA1Ljk2MDkzNzUgMjc4LjA5Mzc1IDYwNi4xNTIzNDM3NSAyNzkuMTYwMTU2MjVRNjA2LjM0Mzc1IDI4MC4yMjY1NjI1IDYwNi42MTcxODc1IDI4MS4yMTA5Mzc1UTYwNi44OTA2MjUgMjgyLjE5NTMxMjUgNjA3LjMyODEyNSAyODIuOTYwOTM3NVpNNjY3LjQ4NDM3NSAzMDUuMEg2NTIuNTU0Njg3NVYyNDYuNDI5Njg3NUg2NTYuMTY0MDYyNUw2NjEuMDg1OTM3NSAyNTMuMzc1UTY2NC42OTUzMTI1IDI1MC4wOTM3NSA2NjkuMjg5MDYyNSAyNDguMzE2NDA2MjVRNjczLjg4MjgxMjUgMjQ2LjUzOTA2MjUgNjc4LjgwNDY4NzUgMjQ2LjUzOTA2MjVINjkxLjk4NDM3NVYyNjEuNDE0MDYyNUg2NzguODA0Njg3NVE2NzYuNDUzMTI1IDI2MS40MTQwNjI1IDY3NC4zNzUgMjYyLjI4OTA2MjVRNjcyLjI5Njg3NSAyNjMuMTY0MDYyNSA2NzAuNzY1NjI1IDI2NC42OTUzMTI1UTY2OS4yMzQzNzUgMjY2LjIyNjU2MjUgNjY4LjM1OTM3NSAyNjguMzA0Njg3NVE2NjcuNDg0Mzc1IDI3MC4zODI4MTI1IDY2Ny40ODQzNzUgMjcyLjczNDM3NVoiLz48cGF0aCBmaWxsPSIjOWE5YTlhIiBkPSJNMjI3LjM3MjA3MDMxMjUgMzY4LjBIMjM2LjgyNTE5NTMxMjVWMzY2LjE5NTMxMjVIMjI5LjQxMzA4NTkzNzVWMzUxLjk5NDE0MDYyNUgyMjcuMzcyMDcwMzEyNVpNMjQ2LjgxMTUyMzQzNzUgMzY4LjBIMjU2LjY2MjEwOTM3NVYzNjYuMTk1MzEyNUgyNDguODUyNTM5MDYyNVYzNjAuODI0MjE4NzVIMjU2LjAzOTA2MjVWMzU5LjAxOTUzMTI1SDI0OC44NTI1MzkwNjI1VjM1My43OTg4MjgxMjVIMjU2LjU2NTQyOTY4NzVWMzUxLjk5NDE0MDYyNUgyNDYuODExNTIzNDM3NVpNMjY1LjY2MDE1NjI1IDM2OC4wSDI2Ny44MzAwNzgxMjVMMjY5LjM3Njk1MzEyNSAzNjMuNTMxMjVIMjc1Ljk3MjY1NjI1TDI3Ny41NzMyNDIxODc1IDM2OC4wSDI3OS43MjE2Nzk2ODc1TDI3My44MzQ5NjA5Mzc1IDM1MS45OTQxNDA2MjVIMjcxLjQ3MTY3OTY4NzVaTTI3MC4wIDM2MS43NDgwNDY4NzUgMjcxLjEyNzkyOTY4NzUgMzU4LjUwMzkwNjI1QzI3MS40NzE2Nzk2ODc1IDM1Ny41MTU2MjUgMjcxLjk2NTgyMDMxMjUgMzU1Ljk5MDIzNDM3NSAyNzIuNjQyNTc4MTI1IDM1My42MjY5NTMxMjVDMjczLjMxOTMzNTkzNzUgMzU1Ljk0NzI2NTYyNSAyNzMuNzkxOTkyMTg3NSAzNTcuNDI5Njg3NSAyNzQuMTc4NzEwOTM3NSAzNTguNTAzOTA2MjVMMjc1LjMzODg2NzE4NzUgMzYxLjc0ODA0Njg3NVpNMjg5LjIxMzg2NzE4NzUgMzY4LjBIMjkxLjI1NDg4MjgxMjVWMzYxLjc5MTAxNTYyNUgyOTQuNzAzMTI1QzI5NC44MzIwMzEyNSAzNjEuNzkxMDE1NjI1IDI5NC45NTAxOTUzMTI1IDM2MS43OTEwMTU2MjUgMjk1LjA3OTEwMTU2MjUgMzYxLjc4MDI3MzQzNzVMMjk4LjQwOTE3OTY4NzUgMzY4LjBIMzAwLjc3MjQ2MDkzNzVMMjk3LjE4NDU3MDMxMjUgMzYxLjQxNTAzOTA2MjVDMjk5LjIwNDEwMTU2MjUgMzYwLjcwNjA1NDY4NzUgMzAwLjE0OTQxNDA2MjUgMzU5LjA2MjUgMzAwLjE0OTQxNDA2MjUgMzU2LjkzNTU0Njg3NUMzMDAuMTQ5NDE0MDYyNSAzNTQuMDc4MTI1IDI5OC40MzA2NjQwNjI1IDM1MS45OTQxNDA2MjUgMjk0LjY5MjM4MjgxMjUgMzUxLjk5NDE0MDYyNUgyODkuMjEzODY3MTg3NVpNMjkxLjI1NDg4MjgxMjUgMzU5Ljk3NTU4NTkzNzVWMzUzLjc4ODA4NTkzNzVIMjk0LjU4NDk2MDkzNzVDMjk3LjEzMDg1OTM3NSAzNTMuNzg4MDg1OTM3NSAyOTguMTE5MTQwNjI1IDM1NS4wMzQxNzk2ODc1IDI5OC4xMTkxNDA2MjUgMzU2LjkzNTU0Njg3NUMyOTguMTE5MTQwNjI1IDM1OC44MTU0Mjk2ODc1IDI5Ny4xMzA4NTkzNzUgMzU5Ljk3NTU4NTkzNzUgMjk0LjYwNjQ0NTMxMjUgMzU5Ljk3NTU4NTkzNzVaTTMxMC4zNzIwNzAzMTI1IDM2OC4wSDMxMi40MjM4MjgxMjVWMzU4Ljg2OTE0MDYyNUMzMTIuNDIzODI4MTI1IDM1OC4wOTU3MDMxMjUgMzEyLjM0ODYzMjgxMjUgMzU2LjQ5NTExNzE4NzUgMzEyLjI2MjY5NTMxMjUgMzU0LjQ0MzM1OTM3NUMzMTMuNTA4Nzg5MDYyNSAzNTYuNjY2OTkyMTg3NSAzMTQuMTIxMDkzNzUgMzU3Ljc0MTIxMDkzNzUgMzE0Ljg1MTU2MjUgMzU4Ljg5MDYyNUwzMjAuNjUyMzQzNzUgMzY4LjBIMzIzLjA4MDA3ODEyNVYzNTEuOTk0MTQwNjI1SDMyMS4wMzkwNjI1VjM2MS44MTI1QzMyMS4wMzkwNjI1IDM2Mi42NzE4NzUgMzIxLjA0OTgwNDY4NzUgMzY0LjAzNjEzMjgxMjUgMzIxLjE3ODcxMDkzNzUgMzY1LjU4MzAwNzgxMjVDMzIwLjQ0ODI0MjE4NzUgMzY0LjEzMjgxMjUgMzE5LjcxNzc3MzQzNzUgMzYyLjkwODIwMzEyNSAzMTkuMjg4MDg1OTM3NSAzNjIuMjMxNDQ1MzEyNUwzMTIuNzc4MzIwMzEyNSAzNTEuOTk0MTQwNjI1SDMxMC4zNzIwNzAzMTI1Wk0zNDguMzcwMTE3MTg3NSAzNjEuODQ0NzI2NTYyNUMzNDkuMTc1NzgxMjUgMzYxLjg0NDcyNjU2MjUgMzQ5LjgyMDMxMjUgMzYxLjIwMDE5NTMxMjUgMzQ5LjgyMDMxMjUgMzYwLjM5NDUzMTI1QzM0OS44MjAzMTI1IDM1OS41ODg4NjcxODc1IDM0OS4xNzU3ODEyNSAzNTguOTQ0MzM1OTM3NSAzNDguMzcwMTE3MTg3NSAzNTguOTQ0MzM1OTM3NUMzNDcuNTY0NDUzMTI1IDM1OC45NDQzMzU5Mzc1IDM0Ni45MTk5MjE4NzUgMzU5LjU4ODg2NzE4NzUgMzQ2LjkxOTkyMTg3NSAzNjAuMzk0NTMxMjVDMzQ2LjkxOTkyMTg3NSAzNjEuMjAwMTk1MzEyNSAzNDcuNTY0NDUzMTI1IDM2MS44NDQ3MjY1NjI1IDM0OC4zNzAxMTcxODc1IDM2MS44NDQ3MjY1NjI1Wk0zNzMuNjYwMTU2MjUgMzY4LjBIMzc1LjcwMTE3MTg3NVYzNjIuMjA5OTYwOTM3NUgzNzkuMTQ5NDE0MDYyNUMzODIuODc2OTUzMTI1IDM2Mi4yMDk5NjA5Mzc1IDM4NC41OTU3MDMxMjUgMzU5Ljk0MzM1OTM3NSAzODQuNTk1NzAzMTI1IDM1Ny4wODU5Mzc1QzM4NC41OTU3MDMxMjUgMzU0LjIzOTI1NzgxMjUgMzgyLjg3Njk1MzEyNSAzNTEuOTk0MTQwNjI1IDM3OS4xMzg2NzE4NzUgMzUxLjk5NDE0MDYyNUgzNzMuNjYwMTU2MjVaTTM3NS43MDExNzE4NzUgMzYwLjQxNjAxNTYyNVYzNTMuNzg4MDg1OTM3NUgzNzkuMDMxMjVDMzgxLjU4Nzg5MDYyNSAzNTMuNzg4MDg1OTM3NSAzODIuNTY1NDI5Njg3NSAzNTUuMTk1MzEyNSAzODIuNTY1NDI5Njg3NSAzNTcuMDg1OTM3NUMzODIuNTY1NDI5Njg3NSAzNTguOTg3MzA0Njg3NSAzODEuNTg3ODkwNjI1IDM2MC40MTYwMTU2MjUgMzc5LjA1MjczNDM3NSAzNjAuNDE2MDE1NjI1Wk0zOTQuNzEwOTM3NSAzNjguMEg0MDQuMTY0MDYyNVYzNjYuMTk1MzEyNUgzOTYuNzUxOTUzMTI1VjM1MS45OTQxNDA2MjVIMzk0LjcxMDkzNzVaTTQxMi43NzUzOTA2MjUgMzY4LjBINDE0Ljk0NTMxMjVMNDE2LjQ5MjE4NzUgMzYzLjUzMTI1SDQyMy4wODc4OTA2MjVMNDI0LjY4ODQ3NjU2MjUgMzY4LjBINDI2LjgzNjkxNDA2MjVMNDIwLjk1MDE5NTMxMjUgMzUxLjk5NDE0MDYyNUg0MTguNTg2OTE0MDYyNVpNNDE3LjExNTIzNDM3NSAzNjEuNzQ4MDQ2ODc1IDQxOC4yNDMxNjQwNjI1IDM1OC41MDM5MDYyNUM0MTguNTg2OTE0MDYyNSAzNTcuNTE1NjI1IDQxOS4wODEwNTQ2ODc1IDM1NS45OTAyMzQzNzUgNDE5Ljc1NzgxMjUgMzUzLjYyNjk1MzEyNUM0MjAuNDM0NTcwMzEyNSAzNTUuOTQ3MjY1NjI1IDQyMC45MDcyMjY1NjI1IDM1Ny40Mjk2ODc1IDQyMS4yOTM5NDUzMTI1IDM1OC41MDM5MDYyNUw0MjIuNDU0MTAxNTYyNSAzNjEuNzQ4MDQ2ODc1Wk00NDAuODQwODIwMzEyNSAzNjguMEg0NDIuODgxODM1OTM3NVYzNjEuNDQ3MjY1NjI1TDQ0OC43Njg1NTQ2ODc1IDM1MS45OTQxNDA2MjVINDQ2LjQxNjAxNTYyNUw0NDMuMjU3ODEyNSAzNTcuMTYxMTMyODEyNUM0NDIuNzQyMTg3NSAzNTguMDA5NzY1NjI1IDQ0Mi4zMTI1IDM1OC43NDAyMzQzNzUgNDQxLjg4MjgxMjUgMzU5Ljc3MTQ4NDM3NUM0NDEuNDUzMTI1IDM1OC43NzI0NjA5Mzc1IDQ0MS4wMjM0Mzc1IDM1OC4wNDE5OTIxODc1IDQ0MC40ODYzMjgxMjUgMzU3LjE2MTEzMjgxMjVMNDM3LjMxNzM4MjgxMjUgMzUxLjk5NDE0MDYyNUg0MzQuOTU0MTAxNTYyNUw0NDAuODQwODIwMzEyNSAzNjEuNDQ3MjY1NjI1Wk00NzIuNjgzNTkzNzUgMzYxLjg0NDcyNjU2MjVDNDczLjQ4OTI1NzgxMjUgMzYxLjg0NDcyNjU2MjUgNDc0LjEzMzc4OTA2MjUgMzYxLjIwMDE5NTMxMjUgNDc0LjEzMzc4OTA2MjUgMzYwLjM5NDUzMTI1QzQ3NC4xMzM3ODkwNjI1IDM1OS41ODg4NjcxODc1IDQ3My40ODkyNTc4MTI1IDM1OC45NDQzMzU5Mzc1IDQ3Mi42ODM1OTM3NSAzNTguOTQ0MzM1OTM3NUM0NzEuODc3OTI5Njg3NSAzNTguOTQ0MzM1OTM3NSA0NzEuMjMzMzk4NDM3NSAzNTkuNTg4ODY3MTg3NSA0NzEuMjMzMzk4NDM3NSAzNjAuMzk0NTMxMjVDNDcxLjIzMzM5ODQzNzUgMzYxLjIwMDE5NTMxMjUgNDcxLjg3NzkyOTY4NzUgMzYxLjg0NDcyNjU2MjUgNDcyLjY4MzU5Mzc1IDM2MS44NDQ3MjY1NjI1Wk00OTYuNTk4NjMyODEyNSAzNjguMEg0OTguNzY4NTU0Njg3NUw1MDAuMzE1NDI5Njg3NSAzNjMuNTMxMjVINTA2LjkxMTEzMjgxMjVMNTA4LjUxMTcxODc1IDM2OC4wSDUxMC42NjAxNTYyNUw1MDQuNzczNDM3NSAzNTEuOTk0MTQwNjI1SDUwMi40MTAxNTYyNVpNNTAwLjkzODQ3NjU2MjUgMzYxLjc0ODA0Njg3NSA1MDIuMDY2NDA2MjUgMzU4LjUwMzkwNjI1QzUwMi40MTAxNTYyNSAzNTcuNTE1NjI1IDUwMi45MDQyOTY4NzUgMzU1Ljk5MDIzNDM3NSA1MDMuNTgxMDU0Njg3NSAzNTMuNjI2OTUzMTI1QzUwNC4yNTc4MTI1IDM1NS45NDcyNjU2MjUgNTA0LjczMDQ2ODc1IDM1Ny40Mjk2ODc1IDUwNS4xMTcxODc1IDM1OC41MDM5MDYyNUw1MDYuMjc3MzQzNzUgMzYxLjc0ODA0Njg3NVpNNTIwLjE1MjM0Mzc1IDM2OC4wSDUyOS42MDU0Njg3NVYzNjYuMTk1MzEyNUg1MjIuMTkzMzU5Mzc1VjM1MS45OTQxNDA2MjVINTIwLjE1MjM0Mzc1Wk01NDIuNTc4MTI1IDM2OC4wSDU0NC45NjI4OTA2MjVMNTQ3LjcwMjE0ODQzNzUgMzU3Ljg1OTM3NUM1NDguMDEzNjcxODc1IDM1Ni42OTkyMTg3NSA1NDguMjUgMzU1LjYxNDI1NzgxMjUgNTQ4LjQ4NjMyODEyNSAzNTQuMzAzNzEwOTM3NUM1NDguNzMzMzk4NDM3NSAzNTUuNzEwOTM3NSA1NDguOTkxMjEwOTM3NSAzNTYuODM4ODY3MTg3NSA1NDkuMjcwNTA3ODEyNSAzNTcuODU5Mzc1TDU1Mi4wMjA1MDc4MTI1IDM2OC4wSDU1NC4zOTQ1MzEyNUw1NTguNzc3MzQzNzUgMzUxLjk5NDE0MDYyNUg1NTYuNjcxODc1TDU1NC4xNDc0NjA5Mzc1IDM2MS44MTI1QzU1My44MDM3MTA5Mzc1IDM2My4xNjYwMTU2MjUgNTUzLjQ4MTQ0NTMxMjUgMzY0LjU1MTc1NzgxMjUgNTUzLjIwMjE0ODQzNzUgMzY2LjAzNDE3OTY4NzVDNTUyLjkwMTM2NzE4NzUgMzY0LjU1MTc1NzgxMjUgNTUyLjU3OTEwMTU2MjUgMzYzLjE2NjAxNTYyNSA1NTIuMjI0NjA5Mzc1IDM2MS44MTI1TDU0OS42NTcyMjY1NjI1IDM1MS45OTQxNDA2MjVINTQ3LjMzNjkxNDA2MjVMNTQ0Ljc0ODA0Njg3NSAzNjEuODEyNUM1NDQuMzgyODEyNSAzNjMuMTg3NSA1NDQuMDcxMjg5MDYyNSAzNjQuNTk0NzI2NTYyNSA1NDMuNzgxMjUgMzY2LjA5ODYzMjgxMjVDNTQzLjQ5MTIxMDkzNzUgMzY0LjU5NDcyNjU2MjUgNTQzLjE3OTY4NzUgMzYzLjE4NzUgNTQyLjgzNTkzNzUgMzYxLjgxMjVMNTQwLjMwMDc4MTI1IDM1MS45OTQxNDA2MjVINTM4LjIxNjc5Njg3NVpNNTY2Ljg5NDUzMTI1IDM2OC4wSDU2OS4wNjQ0NTMxMjVMNTcwLjYxMTMyODEyNSAzNjMuNTMxMjVINTc3LjIwNzAzMTI1TDU3OC44MDc2MTcxODc1IDM2OC4wSDU4MC45NTYwNTQ2ODc1TDU3NS4wNjkzMzU5Mzc1IDM1MS45OTQxNDA2MjVINTcyLjcwNjA1NDY4NzVaTTU3MS4yMzQzNzUgMzYxLjc0ODA0Njg3NSA1NzIuMzYyMzA0Njg3NSAzNTguNTAzOTA2MjVDNTcyLjcwNjA1NDY4NzUgMzU3LjUxNTYyNSA1NzMuMjAwMTk1MzEyNSAzNTUuOTkwMjM0Mzc1IDU3My44NzY5NTMxMjUgMzUzLjYyNjk1MzEyNUM1NzQuNTUzNzEwOTM3NSAzNTUuOTQ3MjY1NjI1IDU3NS4wMjYzNjcxODc1IDM1Ny40Mjk2ODc1IDU3NS40MTMwODU5Mzc1IDM1OC41MDM5MDYyNUw1NzYuNTczMjQyMTg3NSAzNjEuNzQ4MDQ2ODc1Wk01OTQuOTU5OTYwOTM3NSAzNjguMEg1OTcuMDAwOTc2NTYyNVYzNjEuNDQ3MjY1NjI1TDYwMi44ODc2OTUzMTI1IDM1MS45OTQxNDA2MjVINjAwLjUzNTE1NjI1TDU5Ny4zNzY5NTMxMjUgMzU3LjE2MTEzMjgxMjVDNTk2Ljg2MTMyODEyNSAzNTguMDA5NzY1NjI1IDU5Ni40MzE2NDA2MjUgMzU4Ljc0MDIzNDM3NSA1OTYuMDAxOTUzMTI1IDM1OS43NzE0ODQzNzVDNTk1LjU3MjI2NTYyNSAzNTguNzcyNDYwOTM3NSA1OTUuMTQyNTc4MTI1IDM1OC4wNDE5OTIxODc1IDU5NC42MDU0Njg3NSAzNTcuMTYxMTMyODEyNUw1OTEuNDM2NTIzNDM3NSAzNTEuOTk0MTQwNjI1SDU4OS4wNzMyNDIxODc1TDU5NC45NTk5NjA5Mzc1IDM2MS40NDcyNjU2MjVaTTYxNy41MDM5MDYyNSAzNjguMjc5Mjk2ODc1QzYyMS4xOTkyMTg3NSAzNjguMjc5Mjk2ODc1IDYyMy4zMTU0Mjk2ODc1IDM2Ni4yNTk3NjU2MjUgNjIzLjMxNTQyOTY4NzUgMzYzLjYzODY3MTg3NUM2MjMuMzE1NDI5Njg3NSAzNjAuNjUyMzQzNzUgNjIwLjUwMDk3NjU2MjUgMzU5LjY4NTU0Njg3NSA2MTguNzgyMjI2NTYyNSAzNTkuMjEyODkwNjI1TDYxNy4xODE2NDA2MjUgMzU4Ljc3MjQ2MDkzNzVDNjE2LjAxMDc0MjE4NzUgMzU4LjQ1MDE5NTMxMjUgNjE0LjEzMDg1OTM3NSAzNTcuODU5Mzc1IDYxNC4xMzA4NTkzNzUgMzU2LjE4MzU5Mzc1QzYxNC4xMzA4NTkzNzUgMzU0LjY3OTY4NzUgNjE1LjUwNTg1OTM3NSAzNTMuNTgzOTg0Mzc1IDYxNy41NzkxMDE1NjI1IDM1My41ODM5ODQzNzVDNjE5LjQ4MDQ2ODc1IDM1My41ODM5ODQzNzUgNjIwLjkxOTkyMTg3NSAzNTQuNDc1NTg1OTM3NSA2MjEuMTAyNTM5MDYyNSAzNTYuMDMzMjAzMTI1SDYyMy4xMDA1ODU5Mzc1QzYyMy4wMDM5MDYyNSAzNTMuNjE2MjEwOTM3NSA2MjAuODAxNzU3ODEyNSAzNTEuNzc5Mjk2ODc1IDYxNy42NDM1NTQ2ODc1IDM1MS43NzkyOTY4NzVDNjE0LjU0OTgwNDY4NzUgMzUxLjc3OTI5Njg3NSA2MTIuMTQzNTU0Njg3NSAzNTMuNTczMjQyMTg3NSA2MTIuMTQzNTU0Njg3NSAzNTYuMjgwMjczNDM3NUM2MTIuMTQzNTU0Njg3NSAzNTguNDA3MjI2NTYyNSA2MTMuNjQ3NDYwOTM3NSAzNTkuNzI4NTE1NjI1IDYxNi4yMjU1ODU5Mzc1IDM2MC40NTg5ODQzNzVMNjE4LjE1OTE3OTY4NzUgMzYxLjAwNjgzNTkzNzVDNjE5Ljg2NzE4NzUgMzYxLjQ5MDIzNDM3NSA2MjEuMzI4MTI1IDM2Mi4wNTk1NzAzMTI1IDYyMS4zMjgxMjUgMzYzLjYwNjQ0NTMxMjVDNjIxLjMyODEyNSAzNjUuMzE0NDUzMTI1IDYxOS42NzM4MjgxMjUgMzY2LjQ1MzEyNSA2MTcuNTAzOTA2MjUgMzY2LjQ1MzEyNUM2MTUuNjI0MDIzNDM3NSAzNjYuNDUzMTI1IDYxMy45NDgyNDIxODc1IDM2NS42MjU5NzY1NjI1IDYxMy43ODcxMDkzNzUgMzYzLjgxMDU0Njg3NUg2MTEuNjkyMzgyODEyNUM2MTEuODc1IDM2Ni40OTYwOTM3NSA2MTQuMDM0MTc5Njg3NSAzNjguMjc5Mjk2ODc1IDYxNy41MDM5MDYyNSAzNjguMjc5Mjk2ODc1WiIvPjwvc3ZnPg==" alt="Everfinger, Learn · Play · Always">
   <h2>Comece hoje no seu nível.</h2>
   <div class="acts" style="justify-content:center"><a class="btn pri" href="#planos">Planos</a><a class="btn sec" href="https://calendar.app.google/wFCp58vA7gLWtfPu7" target="_blank" rel="noopener">Consultoria</a></div>
@@ -1033,5 +1169,22 @@ function loop(ms){requestAnimationFrame(loop);if(document.hidden)return;if(ms-la
 addEventListener('resize',size);if(document.readyState==='loading')addEventListener('DOMContentLoaded',mount);else mount();
 })();
 
-</script></body>
+</script><script id="fc-test-js">(function(){
+var tabs=[].slice.call(document.querySelectorAll('.fc-tab')),panes=[].slice.call(document.querySelectorAll('.fc-pane'));
+var cur=0,auto=true,t0=0,DUR=7000;
+function show(i){cur=i;tabs.forEach(function(b,k){b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i);b.querySelector('.bar').style.width='0'});panes.forEach(function(p,k){p.classList.toggle('on',k===i)});t0=performance.now()}
+tabs.forEach(function(b,k){b.addEventListener('click',function(){auto=false;show(k);var s=tabs[k];if(s.scrollIntoView&&innerWidth<900)s.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})})});
+if(tabs.length){show(0);
+  var tour=document.getElementById('tour'),vis=false;
+  if('IntersectionObserver' in window){new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis&&auto)t0=performance.now()-0;},{threshold:.35}).observe(tour)}else vis=true;
+  (function loop(now){if(auto&&vis){var f=Math.min(1,(now-t0)/DUR);tabs[cur].querySelector('.bar').style.width=(f*100)+'%';if(f>=1)show((cur+1)%tabs.length)}else if(auto){t0=now-(parseFloat(tabs[cur].querySelector('.bar').style.width)||0)/100*DUR}requestAnimationFrame(loop)})(performance.now());
+}
+document.querySelectorAll('.fc-shot').forEach(function(s){s.addEventListener('pointermove',function(e){var r=s.getBoundingClientRect();s.style.setProperty('--mx',(e.clientX-r.left)+'px');s.style.setProperty('--my',(e.clientY-r.top)+'px')})});
+var v=document.querySelector('.fc-vid');
+if(v)v.addEventListener('click',function(){if(v.querySelector('iframe'))return;var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+v.dataset.yt+'?autoplay=1&rel=0&modestbranding=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.title='Vídeo do professor';v.appendChild(f)});
+var rv=[].slice.call(document.querySelectorAll('.fc-rv'));
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});rv.forEach(function(n){io.observe(n)})}else rv.forEach(function(n){n.classList.add('in')});
+})();
+</script>
+</body>
 </html>
