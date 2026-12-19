@@ -5724,7 +5724,7 @@ window.EFPLUS={open:openHub,close:closeHub};
 function render(){stopTimer();checkMedals();hub.classList.remove('in');hub.querySelectorAll('.efsx-role button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.r==='prof')===isProf()));hub.querySelector('.efsx-role').hidden=!isAdm();
  const lv=myLv();hub.style.setProperty('--n',lv>=0?NVC[lv]:'#3ddc84');hub.querySelector('.efsx-tag').textContent='Seu espaço · '+TT[hubTab];hub.setAttribute('aria-label',TT[hubTab]);
  const B=hub.querySelector('.efsx-body');B.innerHTML='';B.scrollTop=0;B.className='efsx-body efv-'+hubTab;
- ({jornada:vJornada,desafios:vDesafios,professor:vProf,resumo:vResumo})[hubTab](B);if(hubTab!=='resumo')efName(B.querySelector('.efsx-fold'));paintNav();
+ ({jornada:vJornada,desafios:vDesafios,professor:vProf,resumo:vResumo})[hubTab](B);efName(B.querySelector('.efsx-fold'));paintNav();
  requestAnimationFrame(()=>requestAnimationFrame(()=>{hub.classList.add('in');B.querySelectorAll('.efj-arc').forEach(a=>a.style.strokeDashoffset=a.dataset.to)}))}
 /* nome Everfinger animado por trás (igual ao Início) */
 function efName(fd){if(!fd||fd.querySelector(':scope>.efname'))return;const src=document.querySelector('#v-inicio .efname');const n=src?src.cloneNode(true):Object.assign(document.createElement('div'),{className:'efname',innerHTML:'<span class="gh">Everfinger</span><span class="lit">Everfinger</span>'});
