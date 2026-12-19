@@ -553,6 +553,8 @@ html body .efh-lv>.sel{flex:1 1 auto!important;width:100%!important}
 /* v5.27 (Rafael 19/12, "botao de pratica bugado"): o Praticar fixo no rodape ficava preso no meio da pagina porque a animacao de entrada (fill both) e o backdrop-filter do .panel criavam um bloco de contencao para position:fixed */
 main.content .view:not([hidden])>*,.study:not([hidden]) .study-in,.efh-type{animation-fill-mode:backwards!important}
 main.content .view :is(.panel,.card,.rcard):has(.prrow,.rprow,#dpract,#epract){-webkit-backdrop-filter:none!important;backdrop-filter:none!important;filter:none!important;transform:none!important}
+/* v5.29 (Rafael 19/12, Dedilhado "aqui esta muito alto"): no Dedilhado o Praticar fica no rodape, centralizado acima do menu, como em Acordes/Pestanas/Escalas */
+html[data-vt=arpejo] #v-ritmos .rprow{position:fixed!important;left:var(--mainc,50%)!important;transform:translateX(-50%)!important;bottom:calc(var(--dockh,0px) + 14px + env(safe-area-inset-bottom,0px))!important;margin:0!important;width:auto!important;z-index:30}
 /* fundo animado atrás de tudo */
 #efbg{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;transition:opacity .6s}#efbg.off{opacity:0}
 html[data-ui=light] #efbg,#efbg.lt{filter:invert(1) hue-rotate(180deg)}
