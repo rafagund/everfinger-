@@ -998,9 +998,11 @@ if(document.readyState==='loading')addEventListener('DOMContentLoaded',()=>setTi
 const rest=n=>{const g=n.querySelector('.gh'),t=g&&g.firstChild;if(!t||!n.offsetParent&&getComputedStyle(n).position!=='fixed')return;const R=document.createRange();R.setStart(t,0);R.setEnd(t,Math.min(4,t.length));const a=R.getBoundingClientRect(),b=n.getBoundingClientRect();if(!a.width)return;
  n.style.setProperty('--bx',(a.left-b.left+a.width*.32)+'px');n.style.setProperty('--by',(a.top-b.top+a.height*.55)+'px');n.classList.add('on','efrest')};
 const wire=n=>{if(n._efr)return;n._efr=1;const h=n.parentElement;
- h.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')n.classList.remove('efrest')});
- h.addEventListener('pointerleave',()=>setTimeout(()=>rest(n),30))};
-const all=()=>hosts().forEach(n=>{wire(n);if(!n.matches(':hover')||matchMedia('(hover:none)').matches)rest(n)});
+ /* v5.23 (Rafael 19/12): a cor so acende com o mouse SOBRE o nome; fora dele a luz fica no "Ever" */
+ const over=e=>{const g=n.querySelector('.gh'),t=g&&g.firstChild;if(!t)return false;const R=document.createRange();R.selectNodeContents(g);const r=R.getBoundingClientRect(),m=24;return e.clientX>=r.left-m&&e.clientX<=r.right+m&&e.clientY>=r.top-m&&e.clientY<=r.bottom+m};
+ h.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;if(over(e)){n._ov=1;n.classList.remove('efrest')}else{n._ov=0;rest(n)}});
+ h.addEventListener('pointerleave',()=>{n._ov=0;setTimeout(()=>rest(n),30)})};
+const all=()=>hosts().forEach(n=>{wire(n);if(!n._ov)rest(n)});
 const go=()=>{all();setTimeout(all,600);setTimeout(all,1800)};
 if(document.readyState==='loading')addEventListener('DOMContentLoaded',go);else go();
 document.fonts&&document.fonts.ready.then(all);addEventListener('resize',()=>{clearTimeout(go._t);go._t=setTimeout(all,200)});
