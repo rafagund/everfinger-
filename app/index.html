@@ -555,6 +555,19 @@ main.content .view:not([hidden])>*,.study:not([hidden]) .study-in,.efh-type{anim
 main.content .view :is(.panel,.card,.rcard):has(.prrow,.rprow,#dpract,#epract){-webkit-backdrop-filter:none!important;backdrop-filter:none!important;filter:none!important;transform:none!important}
 /* v5.29 (Rafael 19/12, Dedilhado "aqui esta muito alto"): no Dedilhado o Praticar fica no rodape, centralizado acima do menu, como em Acordes/Pestanas/Escalas */
 html[data-vt=arpejo] #v-ritmos .rprow{position:fixed!important;left:var(--mainc,50%)!important;transform:translateX(-50%)!important;bottom:calc(var(--dockh,0px) + 14px + env(safe-area-inset-bottom,0px))!important;margin:0!important;width:auto!important;z-index:30}
+
+/* v5.28 (Rafael 19/12, video "Camera faz zoom no violao"): ao abrir a pratica do acorde, a camera aproxima do violao e uma luz quente atravessa o corpo e o braco ate os dedos, que acendem */
+#cview .hneck{position:relative;overflow:hidden}
+#cview .hneck.cvz #cvsvg{animation:cvzPush 3.4s cubic-bezier(.22,.61,.2,1) both;transform-origin:var(--fx,72%) 50%}
+@keyframes cvzPush{from{transform:scale(.9) translateX(-3%);opacity:.0;filter:brightness(.55)}18%{opacity:1}to{transform:none;opacity:1;filter:none}}
+#cview .hneck .cvzb{position:absolute;top:-30%;bottom:-30%;left:0;width:22%;pointer-events:none;z-index:2;mix-blend-mode:overlay;opacity:0;
+ background:linear-gradient(90deg,rgba(255,206,140,0) 0%,rgba(255,214,160,.55) 35%,rgba(255,236,200,.95) 50%,rgba(255,214,160,.55) 65%,rgba(255,206,140,0) 100%);
+ transform:translateX(-120%) skewX(-24deg);filter:blur(6px)}
+#cview .hneck.cvz .cvzb{animation:cvzBeam 3.1s cubic-bezier(.45,.05,.3,1) .25s both}
+@keyframes cvzBeam{0%{opacity:0;transform:translateX(-120%) skewX(-24deg)}12%{opacity:1}78%{opacity:1;transform:translateX(var(--bx,300%)) skewX(-24deg)}100%{opacity:0;transform:translateX(var(--bx,300%)) skewX(-24deg)}}
+#cview .hneck.cvz g.fgn{animation:cvzDot 1.3s ease-out 2.55s both}
+@keyframes cvzDot{0%{filter:none}35%{filter:drop-shadow(0 0 5px rgba(255,214,150,.95)) drop-shadow(0 0 12px rgba(255,190,110,.7)) brightness(1.15)}100%{filter:none}}
+@media (prefers-reduced-motion:reduce){#cview .hneck.cvz *{animation:none!important}}
 /* fundo animado atrás de tudo */
 #efbg{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;transition:opacity .6s}#efbg.off{opacity:0}
 html[data-ui=light] #efbg,#efbg.lt{filter:invert(1) hue-rotate(180deg)}
@@ -4970,6 +4983,19 @@ new MutationObserver(()=>{clearTimeout(go._m);go._m=setTimeout(all,120)}).observ
  let q=0;const go=()=>{clearTimeout(q);q=setTimeout(align,60)};
  if(document.readyState==='loading')addEventListener('DOMContentLoaded',go);else go();setTimeout(align,600);setTimeout(align,1800);setInterval(align,1500);
  addEventListener('resize',go);new MutationObserver(go).observe(document.documentElement,{attributes:true,subtree:true,attributeFilter:['hidden','data-vt']});})();
+
+/* v5.28 (Rafael 19/12, aprovado): zoom + luz ao abrir a pratica do acorde (#cview) */
+(function(){const cv=document.getElementById('cview');if(!cv)return;let was=false,tm=0;
+ const run=()=>{const n=cv.querySelector('.hneck');if(!n||!n.offsetWidth)return;
+  if(!n.querySelector('.cvzb')){[''].forEach(k=>{const d=document.createElement('i');d.className='cvzb '+k;n.appendChild(d)})}
+  const r=n.getBoundingClientRect(),f=[...n.querySelectorAll('g.fgn')].map(g=>g.getBoundingClientRect()).filter(b=>b.width);
+  const fx=f.length?f.reduce((a,b)=>a+b.left+b.width/2,0)/f.length-r.left:r.width*.72;
+  n.style.setProperty('--fx',(fx/r.width*100).toFixed(1)+'%');
+  const bw=r.width*.22;n.style.setProperty('--bx',((fx-bw/2)/bw*100).toFixed(0)+'%');
+  n.classList.remove('cvz');void n.offsetWidth;n.classList.add('cvz');clearTimeout(tm);tm=setTimeout(()=>n.classList.remove('cvz'),4200)};
+ setInterval(()=>{const on=!cv.hidden&&cv.getClientRects().length>0;if(on&&!was)setTimeout(run,60);was=on},120);
+ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#cview .cvtabs button');if(!b)return;const i=[...b.parentElement.children].indexOf(b);if(i===0||i===2)setTimeout(run,90)},true);
+ window.EFCVZ=run})();
 
 /* Fundo animado (Rafael 18/12): tema escuro = grade de pontos que respira em manchas (ref. Aurora Garden);
    tema claro = faixa de partículas azul/rosa + grade de quadradinhos suaves. */
