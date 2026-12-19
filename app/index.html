@@ -5022,4 +5022,8 @@ function loop(ms){requestAnimationFrame(loop);if(document.hidden)return;if(ms-la
 addEventListener('resize',size);if(document.readyState==='loading')addEventListener('DOMContentLoaded',mount);else mount();
 })();
 
-</script></body></html>
+</script><style id="efcvzl">/* v5.29 (Rafael 19/12): no tema claro/creme o violao abria com as cores invertidas durante o zoom (o filtro da animacao apagava o re-invert) */
+html[data-ui=light] #cview .hneck.cvz #cvsvg{animation-name:cvzPushL!important}
+@keyframes cvzPushL{from{transform:scale(.9) translateX(-3%);opacity:0;filter:brightness(.55) invert(1) hue-rotate(180deg)}18%{opacity:1}to{transform:none;opacity:1;filter:invert(1) hue-rotate(180deg)}}
+</style>
+</body></html>
