@@ -5682,6 +5682,7 @@ const list=(h,rows)=>'<div class="efsx-list">'+(h?'<b>'+h+'</b>':'')+rows.map((r
 
 /* ---------- minha jornada ---------- */
 function ring(p,sz,sw,id){const r=(sz-sw)/2,C=2*Math.PI*r;return '<svg class="efj-ring" viewBox="0 0 '+sz+' '+sz+'" width="'+sz+'" height="'+sz+'" aria-hidden="true"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3ddc84"/><stop offset=".45" stop-color="#f5c542"/><stop offset=".75" stop-color="#f0904a"/><stop offset="1" stop-color="#e0646c"/></linearGradient></defs><circle cx="'+sz/2+'" cy="'+sz/2+'" r="'+r+'" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="'+sw+'"/><circle class="efj-arc" cx="'+sz/2+'" cy="'+sz/2+'" r="'+r+'" fill="none" stroke="url(#'+id+')" stroke-width="'+sw+'" stroke-linecap="round" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+C.toFixed(1)+'" data-to="'+(C*(1-Math.min(1,p))).toFixed(1)+'" transform="rotate(-90 '+sz/2+' '+sz/2+')"/></svg>'}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-onb]');if(b){e.preventDefault();onboarding()}});
 function vJornada(B){prog=P();const lv=myLv(),goal=(L.get('onb',{})||{}).min||20,today=mins(prog.days[day()]);const sq=streak(),tot=totalMin();
  const wk=[];const d=new Date();for(let i=6;i>=0;i--){const x=new Date(d);x.setDate(d.getDate()-i);wk.push([x,mins(prog.days[day(x)]||0),i===0])}
  const mx=Math.max(goal*1.3,...wk.map(w=>w[1]));const L0=lv<0?0:lv;const cd=chordsDone(),rd=ritsDone();
@@ -5693,7 +5694,7 @@ function vJornada(B){prog=P();const lv=myLv(),goal=(L.get('onb',{})||{}).min||20
  if(ch)steps.push({t:ch[0].t,s:Math.min(ch[1][0],ch[1][1])+' de '+ch[1][1]+' no desafio',p:ch[1][0]/ch[1][1]});
  tk.filter(t=>!t.ok).slice(0,1).forEach(t=>steps.push({t:t.x,s:'Tarefa do Professor'}));
  B.innerHTML=fold({k:lv>=0?'Nível '+NV[lv]:'Seu espaço',t:'Minha jornada',p:'Hoje você tocou '+today+' de '+goal+' min. '+sq+' dia'+(sq===1?'':'s')+' seguido'+(sq===1?'':'s')+', '+tot+' min no total.',
-  acts:go('Praticar','data-go="'+(nxt?'ritmos':'acordes')+'"',1)+go('Desafios','data-open="desafios"'),
+  acts:go('Praticar','data-go="'+(nxt?'ritmos':'acordes')+'"',1)+go('Desafios','data-open="desafios"')+go('Por onde começar','data-onb'),
   side:'<div class="efj-ringw">'+ring(today/goal,200,7,'efjg1')+'<div class="efj-rt"><b>'+today+'</b><span>de '+goal+' min</span><small>hoje</small></div></div>'+list('Próximos passos',steps),more:'Seu progresso'})+
  sec('Esta semana','<div class="efj-week" style="--gy:'+(goal/mx*100).toFixed(1)+'%">'+wk.map(([x,v,t])=>'<div class="'+(t?'td ':'')+(v>=goal?'ok':'')+'"><em><i style="--h:'+(v?Math.max(3,v/mx*100):0).toFixed(1)+'%"></i></em><span>'+(t?'Hoje':['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'][x.getDay()])+'</span><small>'+(v?v+' min':'–')+'</small></div>').join('')+'</div>','meta de '+goal+' min por dia')+
  sec('Ritmos','<div class="efj-rits">'+[0,1,2].map(l=>'<div class="efj-lv'+(lv>=0&&l>lv?' lk':'')+'" style="--c:'+NVC[l]+'">'+list(NV[l],RIT.filter(r=>r[2]===l).map(r=>{const v=prog.rits[r[0]]||0,p=Math.min(1,v/DOM_R);return {t:r[1],r:p>=1?'concluído':v?mins(v)+' de 3 min':'',p,c:NVC[l],cls:p>=1?'ok':''}}))+'</div>').join('')+'</div>',rd.length+' de 13 concluídos · 3 min concluem um ritmo')+
@@ -5884,18 +5885,22 @@ function vResumo(B){if(!isProf()){hubTab='jornada';return render()}const D=PD();
   const tk=val('t').split('\n').map(x=>x.replace(/^[•\-*]\s*/,'').trim()).filter(Boolean);a.t=a.t.filter(t=>t.ok&&!tk.includes(t.x)).concat(tk.map(x=>({x,ok:false})));L.set('prof',D);L.set('resdraft',{});toast('Salvo no histórico de '+a.n,I.users);hubTab='professor';render()}}
 
 /* ---------- primeiro acesso, no mesmo conceito ---------- */
-function onboarding(){let st=0;const ans={};const ov=document.createElement('div');ov.className='efsx on efsx-onb';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Primeiro acesso');ov.style.setProperty('--n','#3ddc84');
- ov.innerHTML='<div class="efsx-top"><span class="efsx-tag">Primeiro acesso</span><div class="efsx-tr"><button class="efsx-x" type="button">Pular</button></div></div><div class="efsx-body"></div>';document.body.appendChild(ov);document.documentElement.classList.add('efpx-open');
- const B=ov.querySelector('.efsx-body');const close=()=>{ov.classList.remove('in');setTimeout(()=>{ov.remove();if(!(hub&&hub.classList.contains('on')))document.documentElement.classList.remove('efpx-open')},350)};
- ov.querySelector('.efsx-x').onclick=()=>{if(st<Q.length)L.set('onb',{skip:1,lv:myLv()});close()};
- const show=h=>{ov.classList.remove('in');B.innerHTML=h;requestAnimationFrame(()=>requestAnimationFrame(()=>ov.classList.add('in')))};
- const step=()=>{if(st<Q.length){const q=Q[st];show(fold({k:'Pergunta '+(st+1)+' de 3',t:q.t,p:['Assim o app começa no ponto certo para você.','O app escolhe o primeiro ritmo e a primeira música por aqui.','Sua meta diária fica com esse tempo.'][st],
-   acts:st?'<button type="button" class="efsec2" data-back>Voltar</button>':'',side:list('Escolha uma opção',q.o.map((o,i)=>({t:o[0],btn:'data-i="'+i+'"'})))}));
-   B.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{ans[q.k]=q.o[+b.dataset.i];st++;step()});const bk=B.querySelector('[data-back]');if(bk)bk.onclick=()=>{st--;step()};const f=B.querySelector('[data-i]');f&&f.focus({preventScroll:true});return}
-  const lv=ans.ja[1],gen=ans.gen[1],min=ans.min[1];L.set('onb',{lv,gen,min,at:day()});setLevel(lv);ov.style.setProperty('--n',NVC[lv]);ov.querySelector('.efsx-x').textContent='Fechar';
-  const plan=trilha(lv,gen);show(fold({k:'Sua primeira trilha',t:'Nível '+NV[lv]+', '+min+' minutos por dia',p:'Quatro passos para começar. Você encontra tudo depois em Minha jornada.',
-   acts:'<button type="button" class="efgo2" data-go>Começar agora '+I.play+'</button><button type="button" class="efsec2" data-x>Depois</button>',side:list('Nesta trilha',plan.map(p=>({t:esc(p.t),s:esc(p.d)})))}));
-  B.querySelector('[data-go]').onclick=()=>{close();if(window.tab)tab(plan[0].tab)};B.querySelector('[data-x]').onclick=close;B.querySelector('[data-go]').focus({preventScroll:true})};step()}
+function onboarding(){/* Rafael 19/12: o aluno ja entra nivelado pelo plano comprado; o primeiro acesso vira so uma sugestao de inicio dos estudos */
+ const ov=document.createElement('div');ov.className='efsx on efsx-onb';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Sugestão para começar');
+ ov.innerHTML='<div class="efsx-top"><span class="efsx-tag">Sugestão para começar</span><div class="efsx-tr"><button class="efsx-x" type="button">Fechar</button></div></div><div class="efsx-body"></div>';document.body.appendChild(ov);document.documentElement.classList.add('efpx-open');
+ const B=ov.querySelector('.efsx-body');const close=()=>{if(!L.get('onb',null))L.set('onb',{seen:1,lv:myLv(),at:day()});ov.classList.remove('in');setTimeout(()=>{ov.remove();if(!(hub&&hub.classList.contains('on')))document.documentElement.classList.remove('efpx-open')},350)};
+ ov.querySelector('.efsx-x').onclick=close;
+ const A=window.RV_AUTH,pn=A&&A.nivel?A.nivel():null;let lv=pn!=null&&pn>=0&&pn<=2?pn:myLv();const fixo=pn!=null&&pn>=0&&pn<=2;if(lv<0)lv=0;
+ const show=()=>{ov.style.setProperty('--n',NVC[lv]);const plan=trilha(lv);
+  B.innerHTML=fold({k:'Nível '+NV[lv],t:'Por onde começar',p:'Uma sugestão de ordem para os primeiros estudos. Siga no seu ritmo; tudo fica também em Minha jornada.',
+   acts:'<button type="button" class="efgo2" data-go>Começar agora '+I.play+'</button><button type="button" class="efsec2" data-x>Explorar o app</button>',
+   side:(fixo?'':'<div class="efsx-lvb efonb-lv" role="tablist">'+NV.map((v,i)=>'<button type="button" role="tab" data-olv="'+i+'" aria-selected="'+(i===lv)+'">'+v+'</button>').join('')+'</div>')+list('Sugestão de estudos',plan.map(p=>({t:esc(p.t),s:esc(p.d),btn:'data-tab="'+p.tab+'"'})))});
+  efName(B.querySelector('.efsx-fold'));
+  requestAnimationFrame(()=>requestAnimationFrame(()=>ov.classList.add('in')));
+  B.querySelector('[data-go]').onclick=()=>{close();if(window.tab)tab(plan[0].tab)};B.querySelector('[data-x]').onclick=close;
+  B.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{close();if(window.tab)tab(b.dataset.tab)});
+  B.querySelectorAll('[data-olv]').forEach(b=>b.onclick=()=>{lv=+b.dataset.olv;show()});
+  B.querySelector('[data-go]').focus({preventScroll:true})};show()}
 
 /* ---------- 1. modo aula: botao elegante em todas as paginas ---------- */
 const AULA_NAV=[['trilhas','Trilhas'],['acordes','Acordes'],['pestanas','Pestanas'],['ritmos','Ritmos'],['escalas','Escalas'],['repertorio','Repertório'],['metronomo','Metrônomo'],['afinador','Afinador']];
