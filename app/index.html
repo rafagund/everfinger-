@@ -1114,6 +1114,20 @@ main.content{margin-left:auto!important;margin-right:auto!important}
 #efaulafab .efa-tip kbd{display:inline-block!important;max-width:none!important;opacity:1!important;font:600 11px/1 Inter,system-ui,sans-serif;padding:4px 6px!important;margin:0!important;border-radius:6px;border:1px solid rgba(255,255,255,.2)!important;color:#bdbab3}
 #efaulafab:hover .efa-tip,#efaulafab:focus-visible .efa-tip,#efaulafab.hint .efa-tip{opacity:1;transform:translate(0,-50%)}
 @media (hover:none){#efaulafab .efa-tip kbd{display:none!important}}
+/* v5.32 lembretes de desafio */
+.efrem-row{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;padding:6px 0 4px}
+.efrem-sw{display:flex;align-items:center;gap:14px;background:none;border:0;padding:0;color:inherit;text-align:left;cursor:pointer;font:inherit;flex:1 1 320px}
+.efrem-sw .trk{position:relative;flex:none;width:40px;height:22px;border-radius:999px;background:#2a2a2a;border:1px solid #3a3a3a;transition:background .2s,border-color .2s}
+.efrem-sw .trk i{position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#f4f4f2;box-shadow:0 1px 3px rgba(0,0,0,.5);transition:left .2s}
+.efrem-sw[aria-checked=true] .trk{background:rgba(61,220,132,.3);border-color:rgba(61,220,132,.6)}
+.efrem-sw[aria-checked=true] .trk i{left:20px}
+.efrem-sw b{display:block;font:600 15px/1.2 Inter,system-ui,sans-serif;color:#FAF9F5}
+.efrem-sw small{display:block;margin-top:4px;font:13px/1.4 Inter,system-ui,sans-serif;color:var(--efp-mut,#8f8d87)}
+.efrem-h{display:flex;align-items:center;gap:10px;font:500 12.5px/1 Inter,system-ui,sans-serif;color:var(--efp-mut,#8f8d87);text-transform:uppercase;letter-spacing:.12em}
+.efrem-h select{background:rgba(255,255,255,.04);border:1px solid var(--efp-ln,rgba(255,255,255,.12));color:#eee;border-radius:12px;padding:9px 12px;font:14px/1 Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none}
+/* v5.33 (Rafael 19/12): Modo Aula no canto esquerdo, tema no direito; lembrete abre para a direita */
+#efaulafab .efa-tip{right:auto;left:calc(100% + 10px);transform:translate(-6px,-50%)}
+#efaulafab:hover .efa-tip,#efaulafab:focus-visible .efa-tip,#efaulafab.hint .efa-tip{transform:translate(0,-50%)}
 </style></head><body><title>Everfinger</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20512%20512%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22gi%22%20gradientUnits=%22userSpaceOnUse%22%20x1=%22190%22%20y1=%220%22%20x2=%221010%22%20y2=%220%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%233ddc84%22/%3E%3Cstop%20offset=%22.45%22%20stop-color=%22%23f5c542%22/%3E%3Cstop%20offset=%22.75%22%20stop-color=%22%23f08a3c%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23e0646c%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22512%22%20height=%22512%22%20rx=%22112%22%20fill=%22%230d0d0d%22/%3E%3Cg%20transform=%22translate%28-65.95%20129.37%29%20scale%280.5366%29%22%3E%3Cpath%20d=%22M190%20362C192%20252%20262%20132%20382%20110C482%2092%20556%20146%20598%20184C624%20207%20652%20214%20692%20197C764%20167%20824%20206%20832%20278%22%20fill=%22none%22%20stroke=%22url%28%23gi%29%22%20stroke-width=%2234%22%20stroke-linecap=%22round%22/%3E%3Cg%20stroke=%22url%28%23gi%29%22%20stroke-linecap=%22round%22%20stroke-width=%2217%22%3E%3Cpath%20d=%22M832%20285H1010%22/%3E%3Cpath%20d=%22M812%20317H1010%22/%3E%3Cpath%20d=%22M812%20348H1010%22/%3E%3C/g%3E%3Cg%20stroke=%22url%28%23gi%29%22%20stroke-linecap=%22round%22%20stroke-width=%2211%22%20stroke-opacity=%22.75%22%3E%3Cpath%20d=%22M706%20285H832%22/%3E%3Cpath%20d=%22M706%20317H812%22/%3E%3Cpath%20d=%22M706%20348H812%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -5889,9 +5903,10 @@ function fab(){let b=$('#efaulafab');if(!b){b=document.createElement('button');b
  b.innerHTML='<span class="efa-t">'+I.tv+'<i class="efa-live"></i></span><span class="trk"><i></i></span><span class="efa-b"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/></svg></span><span class="efa-tip" aria-hidden="true"><b>Modo Aula</b><kbd>M</kbd></span>';
  b.setAttribute('aria-label','Modo Aula (atalho M)');b.onclick=()=>{b.classList.add('go');b.setAttribute('aria-checked','true');setTimeout(()=>{b.classList.remove('go');toggleAula(true)},260)};document.body.appendChild(b)}
  const h=document.documentElement,on=h.classList.contains('efaula');const hide=!isProf()||on||$$('.study').some(vis)||vis($('#rvlogin'))||h.classList.contains('efpx-open');b.classList.toggle('off',hide);b.tabIndex=hide?-1:0;b.removeAttribute('title');if(!hide&&!b.dataset.hint&&!sessionStorage.getItem('efa_hint')){b.dataset.hint=1;sessionStorage.setItem('efa_hint','1');setTimeout(()=>{b.classList.add('hint');setTimeout(()=>b.classList.remove('hint'),3200)},1200)}if(!b.classList.contains('go'))b.setAttribute('aria-checked',String(on));
- /* ao lado do botao de tema, mesma altura */
- const th=$('.thsw');let R=14,Bt=14;if(th&&th.offsetWidth&&getComputedStyle(th).display!=='none'){const r=th.getBoundingClientRect();R=Math.round(innerWidth-r.left+8);Bt=Math.round(innerHeight-r.bottom)}else{const st=getComputedStyle(b);R=parseInt(b.dataset.r||'56',10);Bt=parseInt(b.dataset.b||'14',10)}
- b.dataset.r=R;b.dataset.b=Bt;b.style.right=R+'px';b.style.bottom=Bt+'px';b.style.left='auto'}
+ /* canto esquerdo, espelhando o botao de tema (que fica no canto direito) */
+ const th=$('.thsw');let Lx=14,Bt=14;if(th&&th.offsetWidth&&getComputedStyle(th).display!=='none'){const r=th.getBoundingClientRect();Lx=Math.round(innerWidth-r.right);Bt=Math.round(innerHeight-r.bottom)}else{Lx=parseInt(b.dataset.l||'14',10);Bt=parseInt(b.dataset.b||'14',10)}
+ const sd=$('.side');if(sd&&innerWidth>900&&getComputedStyle(sd).display!=='none'){const r=sd.getBoundingClientRect();if(r.width&&r.left<innerWidth/2&&r.height>innerHeight*.5)Lx=Math.max(Lx,Math.round(r.right+14))}
+ b.dataset.l=Lx;b.dataset.b=Bt;b.style.left=Lx+'px';b.style.bottom=Bt+'px';b.style.right='auto'}
 setInterval(fab,500);
 function toggleAula(force){const h=document.documentElement,on=force!=null?force:!h.classList.contains('efaula');const was=h.classList.contains('efaula');if(on&&was&&$('#efaulabar'))return;if(!on&&!was)return;
  h.classList.toggle('efaula',on);L.set('aula',on);let bar=$('#efaulabar');
@@ -5929,6 +5944,58 @@ document.addEventListener('pointermove',e=>{const bar=$('#efaulabar');if(!bar||e
 
 /* Rafael 19/12: ao mudar o menu de lado, o carrossel e o conteúdo se reajustam ao espaço livre */
 (function(){let last=document.documentElement.dataset.dock;new MutationObserver(()=>{const d=document.documentElement.dataset.dock;if(d!==last){last=d;setTimeout(()=>dispatchEvent(new Event('resize')),60)}}).observe(document.documentElement,{attributes:true,attributeFilter:['data-dock','class']})})();
+/* ---------- 10. lembretes de desafio (no aparelho do aluno) ---------- */
+const REM=()=>Object.assign({on:false,h:19},L.get('rem',{}));
+const remOpen=()=>CHS.filter(c=>!medals[c.id]);
+function remShow(t,body){const url=location.href.split('#')[0]+'#desafios';
+ const fb=()=>{try{const n=new Notification(t,{body,icon:'icon-192.png',tag:'efdesafio'});n.onclick=()=>{focus();openDes();n.close()}}catch(e){}};
+ if(!('Notification' in window)||Notification.permission!=='granted')return toast(t+': '+body,I.medal);
+ if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(r=>r?r.showNotification(t,{body,icon:'icon-192.png',badge:'icon-192.png',tag:'efdesafio',data:{url}}):fb()).catch(fb);else fb()}
+function openDes(){const go=()=>{const n=document.querySelector('.efp-nav[data-k=desafios]');if(n){n.click();return true}};if(!go())setTimeout(go,1500)}
+function remCheck(){const r=REM();if(!r.on)return;const open=remOpen();
+ /* desafio novo do Professor */
+ const seen=L.get('remseen',null),ids=CHS.map(c=>c.id);if(!seen)L.set('remseen',ids);else{const nw=CHS.filter(c=>!seen.includes(c.id)&&!medals[c.id]);if(nw.length){L.set('remseen',ids);remShow(nw.length>1?nw.length+' desafios novos':'Novo desafio do Professor',nw.map(c=>c.t).join(' · '))}}
+ /* lembrete diario no horario escolhido */
+ const now=new Date();if(now.getHours()<r.h||L.get('remday','')===day()||!open.length)return;L.set('remday',day());
+ const c=open.map(c=>[c,chAuto(c)]).sort((a,b)=>(b[1]?b[1][0]/b[1][1]:-1)-(a[1]?a[1][0]/a[1][1]:-1))[0];const p=c[1];
+ remShow('Hora do desafio',c[0].t+(p?' · '+Math.min(p[0],p[1])+' de '+p[1]:'')+(open.length>1?'. Você tem '+open.length+' desafios em aberto.':'.'))}
+window.efRem=()=>remCheck();setInterval(remCheck,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(remCheck,1500)});setTimeout(remCheck,4000);
+if(location.hash==='#desafios')setTimeout(openDes,1800);
+function remBox(B){if(!B||B.querySelector('.efrem'))return;const r=REM(),sup='Notification' in window;const den=sup&&Notification.permission==='denied';
+ const hs=[7,8,9,12,15,17,18,19,20,21];
+ const s=document.createElement('section');s.className='efsx-sec efrem';
+ s.innerHTML='<header><b>Lembretes</b><span>neste aparelho</span></header><div class="efrem-row"><button type="button" class="efrem-sw" role="switch" aria-checked="'+(r.on&&!den)+'"><span class="trk"><i></i></span><span><b>Avisar dos desafios</b><small>'+(den?'As notificações estão bloqueadas no navegador. Libere nas configurações do site.':!sup?'Este navegador não mostra notificações; o aviso aparece dentro do app.':'Um lembrete por dia e um aviso quando o Professor criar um desafio novo.')+'</small></span></button>'+
+  '<label class="efrem-h">Horário<select>'+hs.map(h=>'<option value="'+h+'"'+(h===r.h?' selected':'')+'>'+String(h).padStart(2,'0')+':00</option>').join('')+'</select></label></div>'+
+  (/iPhone|iPad/.test(navigator.userAgent)&&!matchMedia('(display-mode: standalone)').matches?'<p class="efsx-note">No iPhone e no iPad, adicione o Everfinger à Tela de Início (Compartilhar, Adicionar à Tela de Início) para receber os avisos.</p>':'');
+ B.appendChild(s);const sw=s.querySelector('.efrem-sw'),sel=s.querySelector('select');
+ sw.onclick=async()=>{const R=REM();if(!R.on){if(sup&&Notification.permission==='default'){try{await Notification.requestPermission()}catch(e){}}R.on=true;L.set('remseen',CHS.map(c=>c.id));L.set('rem',R);sw.setAttribute('aria-checked','true');if(sup&&Notification.permission==='granted')remShow('Lembretes ligados','Você vai receber um aviso por dia às '+String(R.h).padStart(2,'0')+':00.');else toast('Lembretes ligados',I.medal)}else{R.on=false;L.set('rem',R);sw.setAttribute('aria-checked','false')}};
+ sel.onchange=()=>{const R=REM();R.h=+sel.value;L.set('rem',R);L.set('remday','')}}
+{const _vD=vDesafios;vDesafios=function(B){_vD(B);if(!edit)remBox(B)}}
+/* ---------- 11. nuvem: alunos, tarefas, anotacoes e desafios do Professor na conta (Firestore) ---------- */
+if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.ef==='desafios')openDes()});
+const CLOUD={ok:false,busy:false,err:'',keys:['prof','chs','profnome']};
+(function(){const FS='https://firestore.googleapis.com/v1/projects/everfinger-2674a/databases/(default)/documents/espaco/';
+ const A=()=>window.RV_AUTH&&window.RV_AUTH.user&&window.RV_AUTH.user()?window.RV_AUTH:null;
+ const uidOf=t=>{try{return JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).user_id}catch(e){return null}};
+ const pack=()=>{const o={};CLOUD.keys.forEach(k=>{const v=L.get(k,null);if(v!=null)o[k]=v});return o};
+ let tmr=0,muted=false;
+ const _set=L.set;L.set=function(k,v){_set.call(L,k,v);if(!muted&&CLOUD.keys.includes(k)){_set.call(L,'cloudts',Date.now());clearTimeout(tmr);tmr=setTimeout(push,1500)}};
+ async function req(method,body){const a=A();if(!a)return null;const t=await a.token();const u=uidOf(t);if(!u)return null;
+  const r=await fetch(FS+u,{method,headers:Object.assign({Authorization:'Bearer '+t},body?{'Content-Type':'application/json'}:{}),body:body?JSON.stringify(body):undefined});
+  if(r.status===404)return {none:1};if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
+ async function push(){if(!A())return;try{const ts=L.get('cloudts',Date.now());await req('PATCH',{fields:{d:{stringValue:JSON.stringify(pack())},ts:{integerValue:String(ts)}}});CLOUD.ok=true;CLOUD.err='';_set.call(L,'cloudpush',ts)}catch(e){CLOUD.ok=false;CLOUD.err=e.message}note()}
+ async function pull(){if(!A()||CLOUD.busy)return;CLOUD.busy=true;try{const j=await req('GET');const lt=L.get('cloudts',0);
+   if(j&&j.none){const p=pack();if(Object.keys(p).length){if(!lt)_set.call(L,'cloudts',Date.now());await push()}else CLOUD.ok=true}
+   else if(j&&j.fields){const rt=+((j.fields.ts||{}).integerValue||0);
+    if(rt>lt){const d=JSON.parse((j.fields.d||{}).stringValue||'{}');muted=true;CLOUD.keys.forEach(k=>{if(k in d)_set.call(L,k,d[k])});_set.call(L,'cloudts',rt);muted=false;
+     CHS=L.get('chs',null)||CHS;CLOUD.ok=true;setTimeout(()=>{try{remCheck()}catch(e){}},300);try{if(hub&&hub.classList.contains('on')&&!B_busy())render()}catch(e){}}
+    else if(lt>rt&&L.get('cloudpush',0)!==lt)await push();else CLOUD.ok=true}}
+  catch(e){CLOUD.ok=false;CLOUD.err=e.message}finally{CLOUD.busy=false;note()}}
+ const B_busy=()=>!!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#efsx-hub form,.efsx-form,.efsx-inl'))||!!document.querySelector('.efp-chf');
+ function note(){document.querySelectorAll('.efsx-note').forEach(n=>{if(!/ficam salvos neste aparelho|na nuvem da sua conta|salvos só neste aparelho/.test(n.textContent))return;
+   n.textContent=A()?(CLOUD.ok?'Salvo na nuvem da sua conta: aparece em qualquer aparelho em que você entrar.':(CLOUD.err?'Sem conexão com a nuvem agora; fica salvo neste aparelho e sincroniza depois.':n.textContent)):n.textContent})}
+ window.efCloud={pull,push,state:()=>Object.assign({},CLOUD)};
+ setInterval(note,1200);setTimeout(pull,2500);setInterval(()=>{if(!document.hidden)pull()},45000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});addEventListener('online',pull)})();
 /* ---------- 9. primeiro acesso ---------- */
 const Q=[{k:'ja',t:'Você já toca violão?',o:[['Nunca toquei',0],['Sei alguns acordes',0],['Toco com batidas e troco bem',1],['Toco pestana e várias batidas',2]]},
  {k:'gen',t:'O que você quer tocar?',o:[['Sertanejo e modão','country'],['Pop e rock','pop'],['Louvor','balada'],['MPB e bossa','bossa'],['Um pouco de tudo','pop']]},
