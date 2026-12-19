@@ -591,6 +591,8 @@ main.content .view.efcmp:not(#v-repertorio):not(#v-ritmos)>.head{visibility:hidd
   .fc-choice{grid-template-columns:1fr}
   .fc-feat{grid-template-columns:1fr}
 }
+.fc-novid .fc-stats{grid-template-columns:repeat(4,1fr)}
+@media (max-width:900px){.fc-novid .fc-stats{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -618,17 +620,14 @@ main.content .view.efcmp:not(#v-repertorio):not(#v-ritmos)>.head{visibility:hidd
   </figure>
 </div></section>
 
-<section class="band fc-ver" id="ver"><div class="wrap">
-  <div class="sec-h fc-rv"><h2>Veja você mesmo.</h2><p class="lead">Uma aula de verdade, do jeito que ela aparece dentro do app.</p></div>
-  <div class="fc-vgrid fc-rv">
-    <div class="fc-vid" data-yt="5Ao-9GUJB4M" role="button" tabindex="0" aria-label="Assistir ao vídeo"><img src="img/vendas/rafa.jpg" alt="" style="object-position:center 28%"><div class="fc-play"></div><div class="fc-vcap">Lista de Acordes I · Prof. Rafael Fagundes</div></div>
-    <div class="fc-stats">
+<section class="band fc-ver fc-novid" id="ver"><div class="wrap">
+  <div class="sec-h fc-rv" style="text-align:center;justify-items:center"><h2>O Everfinger em números.</h2></div>
+  <div class="fc-rv"><div class="fc-stats">
       <div class="fc-st"><b>3</b><span>níveis de conteúdo, do primeiro acorde ao avançado</span></div>
       <div class="fc-st"><b>13</b><span>ritmos com bateria real e metrônomo</span></div>
       <div class="fc-st"><b>400+</b><span>músicas no repertório, por ritmo e nível</span></div>
       <div class="fc-st"><b>12+</b><span>anos de experiência dando aula de violão</span></div>
-    </div>
-  </div>
+    </div></div>
 </div></section>
 
 <section class="band alt" id="tour"><div class="wrap">
