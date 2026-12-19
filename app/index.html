@@ -529,6 +529,27 @@ html body main.content #v-acordes .controls>.f:has(>#c7rsel)>.mmlab{background:t
 /* v5.25 (Rafael 19/12): sem o botao de seta branca no Seu nivel (nao tinha funcao); o seletor ocupa a pilula inteira */
 html body .efh-lv>.go{display:none!important}
 html body .efh-lv>.sel{flex:1 1 auto!important;width:100%!important}
+/* v5.26 (Rafael 19/12): pilulas do topo menores e proporcionais (antes 450x56): as quatro com a mesma largura (--efW, minimo 360) e 46px de altura, ainda alinhadas */
+@media (min-width:901px){
+ html body .topbar.tbsplit{height:46px!important;min-height:46px!important;padding-top:2px!important;padding-bottom:2px!important}
+ html body .topbar.tbsplit .tbL,html body .topbar.tbsplit .tbR{height:42px!important}
+ html body .topbar.tbsplit .tbL{gap:8px!important;padding-left:10px!important;padding-right:8px!important}
+ html body .topbar.tbsplit .tbL .srch{flex:1 1 auto!important;width:auto!important;min-width:0!important;max-width:none!important;height:30px!important}
+ html body .topbar.tbsplit .tbL .tbtg{width:30px!important;height:30px!important}
+ html body .topbar.tbsplit .tbR{gap:6px!important;padding-left:12px!important;padding-right:7px!important}
+ html body .topbar.tbsplit .tbR .tbqtg{height:30px!important;padding:0 10px!important;font-size:13px!important}
+ html body .topbar.tbsplit .tbR .tbcta{height:28px!important;padding:0 12px!important;font-size:12px!important}
+ html body .topbar.tbsplit .tbR .lg-out{height:28px!important;padding:0 11px!important;font-size:12px!important}
+ html body .efh-vid,html body .efh-lv{height:46px!important;border-radius:12px!important}
+ html body .efh-vid{gap:12px!important;padding:3px 14px 3px 3px!important;font-size:14px!important}
+ html body .efh-vid .pl{width:56px!important;height:40px!important;border-radius:9px!important}
+ html body .efh-lv{font-size:14px!important}
+ html body .topbar.tbsplit .tbL{width:var(--lw)!important;box-sizing:border-box!important}
+ html body .topbar.tbsplit .tbL .srch input{font-size:13.5px!important;flex:1 1 auto!important;min-width:0!important;width:auto!important}
+ html body .topbar.tbsplit .tbL .srch kbd{flex:none!important}
+}
+/* v5.26: em monitores grandes (1800-2299px) o zoom do topo passa de 1.18 para 1.08 */
+@media (min-width:1800px) and (max-width:2299px){.side,.efbar,.efh-type,.topbar{zoom:1.08}}
 /* fundo animado atrás de tudo */
 #efbg{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;transition:opacity .6s}#efbg.off{opacity:0}
 html[data-ui=light] #efbg,#efbg.lt{filter:invert(1) hue-rotate(180deg)}
@@ -4884,7 +4905,7 @@ if(document.readyState==='loading')addEventListener('DOMContentLoaded',later);el
  const home=()=>['v-inicio','v-trilhas'].some(id=>{const v=document.getElementById(id);return v&&!v.hidden})&&!document.querySelector('.study:not([hidden])');
  let tm=0,lastHome=false,state='full';
  const busy=()=>tb.matches(':hover,:focus-within')||!!document.querySelector('.efq.open')||!!tb.querySelector('[aria-expanded=true]');
- const meas=()=>{const L=tb.querySelector('.tbL'),R=tb.querySelector('.tbR');if(!L||!R)return;let l=Math.max(L.offsetWidth,L.scrollWidth),r=Math.max(R.offsetWidth,R.scrollWidth);if(matchMedia('(min-width:901px)').matches){const W=Math.max(l,r,430);l=r=W;document.documentElement.style.setProperty('--efW',W+'px')}tb.style.setProperty('--lw',l+'px');tb.style.setProperty('--rw',r+'px')};
+ const meas=()=>{const L=tb.querySelector('.tbL'),R=tb.querySelector('.tbR');if(!L||!R)return;let l=Math.max(L.offsetWidth,L.scrollWidth),r=Math.max(R.offsetWidth,R.scrollWidth);if(matchMedia('(min-width:901px)').matches){const nat=e=>{const cs=getComputedStyle(e),z=parseFloat(getComputedStyle(tb).zoom)||1,k=[...e.children].filter(c=>c.offsetParent&&getComputedStyle(c).position!=='absolute');return Math.ceil(k.reduce((a,c)=>a+c.getBoundingClientRect().width/z,0)+Math.max(0,k.length-1)*(parseFloat(cs.columnGap)||0)+parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight)+2)};const W=Math.max(nat(R),360);l=r=W;document.documentElement.style.setProperty('--efW',W+'px')}tb.style.setProperty('--lw',l+'px');tb.style.setProperty('--rw',r+'px')};
  const bar=()=>{for(const id of ['v-inicio','v-trilhas']){const v=document.getElementById(id);if(v&&!v.hidden)return v.querySelector('.efbar,.efh-type')}return null};
  const want=()=>state!=='gone';
  const glide=y=>{if(Math.abs(y-scrollY)>2)scrollTo({top:y,behavior:'smooth'})};
