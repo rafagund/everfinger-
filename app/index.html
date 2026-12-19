@@ -5832,7 +5832,7 @@ function vProf(B){const D=PD();let sel=L.get('profsel',null);if(!D.al.find(a=>a.
  efName(B.querySelector('.efsx-pfold'));
  B.querySelectorAll('form.efsx-inl').forEach(f=>f.onsubmit=e=>{e.preventDefault();const fd=new FormData(f);if(f.classList.contains('efsx-newal')){const n=String(fd.get('n')).trim();if(!n)return;const id='a'+Date.now().toString(36);D.al.push({id,n,lv:+fd.get('lv'),t:[],nt:[]});sel=id}else if(f.dataset.f==='t'){a.t.push({x:String(fd.get('x')).trim(),ok:false})}else{a.nt.push({d:new Date().toLocaleDateString('pt-BR'),x:String(fd.get('x')).trim()})}sv()});
  if(a){const s=B.querySelector('[data-lv]');s.onchange=()=>{a.lv=+s.value;sv()};const ph=B.querySelector('[data-ph]');ph.onchange=()=>{a.ph=ph.value.trim();L.set('prof',D)};
-  const ws=B.querySelector('[data-wasend]');ws.onclick=()=>{const ph=B.querySelector('[data-ph]');a.ph=ph.value.trim();L.set('prof',D);const p=phoneOf(a.ph);if(p.length<12){toast('Coloque o WhatsApp do aluno primeiro',I.wa);ph.focus();return}
+  const ws=B.querySelector('[data-wasend]');ws.onclick=()=>{const ph=B.querySelector('[data-ph]');a.ph=ph.value.trim();L.set('prof',D);const p0=phoneOf(a.ph),p=p0.length>=12?p0:'';
    if(!String(L.get('profnome','')).trim()){toast('Escreva seu nome nas mensagens (primeira tela)',I.wa);const pn=B.querySelector('[data-pn]');B.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>pn&&pn.focus({preventScroll:true}),450);return}
    const nm=a.n.split(' ')[0],tk=a.t.filter(t=>!t.ok),draft=(B.querySelector('[data-f=n] textarea')||{}).value||'';const hj=new Date().toLocaleDateString('pt-BR');
    const nts=a.nt.filter(n=>n.d===hj);const nn=(nts.length?nts:a.nt.slice(-1)).map(n=>n.x);if(draft.trim())nn.push(draft.trim());
