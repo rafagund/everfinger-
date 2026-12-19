@@ -4865,11 +4865,17 @@ if(document.readyState==='loading')addEventListener('DOMContentLoaded',later);el
  const bar=()=>{for(const id of ['v-inicio','v-trilhas']){const v=document.getElementById(id);if(v&&!v.hidden)return v.querySelector('.efbar,.efh-type')}return null};
  const want=()=>state!=='gone';
  const glide=y=>{if(Math.abs(y-scrollY)>2)scrollTo({top:y,behavior:'smooth'})};
- const open=()=>{state='full';meas();tb.classList.remove('tbhide');tb.classList.add('tbfull');glide(0);clearTimeout(tm);tm=setTimeout(close,1500)};
+ /* v5.22 (Rafael 19/12): Trilhas abre como as paginas de conteudo (Campo Harmonico): menu do topo escondido e Aula / Seu nivel no alto; sobe por transform (nao depende de rolagem) */
+ const trl=()=>{const v=document.getElementById('v-trilhas');return v&&!v.hidden?v:null};
+ const unshift=()=>{const v=document.getElementById('v-trilhas');if(v){v.style.transform='';v.style.transition=''}};
+ const shift=()=>{const v=trl();if(!v)return;if(!matchMedia('(min-width:901px)').matches){unshift();return}const b=v.querySelector('.efh-type');if(!b)return;const T=window.EFTOP?EFTOP():20;const cur=new DOMMatrix(getComputedStyle(v).transform).m42||0;const d=Math.max(0,b.getBoundingClientRect().top-cur-T);v.style.transition='transform .6s cubic-bezier(.16,.84,.32,1)';v.style.transform=d?'translateY('+(-d)+'px)':''};
+ const goTop=()=>{clearTimeout(tm);state='gone';tb.classList.remove('tbfull');tb.classList.add('tbhide');if(scrollY)scrollTo(0,0);requestAnimationFrame(shift);setTimeout(shift,450);setTimeout(shift,1200)};
+ const open=()=>{state='full';unshift();meas();tb.classList.remove('tbhide');tb.classList.add('tbfull');glide(0);clearTimeout(tm);tm=setTimeout(close,1500)};
  function close(){if(busy()){clearTimeout(tm);tm=setTimeout(close,1500);return}meas();tb.classList.remove('tbfull');state='pills'}
- function away(){if(state!=='pills'||busy())return;state='gone';tb.classList.add('tbhide');const b=bar();if(b){const T=window.EFTOP?EFTOP():20;glide(Math.max(0,b.getBoundingClientRect().top+scrollY-T))}}
+ function away(){if(state!=='pills'||busy())return;state='gone';tb.classList.add('tbhide');if(trl()){shift();return}const b=bar();if(b){const T=window.EFTOP?EFTOP():20;glide(Math.max(0,b.getBoundingClientRect().top+scrollY-T))}}
  new MutationObserver(()=>{if(!home())return;const h=tb.classList.contains('tbhide');if(want()&&h)tb.classList.remove('tbhide');else if(!want()&&!h)tb.classList.add('tbhide')}).observe(tb,{attributes:true,attributeFilter:['class']});
- setInterval(()=>{const h=home();if(h&&!lastHome)open();lastHome=h},250);
+ let lastTrl=false;setInterval(()=>{const h=home(),t=!!trl();if(!t&&lastTrl)unshift();if(h&&(!lastHome||t!==lastTrl)){t?goTop():open()}lastHome=h;lastTrl=t},250);
+ addEventListener('resize',()=>{if(trl()&&state==='gone')shift()});
  /* v5.17 (Rafael 18/12): never move while the mouse is on (or heading to) the Aula / Seu nível pills or one of their menus is open */
  const zone=(x,y,t)=>{const b=bar();if(b&&(t&&t.closest&&t.closest('.efbar,.efh-type')||b.querySelector('.open,.vopen')||b.classList.contains('vopen')))return 'pill';const r=b?b.getBoundingClientRect():null;
   if(state==='gone'){return y<(r?Math.max(8,Math.min(90,r.top-4)):90)?'top':'mid'}
