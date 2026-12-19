@@ -526,6 +526,9 @@ html body main.content #v-acordes .controls>.f:has(>#c7rsel)>.mmlab{background:t
  html body .topbar.tbsplit .tbL,html body .topbar.tbsplit .tbR{height:52px}
  html body .efh-vid,html body .efh-lv{width:var(--efW,430px)!important;max-width:none!important;height:56px!important;box-sizing:border-box!important;flex:none!important}
 }
+/* v5.25 (Rafael 19/12): sem o botao de seta branca no Seu nivel (nao tinha funcao); o seletor ocupa a pilula inteira */
+html body .efh-lv>.go{display:none!important}
+html body .efh-lv>.sel{flex:1 1 auto!important;width:100%!important}
 /* fundo animado atrás de tudo */
 #efbg{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;transition:opacity .6s}#efbg.off{opacity:0}
 html[data-ui=light] #efbg,#efbg.lt{filter:invert(1) hue-rotate(180deg)}
@@ -537,6 +540,19 @@ main.content .view.efcmp>.efbar::before{background:transparent!important}
 main.content .view.efcmp:not(#v-repertorio):not(#v-ritmos)>.head{visibility:hidden}
 .efh-type .efh-vid,.efh-type .efh-lv,.efbar .efh-vid,.efbar .efh-lv,main.content .view .acsug,main.content .view .card,main.content .view .panel,main.content .view .rcard,main.content .view .rp-item{-webkit-backdrop-filter:blur(16px) saturate(1.1);backdrop-filter:blur(16px) saturate(1.1)}
 .efh-type .efh-vid,.efh-type .efh-lv,.efbar .efh-vid,.efbar .efh-lv{background-color:rgba(16,16,16,.88)!important}
+/* Tema claro creme suave: fundo #F7F5F3, cartoes #FDFCFA (valores pre-inversao) */
+html[data-ui=light]{--bg:#0b0907;--side:#0b0907;background:#0b0907!important}
+html[data-ui=light][data-ui] .side,html[data-ui=light][data-ui] .topbar{background-color:#0b0907!important}
+html[data-ui=light][data-ui] main.content .view .shape,html[data-ui=light][data-ui] main.content .view .card,html[data-ui=light][data-ui] main.content .view .rcard,html[data-ui=light][data-ui] main.content .view .acvid,html[data-ui=light][data-ui] main.content .view .acsug{background:#040301!important}
+html[data-ui=light][data-ui] .topbar.tbsplit .tbpill{background:rgba(26,23,18,.72)}
+/* Liquid Glass (estilo Apple) nos menus principais: menu do topo, barra de menu (dock) e pilulas Aula / Seu nivel */
+:root{--lg-bg:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.035) 45%,rgba(255,255,255,.07));--lg-edge:inset 1px 1px 0 rgba(255,255,255,.38),inset -1px -1px 0 rgba(255,255,255,.10),inset 0 0 0 1px rgba(255,255,255,.08),inset 0 0 24px rgba(255,255,255,.05);--lg-drop:0 12px 36px rgba(0,0,0,.42),0 2px 6px rgba(0,0,0,.25);--lg-blur:blur(16px) saturate(185%) brightness(1.08)}
+html[data-ui=light]{--lg-bg:linear-gradient(135deg,rgba(0,0,0,.42),rgba(0,0,0,.16) 45%,rgba(0,0,0,.26));--lg-edge:inset 1px 1px 0 rgba(0,0,0,.75),inset -1px -1px 0 rgba(0,0,0,.25),inset 0 0 0 1px rgba(0,0,0,.18),inset 0 0 24px rgba(0,0,0,.12);--lg-drop:0 12px 36px rgba(255,255,255,.16),0 2px 6px rgba(255,255,255,.10);--lg-blur:blur(16px) saturate(185%) brightness(.94)}
+html body .topbar.tbsplit::before,html body .topbar.tbsplit::after,html[data-dock] body .side,html body .side,html body .efh-vid,html body .efh-lv{background:var(--lg-bg)!important;box-shadow:var(--lg-edge),var(--lg-drop)!important;-webkit-backdrop-filter:var(--lg-blur)!important;backdrop-filter:var(--lg-blur)!important;border-color:transparent!important}
+html body .topbar.tbsplit.tbfull::before,html body .topbar.tbsplit.tbfull::after{box-shadow:var(--lg-drop)!important}
+html body .topbar.tbsplit{background:transparent!important}
+html body .efh-vid:hover,html body .efh-lv:hover{filter:brightness(1.12)}
+html body .side .efpill-edge,html body .topbar .efpill-edge{display:none!important}
 
 </style></head><body><title>Everfinger</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20512%20512%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22gi%22%20gradientUnits=%22userSpaceOnUse%22%20x1=%22190%22%20y1=%220%22%20x2=%221010%22%20y2=%220%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%233ddc84%22/%3E%3Cstop%20offset=%22.45%22%20stop-color=%22%23f5c542%22/%3E%3Cstop%20offset=%22.75%22%20stop-color=%22%23f08a3c%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23e0646c%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22512%22%20height=%22512%22%20rx=%22112%22%20fill=%22%230d0d0d%22/%3E%3Cg%20transform=%22translate%28-65.95%20129.37%29%20scale%280.5366%29%22%3E%3Cpath%20d=%22M190%20362C192%20252%20262%20132%20382%20110C482%2092%20556%20146%20598%20184C624%20207%20652%20214%20692%20197C764%20167%20824%20206%20832%20278%22%20fill=%22none%22%20stroke=%22url%28%23gi%29%22%20stroke-width=%2234%22%20stroke-linecap=%22round%22/%3E%3Cg%20stroke=%22url%28%23gi%29%22%20stroke-linecap=%22round%22%20stroke-width=%2217%22%3E%3Cpath%20d=%22M832%20285H1010%22/%3E%3Cpath%20d=%22M812%20317H1010%22/%3E%3Cpath%20d=%22M812%20348H1010%22/%3E%3C/g%3E%3Cg%20stroke=%22url%28%23gi%29%22%20stroke-linecap=%22round%22%20stroke-width=%2211%22%20stroke-opacity=%22.75%22%3E%3Cpath%20d=%22M706%20285H832%22/%3E%3Cpath%20d=%22M706%20317H812%22/%3E%3Cpath%20d=%22M706%20348H812%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
