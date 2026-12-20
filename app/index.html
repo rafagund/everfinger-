@@ -1186,6 +1186,24 @@ html.efaula:not(#efx) #v-ritmos{padding-bottom:calc(var(--efab,86px) + 70px)!imp
 
 .efst .efvslot{display:none!important}
 .efbar.vopen .efh-vid .ch.eflist{transform:none!important}
+
+/* Repertório: Sugeridas para você (3 cartões, fora do filtro fixo) */
+.efrg-sug{display:none!important}
+.efrg-sugs{margin:18px 0 22px;padding:18px;border-radius:22px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01))}
+.efrg-sugs header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 4px 14px}
+.efrg-sugs header small{font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#cfcdc8}
+.efrg-sugs header span{display:inline-flex;align-items:center;gap:8px;font:500 13px/1 Inter,system-ui,sans-serif;color:#9a9893}
+.efrg-sugs header span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--n)}
+.efrg-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.efrg-c{position:relative;display:grid;gap:5px;padding:16px 46px 16px 18px;border-radius:16px;border:1px solid rgba(255,255,255,.1);border-left:3px solid var(--n);background:rgba(10,10,10,.6);color:#f6f4f1;text-decoration:none;transition:border-color .2s,background .2s,transform .2s}
+.efrg-c:hover{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.2);border-left-color:var(--n);transform:translateY(-1px)}
+.efrg-c b{font:600 16px/1.2 Inter,system-ui,sans-serif;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.efrg-c span{font:400 13.5px/1.3 Inter,system-ui,sans-serif;color:#a9a7a1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.efrg-c i{font:500 12.5px/1.2 Inter,system-ui,sans-serif;font-style:normal;color:#f5c542;margin-top:4px}.efrg-c i.ok{color:#7fe8ae}
+.efrg-c em{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.16);color:#cfcdc8}
+.efrg-c em svg{width:13px;height:13px}
+@media (max-width:900px){.efrg-row{grid-template-columns:1fr}.efrg-sugs{padding:14px}}
+#v-repertorio .rp-filt{position:relative!important;top:auto!important}
 </style></head><body><title>Everfinger</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20512%20512%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22gi%22%20gradientUnits=%22userSpaceOnUse%22%20x1=%22190%22%20y1=%220%22%20x2=%221010%22%20y2=%220%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%233ddc84%22/%3E%3Cstop%20offset=%22.45%22%20stop-color=%22%23f5c542%22/%3E%3Cstop%20offset=%22.75%22%20stop-color=%22%23f08a3c%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23e0646c%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22512%22%20height=%22512%22%20rx=%22112%22%20fill=%22%230d0d0d%22/%3E%3Cg%20transform=%22translate%28-65.95%20129.37%29%20scale%280.5366%29%22%3E%3Cpath%20d=%22M190%20362C192%20252%20262%20132%20382%20110C482%2092%20556%20146%20598%20184C624%20207%20652%20214%20692%20197C764%20167%20824%20206%20832%20278%22%20fill=%22none%22%20stroke=%22url%28%23gi%29%22%20stroke-width=%2234%22%20stroke-linecap=%22round%22/%3E%3Cg%20stroke=%22url%28%23gi%29%22%20stroke-linecap=%22round%22%20stroke-width=%2217%22%3E%3Cpath%20d=%22M832%20285H1010%22/%3E%3Cpath%20d=%22M812%20317H1010%22/%3E%3Cpath%20d=%22M812%20348H1010%22/%3E%3C/g%3E%3Cg%20stroke=%22url%28%23gi%29%22%20stroke-linecap=%22round%22%20stroke-width=%2211%22%20stroke-opacity=%22.75%22%3E%3Cpath%20d=%22M706%20285H832%22/%3E%3Cpath%20d=%22M706%20317H812%22/%3E%3Cpath%20d=%22M706%20348H812%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -5461,7 +5479,7 @@ function compact(V,fromResize){if(!V||SKIP.includes(V.id))return;const hd=V.quer
  const T=window.EFTOP?EFTOP():20,REP=V.id==='v-repertorio'||(V.id==='v-ritmos'&&document.documentElement.dataset.vt!=='arpejo');
  const bar=V.querySelector(':scope>.efbar'),rows=[...V.querySelectorAll('.mmrow')];let row;
  if(REP){row=rows.find(r=>r.offsetHeight)}else{const L=V.querySelector('.mmrow.mmlast');row=ok(L)?L:rows.filter(ok).pop()}
- if(REP){V.style.marginTop='';hd.style.cssText='';const h=hd.offsetHeight;hd.style.cssText='height:0;margin:0;padding:0;visibility:hidden;transform:translateY('+(-h-40)+'px)';const nx=hd.nextElementSibling;if(nx&&row){const cm=()=>parseFloat(nx.style.marginTop)||0;const rc=row.querySelector('.chip')||row;for(let k=0;k<4;k++){const d=rc.getBoundingClientRect().top+scrollY-T;if(Math.abs(d)<1)break;nx.style.setProperty('margin-top',Math.min(0,cm()-d)+'px','important')}}V.classList.add('efcmp');const tb=document.querySelector('.topbar');if(tb)tb.classList.add('tbhide');if(!fromResize&&!busy){busy=true;dispatchEvent(new Event('resize'));busy=false}return}
+ if(REP){V.style.marginTop='';hd.style.cssText='';const h=hd.offsetHeight;hd.style.cssText='height:0;margin:0;padding:0;visibility:hidden;transform:translateY('+(-h-40)+'px)';const nx=hd.nextElementSibling;if(nx&&row){const cm=()=>parseFloat(nx.style.marginTop)||0;const rc=row.querySelector('.chip')||row;nx.style.removeProperty('margin-top');const ps=nx.style.getPropertyValue('position'),pp=nx.style.getPropertyPriority('position');nx.style.setProperty('position','static','important');const d=rc.getBoundingClientRect().top+scrollY-T;if(ps)nx.style.setProperty('position',ps,pp);else nx.style.removeProperty('position');if(d>1)nx.style.setProperty('margin-top',Math.min(0,-d)+'px','important')}V.classList.add('efcmp');const tb=document.querySelector('.topbar');if(tb)tb.classList.add('tbhide');if(!fromResize&&!busy){busy=true;dispatchEvent(new Event('resize'));busy=false}return}
  if(V.id==='v-ritmos'){if(hd.style.height)hd.style.cssText='';const nx=hd.nextElementSibling;if(nx)nx.style.marginTop=''}
  V.style.marginTop='';const el=hd,cur=()=>parseFloat(el.style.marginTop)||0;
  for(let k=0;k<4;k++){const want=bar?bar.getBoundingClientRect().bottom+(row?22:4):30;
@@ -6150,10 +6168,18 @@ function guide(){const v=$('#v-repertorio');if(!vis(v))return;const lv=myLv();co
  $$('.rp-card',v).forEach(c=>{if(c.dataset.efg)return;c.dataset.efg=1;const t=(c.querySelector('b')||{}).textContent;const s=(window.EFSONGS||{})[t];if(!s)return;const sl=s[1]-1,r=RIT.find(x=>x[0]===s[2]);let tag='',cls='';
   if(lv>=0&&sl<=lv&&done.has(s[2])){tag='Pronta para você';cls='ok'}else if(lv>=0&&sl<=lv){tag='Falta praticar '+(r?r[1]:'o ritmo');cls='mid'}else if(lv>=0){tag='Próximo nível';cls='far'}
   if(tag){const e=document.createElement('em');e.className='efrg '+cls;e.textContent=tag;(c.querySelector('div')||c).appendChild(e)}});
- if(!v.querySelector('.efrg-sug')&&lv>=0){const S=Object.entries(window.EFSONGS||{});const pick=S.find(([,x])=>x[1]-1===lv&&done.has(x[2]))||S.find(([,x])=>x[1]-1===lv);if(!pick)return;const r=RIT.find(x=>x[0]===pick[1][2]);
-  const box=document.createElement('a');box.className='efrg-sug';box.href='https://chordify.net/search/'+encodeURIComponent(pick[0]+' '+pick[1][0]);box.target='_blank';box.rel='noopener';
-  box.innerHTML='<small>Sugerida para você</small><b>'+esc(pick[0])+'</b><span>'+esc(pick[1][0])+' · '+(r?r[1]:'')+'</span><i>'+(done.has(pick[1][2])?'ritmo já praticado':'pratique o ritmo '+(r?r[1]:''))+'</i>';
-  const g=v.querySelector('.rp-filt');g&&g.appendChild(box)}}
+ sugBox(v,lv,done)}
+function sugBox(v,lv,done){const out=v.querySelector('#rp-out');if(!out)return;const q=v.querySelector('#rp-q');let box=v.querySelector('.efrg-sugs');
+ if(q&&q.value.trim()){if(box)box.hidden=true;return}const L=lv>=0?lv:0;const key=L+'|'+[...done].sort().join(',');
+ if(box&&box.dataset.k===key&&box.nextElementSibling===out){box.hidden=false;return}
+ const S=Object.entries(window.EFSONGS||{}).filter(([,x])=>x[1]-1===L&&RIT.some(y=>y[0]===x[2]));const used=new Set(),pk=[];
+ const add=f=>{for(const e of S){if(pk.length>=3)return;if(pk.includes(e)||used.has(e[1][2])||!f(e))continue;pk.push(e);used.add(e[1][2])}};
+ add(([,x])=>done.has(x[2]));add(()=>true);if(pk.length<3)S.forEach(e=>{if(pk.length<3&&!pk.includes(e))pk.push(e)});if(!pk.length)return;
+ if(!box){box=document.createElement('section');box.className='efrg-sugs';box.setAttribute('aria-label','Sugeridas para você')}
+ box.dataset.k=key;box.hidden=false;box.style.setProperty('--n',NVC[L]);
+ box.innerHTML='<header><small>Sugeridas para você</small><span>Nível '+NV[L]+'</span></header><div class="efrg-row">'+pk.map(([n,x])=>{const r=RIT.find(y=>y[0]===x[2]),ok=done.has(x[2]);
+  return '<a class="efrg-c" href="https://chordify.net/search/'+encodeURIComponent(n+' '+x[0])+'" target="_blank" rel="noopener"><b>'+esc(n)+'</b><span>'+esc(x[0]||'')+(r?(x[0]?' · ':'')+r[1]:'')+'</span><i class="'+(ok?'ok':'')+'">'+(ok?'Ritmo já praticado':r?'Pratique o ritmo '+r[1]:'Ver a cifra')+'</i><em aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h7v7M13 3L4 12"/></svg></em></a>'}).join('')+'</div>';
+ out.before(box);const old=v.querySelector('.efrg-sug');old&&old.remove()}
 setInterval(guide,1200);
 
 /* ---------- 7. pratica com feedback (microfone) ---------- */
@@ -6181,6 +6207,7 @@ new MutationObserver(ms=>{ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType==
 function vidSlot(ov){return;/* Rafael 19/12: sem o espaço reservado do vídeo */const A=window.EF_AULAS||{};const h=ov.querySelector('.efsay h2');const k=h?h.textContent.trim():'';if(A[k]||A['*']||ov.querySelector('.efvslot'))return;
  const d=document.createElement('div');d.className='efvslot';d.innerHTML='<div class="efvslot-p">'+I.play+'</div><b>Vídeo do Professor</b><span>'+esc(k)+'</span><small>Em breve: ao clicar em Abrir, o seu vídeo sobre este tema abre aqui em tela cheia.</small>';ov.appendChild(d)}
 
+document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('#rp-rit [data-r],#rp-lv [data-l],#rp-all [data-l]');if(!c)return;setTimeout(()=>{const v=$('#v-repertorio');if(v&&scrollY>40)window.scrollTo({top:0,behavior:'smooth'})},60)},true);
 /* ---------- inicio ---------- */
 if(L.get('aula',false))setTimeout(()=>toggleAula(true),400);
 setTimeout(()=>{if(!L.get('onb',null)&&!$$('.study').some(vis)&&!vis($('#rvlogin')))onboarding()},1600);
