@@ -1218,6 +1218,38 @@ img{-webkit-user-drag:none}
 #efk .efk-foot{display:flex;gap:18px;justify-content:flex-end;padding:10px 14px 4px;border-top:1px solid rgba(255,255,255,.07);margin-top:6px;font:500 11.5px/1 Inter,system-ui,sans-serif;color:#77756f}
 #efk .efk-foot kbd{margin-right:6px;padding:3px 6px;font-size:10.5px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* ---------- tour de boas-vindas ---------- */
+#eftour{position:fixed;inset:0;z-index:10300;opacity:0;transition:opacity .35s}
+#eftour.on{opacity:1}#eftour.out{opacity:0;pointer-events:none}
+#eftour .eft-hole{position:fixed;border-radius:18px;box-shadow:0 0 0 9999px rgba(0,0,0,.66),0 0 0 1px rgba(250,249,245,.35),0 0 40px 4px rgba(250,249,245,.08);transition:left .5s cubic-bezier(.2,.8,.2,1),top .5s cubic-bezier(.2,.8,.2,1),width .5s cubic-bezier(.2,.8,.2,1),height .5s cubic-bezier(.2,.8,.2,1),border-radius .5s;pointer-events:none}
+#eftour.hero .eft-hole{box-shadow:0 0 0 9999px rgba(0,0,0,.72);border-radius:50%}
+#eftour .eft-card{position:fixed;box-sizing:border-box;padding:22px 22px 18px;border-radius:24px;background:linear-gradient(180deg,rgba(30,30,29,.9),rgba(15,15,14,.88));-webkit-backdrop-filter:blur(28px) saturate(1.5);backdrop-filter:blur(28px) saturate(1.5);border:1px solid rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 30px 80px rgba(0,0,0,.6);color:#FAF9F5;font-family:Inter,system-ui,sans-serif;outline:0;opacity:0;transform:translateY(8px) scale(.98);transition:left .5s cubic-bezier(.2,.8,.2,1),top .5s cubic-bezier(.2,.8,.2,1)}
+#eftour .eft-card.in{opacity:1;transform:none;transition:left .5s cubic-bezier(.2,.8,.2,1),top .5s cubic-bezier(.2,.8,.2,1),opacity .35s .12s,transform .45s .12s cubic-bezier(.2,.8,.2,1)}
+#eftour .eft-n{display:block;min-height:14px;font:600 11px/14px Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#9a988f;margin-bottom:8px}
+#eftour h3{margin:0 0 8px;font:700 22px/1.15 Inter,system-ui,sans-serif;letter-spacing:-.025em}
+#eftour.hero h3{font-size:clamp(26px,3.2vw,34px);background:linear-gradient(90deg,#3ddc84,#f5c542,#ff8a3d,#e0646c);-webkit-background-clip:text;background-clip:text;color:transparent}
+#eftour p{margin:0;font:400 14.5px/1.55 Inter,system-ui,sans-serif;color:#cfcdc6}
+#eftour .eft-dots{display:flex;gap:6px;margin:16px 0 14px}
+#eftour .eft-dots i{width:6px;height:6px;border-radius:99px;background:rgba(250,249,245,.22);transition:width .35s,background .35s}
+#eftour .eft-dots i.on{width:20px;background:#FAF9F5}
+#eftour .eft-acts{display:flex;align-items:center;gap:8px}
+#eftour .eft-acts span{flex:1}
+#eftour .eft-acts .efgo2,#eftour .eft-acts .efsec2{height:40px;padding:0 18px;font-size:13.5px}
+#eftour .eft-skip{border:0;background:none;color:#9a988f;font:500 13.5px Inter,system-ui,sans-serif;cursor:pointer;padding:8px 4px}
+#eftour .eft-skip:hover{color:#FAF9F5}
+html.eft-on .efh-rack{pointer-events:none}
+@media (max-width:480px){#eftour .eft-card{padding:18px 18px 14px;border-radius:20px}#eftour h3{font-size:19px}#eftour p{font-size:14px}}
+@media (prefers-reduced-motion:reduce){#eftour .eft-hole,#eftour .eft-card,#eftour .eft-card.in{transition:opacity .2s}}
+/* ---------- semana: resumo ---------- */
+.efj-wsum{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:0 0 22px;border:1px solid rgba(255,255,255,.09);border-radius:18px;overflow:hidden}
+.efj-wsum>div{padding:14px 16px;display:grid;gap:4px;min-width:0}.efj-wsum>div+div{border-left:1px solid rgba(255,255,255,.09)}
+.efj-wsum b{font:700 26px/1 Inter,system-ui,sans-serif;letter-spacing:-.03em;color:var(--efw,#FAF9F5);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.efj-wsum b small{font-size:13px;font-weight:500;color:#8f8d87;letter-spacing:0}
+.efj-wsum span{font:500 12px/1.3 Inter,system-ui,sans-serif;color:#9a988f}
+.efj-wsum em{font-style:normal;font-weight:700;margin-left:4px;color:#9a988f}.efj-wsum em.up{color:#3ddc84}.efj-wsum em.dn{color:#e0646c}
+.efsx .efj-week em i{transition-delay:calc(var(--j,0)*70ms)}
+.efj-week>div:hover em{box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+@media (max-width:700px){.efj-wsum{grid-template-columns:1fr 1fr}.efj-wsum>div:nth-child(3){border-left:0}.efj-wsum>div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.09)}.efj-wsum b{font-size:22px}}
 </style></head><body><title>Everfinger</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20512%20512%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22gi%22%20gradientUnits=%22userSpaceOnUse%22%20x1=%22190%22%20y1=%220%22%20x2=%221010%22%20y2=%220%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%233ddc84%22/%3E%3Cstop%20offset=%22.45%22%20stop-color=%22%23f5c542%22/%3E%3Cstop%20offset=%22.75%22%20stop-color=%22%23f08a3c%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23e0646c%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22512%22%20height=%22512%22%20rx=%22112%22%20fill=%22%230d0d0d%22/%3E%3Cg%20transform=%22translate%28-65.95%20129.37%29%20scale%280.5366%29%22%3E%3Cpath%20d=%22M190%20362C192%20252%20262%20132%20382%20110C482%2092%20556%20146%20598%20184C624%20207%20652%20214%20692%20197C764%20167%20824%20206%20832%20278%22%20fill=%22none%22%20stroke=%22url%28%23gi%29%22%20stroke-width=%2234%22%20stroke-linecap=%22round%22/%3E%3Cg%20stroke=%22url%28%23gi%29%22%20stroke-linecap=%22round%22%20stroke-width=%2217%22%3E%3Cpath%20d=%22M832%20285H1010%22/%3E%3Cpath%20d=%22M812%20317H1010%22/%3E%3Cpath%20d=%22M812%20348H1010%22/%3E%3C/g%3E%3Cg%20stroke=%22url%28%23gi%29%22%20stroke-linecap=%22round%22%20stroke-width=%2211%22%20stroke-opacity=%22.75%22%3E%3Cpath%20d=%22M706%20285H832%22/%3E%3Cpath%20d=%22M706%20317H812%22/%3E%3Cpath%20d=%22M706%20348H812%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -5696,6 +5728,7 @@ const chordsDone=()=>Object.entries(prog.chords).filter(([,v])=>v>=DOM_CH).map((
 const ritsDone=()=>Object.entries(prog.rits).filter(([,v])=>v>=DOM_R).map(([k])=>k);
 const bpmTime=(r,min)=>Object.entries(prog.bpm).filter(([k])=>{const[a,b]=k.split('@');return a===r&&+b>=min}).reduce((a,[,v])=>a+v,0);
 
+
 /* ---------- papel (teste): professor ou aluno. Na versao final vem da conta (assinatura do professor). ---------- */
 /* Rafael 19/12: conta Admin escolhe ver como Professor ou Aluno; as outras contas (ex.: cliente) veem como Professor */
 const isAdm=()=>document.documentElement.classList.contains('rvadm')||!/(^|\.)everfinger\.com\.br$/.test(location.hostname);
@@ -5740,6 +5773,7 @@ function checkMedals(){let nw=null;CHS.forEach(c=>{if(medals[c.id])return;const 
 /* ---------- toast ---------- */
 function toast(m,ic){let t=$('#efp-toast');if(!t){t=document.createElement('div');t.id='efp-toast';t.setAttribute('role','status');document.body.appendChild(t)}t.innerHTML=(ic||I.medal)+'<span>'+esc(m)+'</span>';t.classList.remove('on');void t.offsetWidth;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),4200)}
 
+
 /* ---------- paginas do "Seu espaço": cada item do menu abre sozinho, no conceito das Trilhas (tela cheia, editorial) ---------- */
 let hub=null,hubTab='jornada';
 const TT={jornada:'Minha Jornada',desafios:'Desafios',professor:'Professor',resumo:'Resumo da aula'};
@@ -5774,6 +5808,10 @@ const list=(h,rows)=>'<div class="efsx-list">'+(h?'<b>'+h+'</b>':'')+rows.map((r
 /* ---------- Minha Jornada ---------- */
 function ring(p,sz,sw,id){const r=(sz-sw)/2,C=2*Math.PI*r;return '<svg class="efj-ring" viewBox="0 0 '+sz+' '+sz+'" width="'+sz+'" height="'+sz+'" aria-hidden="true"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3ddc84"/><stop offset=".45" stop-color="#f5c542"/><stop offset=".75" stop-color="#f0904a"/><stop offset="1" stop-color="#e0646c"/></linearGradient></defs><circle cx="'+sz/2+'" cy="'+sz/2+'" r="'+r+'" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="'+sw+'"/><circle class="efj-arc" cx="'+sz/2+'" cy="'+sz/2+'" r="'+r+'" fill="none" stroke="url(#'+id+')" stroke-width="'+sw+'" stroke-linecap="round" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+C.toFixed(1)+'" data-to="'+(C*(1-Math.min(1,p))).toFixed(1)+'" transform="rotate(-90 '+sz/2+' '+sz/2+')"/></svg>'}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-onb]');if(b){e.preventDefault();onboarding()}});
+function wkSum(wk,goal){const tot=wk.reduce((s,w)=>s+w[1],0);let prev=0;const d=new Date();for(let i=13;i>=7;i--){const x=new Date(d);x.setDate(d.getDate()-i);prev+=mins(prog.days[day(x)]||0)}
+ const nd=wk.filter(w=>w[1]>0).length,hit=wk.filter(w=>w[1]>=goal).length,best=wk.reduce((a,w)=>w[1]>a[1]?w:a,wk[0]);const DN=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+ const ch=prev?Math.round((tot-prev)/prev*100):null;const cmp=ch===null?(tot?'<em class="up">primeira semana</em>':'<em>comece hoje</em>'):'<em class="'+(ch>=0?'up':'dn')+'">'+(ch>=0?'▲ ':'▼ ')+Math.abs(ch)+'%</em>';
+ return '<div class="efj-wsum"><div><b>'+tot+'<small> min</small></b><span>na semana '+cmp+'</span></div><div><b>'+nd+'<small>/7</small></b><span>dias com prática</span></div><div><b>'+hit+'<small>/7</small></b><span>metas cumpridas</span></div><div><b>'+(best[1]?(best[2]?'Hoje':DN[best[0].getDay()]):'–')+'</b><span>'+(best[1]?'melhor dia, '+best[1]+' min':'melhor dia')+'</span></div></div>'}
 function vJornada(B){prog=P();const lv=myLv(),goal=(L.get('onb',{})||{}).min||20,today=mins(prog.days[day()]);const sq=streak(),tot=totalMin();
  const wk=[];const d=new Date();for(let i=6;i>=0;i--){const x=new Date(d);x.setDate(d.getDate()-i);wk.push([x,mins(prog.days[day(x)]||0),i===0])}
  const mx=Math.max(goal*1.3,...wk.map(w=>w[1]));const L0=lv<0?0:lv;const cd=chordsDone(),rd=ritsDone();
@@ -5787,7 +5825,7 @@ function vJornada(B){prog=P();const lv=myLv(),goal=(L.get('onb',{})||{}).min||20
  B.innerHTML=fold({k:lv>=0?'Nível '+NV[lv]:'Seu espaço',t:'Minha Jornada',p:'Hoje você tocou '+today+' de '+goal+' min. '+sq+' dia'+(sq===1?'':'s')+' seguido'+(sq===1?'':'s')+', '+tot+' min no total.',
   acts:go('Praticar','data-go="'+(nxt?'ritmos':'acordes')+'"',1)+go('Desafios','data-open="desafios"')+go('Por onde começar','data-onb'),
   side:'<div class="efj-ringw">'+ring(today/goal,200,7,'efjg1')+'<div class="efj-rt"><b>'+today+'</b><span>de '+goal+' min</span><small>hoje</small></div></div>'+list('Próximos passos',steps),more:'Seu progresso'})+
- sec('Esta semana','<div class="efj-week" style="--gy:'+(goal/mx*100).toFixed(1)+'%">'+wk.map(([x,v,t])=>'<div class="'+(t?'td ':'')+(v>=goal?'ok':'')+'"><em><i style="--h:'+(v?Math.max(3,v/mx*100):0).toFixed(1)+'%"></i></em><span>'+(t?'Hoje':['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'][x.getDay()])+'</span><small>'+(v?v+' min':'–')+'</small></div>').join('')+'</div>','meta de '+goal+' min por dia')+
+ sec('Esta semana',wkSum(wk,goal)+'<div class="efj-week" style="--gy:'+(goal/mx*100).toFixed(1)+'%">'+wk.map(([x,v,t],j)=>'<div style="--j:'+j+'" title="'+(v?v+' min':'sem prática')+'" class="'+(t?'td ':'')+(v>=goal?'ok':'')+'"><em><i style="--h:'+(v?Math.max(3,v/mx*100):0).toFixed(1)+'%"></i></em><span>'+(t?'Hoje':['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'][x.getDay()])+'</span><small>'+(v?v+' min':'–')+'</small></div>').join('')+'</div>','meta de '+goal+' min por dia')+
  sec('Ritmos','<div class="efj-rits">'+[0,1,2].map(l=>'<div class="efj-lv'+(lv>=0&&l>lv?' lk':'')+'" style="--c:'+NVC[l]+'">'+list(NV[l],RIT.filter(r=>r[2]===l).map(r=>{const v=prog.rits[r[0]]||0,p=Math.min(1,v/DOM_R);return {t:r[1],r:p>=1?'concluído':v?mins(v)+' de 3 min':'',p,c:NVC[l],cls:p>=1?'ok':''}}))+'</div>').join('')+'</div>',rd.length+' de 13 concluídos · 3 min concluem um ritmo')+
  sec('Acordes',Object.keys(prog.chords).length?'<div class="efj-chs">'+Object.entries(prog.chords).sort((a,b)=>b[1]-a[1]).map(([k,v])=>{const p=Math.min(1,v/DOM_CH);const m=/^([A-G][#b♯♭]?)(.*)$/.exec(k)||[0,k,''];return '<span class="'+(p>=1?'ok':'')+'" style="--p:'+p+'" title="'+mins(v)+' min"><b>'+esc(m[1])+(m[2]?'<sub>'+esc(m[2])+'</sub>':'')+'</b><u></u><small>'+(p>=1?'dominado':(mins(v)||'&lt;1')+' min')+'</small></span>'}).join('')+'<i class="efj-rep" aria-hidden="true"></i></div>':'<p class="efsx-mut">Abra um acorde e pratique em "No braço" ou "Praticar". Os acordes aparecem aqui.</p>',cd.length+' dominados · 2 min dominam um acorde')+
  (tk.length?sec('Tarefas do Professor',list('',tk.map(t=>({t:esc(t.x),r:t.ok?'feita':'',cls:t.ok?'ok':''}))),isProf()?'prévia: tarefas de '+esc(sa.n):tk.filter(t=>t.ok).length+' de '+tk.length):'')+
@@ -5876,6 +5914,7 @@ function vProf(B){const D=PD();let sel=L.get('profsel',null);if(!D.al.find(a=>a.
   const del=B.querySelector('[data-del]');del.onclick=()=>{if(del.dataset.sure){D.al=D.al.filter(x=>x!==a);sel=null;sv()}else{del.dataset.sure=1;del.textContent='Confirmar remoção de '+a.n;setTimeout(()=>{if(del.isConnected){delete del.dataset.sure;del.textContent='Remover aluno'}},3000)}};
   B.querySelectorAll('[data-t]').forEach(c=>c.onchange=()=>{a.t[+c.dataset.t].ok=c.checked;L.set('prof',D)});B.querySelectorAll('[data-tx]').forEach(c=>c.onclick=e=>{e.preventDefault();a.t.splice(+c.dataset.tx,1);sv()})}}
 
+
 /* ---------- 2b. resumo da aula + WhatsApp (so assinatura do professor) ---------- */
 const TABN={inicio:'Início',trilhas:'Trilhas',acordes:'Acordes',pestanas:'Pestanas',escalas:'Escalas',caged:'CAGED',quintas:'Campo Harmônico',ritmos:'Ritmos',arpejo:'Dedilhado',repertorio:'Repertório',afinador:'Afinador',metronomo:'Metrônomo'};
 let SES=L.get('ses',null);
@@ -5896,6 +5935,7 @@ function waMsg(a,feito,notas,tarefas){const nm=a?a.n.split(' ')[0]:'';const L2=s
 function profSig(){const n=String(L.get('profnome','')||'').trim();return (n?'Prof. '+n.replace(/^prof(\.|essor)?\s+/i,''):'Seu Professor')+' · Everfinger'}
 const phoneOf=p=>{let d=String(p||'').replace(/\D/g,'');if(!d)return'';if(d.length<=11)d='55'+d.replace(/^0+/,'');return d};
 new MutationObserver(()=>{if(!document.documentElement.classList.contains('efaula')||!SES||SES.t1)return;const t=document.documentElement.getAttribute('data-vt')||RV.get('tab','');if(TABN[t]&&!SES.tabs.includes(t)){SES.tabs.push(t);L.set('ses',SES)}}).observe(document.documentElement,{attributes:true,attributeFilter:['data-vt']});
+
 
 /* ---------- cartão da aula (imagem estilo story para o WhatsApp) - Rafael 19/12 ---------- */
 const MES=['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
@@ -5957,6 +5997,7 @@ async function shareLesson(o){
   else if(k==='txt'){wa();toast('Abrindo o WhatsApp',I.wa)}
   else if(k==='dl'){const a2=document.createElement('a');a2.href=url;a2.download=nome;document.body.appendChild(a2);a2.click();a2.remove()}};
  ov.addEventListener('keydown',e=>{if(e.key==='Escape')close()});setTimeout(()=>{const f=ov.querySelector('.efgo2');f&&f.focus()},60)}
+
 function vResumo(B){if(!isProf()){hubTab='jornada';return render()}const D=PD();let sel=L.get('profsel',null);if(!D.al.find(a=>a.id===sel))sel=D.al[0]&&D.al[0].id;let a=D.al.find(x=>x.id===sel);
  const live=document.documentElement.classList.contains('efaula');const sl=sesLines();const dr=L.get('resdraft',{});
  const fv=dr.f!=null?dr.f:sl.join('\n'),tv=dr.t!=null?dr.t:(a?a.t.filter(t=>!t.ok).map(t=>t.x).join('\n'):'');
@@ -5999,6 +6040,7 @@ function onboarding(){/* Rafael 19/12: o aluno ja entra nivelado pelo plano comp
   B.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{close();if(window.tab)tab(b.dataset.tab)});
   B.querySelectorAll('[data-olv]').forEach(b=>b.onclick=()=>{lv=+b.dataset.olv;show()});
   B.querySelector('[data-go]').focus({preventScroll:true})};show()}
+
 
 /* ---------- 1. modo aula: botao elegante em todas as paginas ---------- */
 const AULA_NAV=[['trilhas','Trilhas'],['acordes','Acordes'],['pestanas','Pestanas'],['ritmos','Ritmos'],['escalas','Escalas'],['repertorio','Repertório'],['metronomo','Metrônomo'],['afinador','Afinador']];
@@ -6053,6 +6095,7 @@ function askRes(){const n=sesLines(),dur=SES&&SES.t1?Math.max(1,Math.round((SES.
  document.body.appendChild(m);requestAnimationFrame(()=>m.classList.add('on'));const close=()=>{m.classList.remove('on');setTimeout(()=>m.remove(),300)};
  m.onclick=e=>{const b=e.target.closest('[data-a]');if(!b){if(e.target===m)close();return}close();if(b.dataset.a==='go')setTimeout(()=>openHub('resumo'),200);else toast('Resumo salvo. Abra quando quiser em Professor › Resumo da aula',I.wa)};
  m.addEventListener('keydown',e=>{if(e.key==='Escape')close()});setTimeout(()=>{const f=m.querySelector('.efgo2');f&&f.focus()},60)}
+
 /* ---------- 10. lembretes de desafio (no aparelho do aluno) ---------- */
 const REM=()=>Object.assign({on:false,h:19},L.get('rem',{}));
 const remOpen=()=>CHS.filter(c=>!medals[c.id]);
@@ -6080,6 +6123,7 @@ function remBox(B){if(!B||B.querySelector('.efrem'))return;const r=REM(),sup='No
  sw.onclick=async()=>{const R=REM();if(!R.on){if(sup&&Notification.permission==='default'){try{await Notification.requestPermission()}catch(e){}}R.on=true;L.set('remseen',CHS.map(c=>c.id));L.set('rem',R);sw.setAttribute('aria-checked','true');if(sup&&Notification.permission==='granted')remShow('Lembretes ligados','Você vai receber um aviso por dia às '+String(R.h).padStart(2,'0')+':00.');else toast('Lembretes ligados',I.medal)}else{R.on=false;L.set('rem',R);sw.setAttribute('aria-checked','false')}};
  sel.onchange=()=>{const R=REM();R.h=+sel.value;L.set('rem',R);L.set('remday','')}}
 {const _vD=vDesafios;vDesafios=function(B){_vD(B);if(!edit)remBox(B)}}
+
 /* ---------- 11. nuvem: alunos, tarefas, anotacoes e desafios do Professor na conta (Firestore) ---------- */
 if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.ef==='desafios')openDes()});
 const CLOUD={ok:false,busy:false,err:'',keys:['prof','chs','profnome']};
@@ -6105,6 +6149,7 @@ const CLOUD={ok:false,busy:false,err:'',keys:['prof','chs','profnome']};
    n.textContent=A()?(CLOUD.ok?'Salvo na nuvem da sua conta: aparece em qualquer aparelho em que você entrar.':(CLOUD.err?'Sem conexão com a nuvem agora; fica salvo neste aparelho e sincroniza depois.':n.textContent)):n.textContent})}
  window.efCloud={pull,push,state:()=>Object.assign({},CLOUD)};
  setInterval(note,1200);setTimeout(pull,2500);setInterval(()=>{if(!document.hidden)pull()},45000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});addEventListener('online',pull)})();
+
 /* ---------- Cmd/Ctrl + K: busca estilo Spotlight ---------- */
 (function(){
  const nrm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -6121,6 +6166,8 @@ const CLOUD={ok:false,busy:false,err:'',keys:['prof','chs','profnome']};
   if(pr)A.push({g:'Ações',ic:'act',l:'Praticar',s:'Abrir a prática desta página',k:'praticar pratica tocar exercicio',go:()=>pr.click()});
   if(isProf())A.push({g:'Ações',ic:'act',l:aula?'Sair do Modo Aula':'Modo Aula',s:aula?'Encerrar a aula':'Começar a aula',k:'modo aula aula comecar iniciar sair encerrar',kb:'M',go:()=>toggleAula()});
   if(isProf())A.push({g:'Ações',ic:'act',l:'Resumo da aula',s:'Professor',k:'resumo aula whatsapp enviar cartao',go:()=>openHub('resumo')});
+  A.push({g:'Ações',ic:'act',l:L.get('snd',true)?'Desligar sons da interface':'Ligar sons da interface',s:'Cliques e avisos sutis',k:'sons som audio cliques silencio mudo desligar ligar',go:()=>sndToggle()});
+  A.push({g:'Ações',ic:'act',l:'Tour do app',s:'Conhecer o Everfinger em 1 minuto',k:'tour ajuda boas vindas como usar',go:()=>window.efTour&&window.efTour()});
   A.push({g:'Ações',ic:'act',l:'Minha Jornada',s:'Seu espaço',k:'minha jornada progresso por onde comecar',go:()=>openHub('jornada')});
   A.push({g:'Ações',ic:'act',l:'Desafios',s:'Seu espaço',k:'desafios metas lembretes',go:()=>openHub('desafios')});
   if(isProf())A.push({g:'Ações',ic:'act',l:'Professor',s:'Alunos e tarefas',k:'professor alunos tarefas cadastrar',go:()=>openHub('professor')});
@@ -6150,7 +6197,7 @@ const CLOUD={ok:false,busy:false,err:'',keys:['prof','chs','profnome']};
    o+='<button type="button" role="option" data-i="'+i+'"><i>'+(IC[x.ic]||IC.item)+'</i><span><b>'+esc(x.l)+'</b>'+(x.s?'<small>'+esc(x.s)+'</small>':'')+'</span>'+(x.kb?'<kbd>'+x.kb+'</kbd>':'<em>↵</em>')+'</button>'});
   o+='<div class="efk-foot"><span><kbd>↑↓</kbd>navegar</span><span><kbd>↵</kbd>abrir</span><span><kbd>esc</kbd>fechar</span></div>';list.innerHTML=o;mark()}
  function pick(i){const x=hits[i];if(!x)return;close(1);setTimeout(()=>{try{x.go()}catch(er){}},120)}
- function open(){if(!ov)build();if(ov.classList.contains('on')){inp.select();return}last=document.activeElement;inp.value='';draw();ov.classList.add('on');document.documentElement.classList.add('efk-on');inp.focus();setTimeout(()=>{if(document.activeElement!==inp)inp.focus()},30)}
+ function open(){if(!ov)build();if(ov.classList.contains('on')){inp.select();return}last=document.activeElement;inp.value='';draw();ov.classList.add('on');document.documentElement.classList.add('efk-on');window.efSnd&&efSnd('open');inp.focus();setTimeout(()=>{if(document.activeElement!==inp)inp.focus()},30)}
  function close(keepFocus){if(!ov||!ov.classList.contains('on'))return;ov.classList.remove('on');document.documentElement.classList.remove('efk-on');inp.blur();if(!keepFocus&&last&&last.focus)try{last.focus({preventScroll:true})}catch(er){}}
  window.efCmdK={open,close};
  window.addEventListener('keydown',e=>{const tg=e.target,typing=tg&&(tg.tagName==='INPUT'||tg.tagName==='TEXTAREA'||tg.tagName==='SELECT'||tg.isContentEditable);
@@ -6159,6 +6206,7 @@ const CLOUD={ok:false,busy:false,err:'',keys:['prof','chs','profnome']};
  const hook=()=>{const q=$('#qsrch');if(!q||q.dataset.efk)return;q.dataset.efk=1;q.readOnly=true;q.addEventListener('pointerdown',e=>{e.preventDefault();open()});q.addEventListener('focus',()=>{if(!(ov&&ov.classList.contains('on'))){q.blur();open()}})};
  hook();setTimeout(hook,1500);
 })();
+
 /* ---------- pill Aula: CTA "Listas" no lugar do chevron ---------- */
 (function(){
  const LI='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="14" height="4" rx="1.6"/><path d="M4.5 11h11M6 14.5h8" opacity=".75"/></svg>';
@@ -6167,6 +6215,67 @@ const CLOUD={ok:false,busy:false,err:'',keys:['prof','chs','profnome']};
  function run(){document.querySelectorAll('.efbar .efh-vid .ch').forEach(ch=>{const v=ch.closest('.view');let l=(v&&LB[v.id])||'Opções';if(v&&v.id==='v-ritmos'&&document.documentElement.getAttribute('data-vt')==='arpejo')l='Dedilhados';if(ch.dataset.efl===l)return;ch.dataset.efl=l;ch.classList.add('eflist');ch.setAttribute('aria-label','Escolher '+l.toLowerCase());ch.innerHTML=LI+'<span>'+l+'</span>'+CV;const p=ch.closest('.efh-vid');p&&p.classList.add('haslist')})}
  run();setInterval(run,1000);
 })();
+
+/* ---------- tour de boas-vindas (spotlight) ---------- */
+const TOUR_STEPS=()=>{const mac=/Mac|iPhone|iPad/.test(navigator.platform);return [
+ {t:'Bem-vindo ao Everfinger',p:'Em menos de um minuto você conhece o app. Use as setas do teclado ou os botões abaixo.',hero:1},
+ {sel:'#v-inicio .efh-rack .efc',all:1,t:'Acesso rápido',p:'Arraste para os lados ou use as setas. Toque em Abrir para ver o tema e Praticar para começar.'},
+ {sel:'#v-inicio .efh-vid',t:'Aula do tema',p:'Aqui fica a aula do tema. Em Listas você escolhe a parte que quer estudar.'},
+ {sel:'#v-inicio .efh-lv',t:'Seu nível',p:'O app mostra o conteúdo do seu nível. Você pode trocar quando quiser.'},
+ {sel:'.topbar .srch',t:'Busca rápida',p:'Aperte '+(mac?'⌘K':'Ctrl K')+' em qualquer tela para achar um acorde, um ritmo, uma música ou uma ação.'},
+ {sel:'aside.side nav.tabs',t:'Menu',p:'Todas as seções do curso. No computador você pode arrastar o menu para a esquerda, a direita ou embaixo.'},
+ {sel:'.efp-nav',all:1,t:'Seu espaço',p:'Minha Jornada mostra seu progresso, Desafios guarda suas metas e lembretes.'+(isProf()?' Professor reúne seus alunos.':'')},
+ {sel:'#efaulafab',prof:1,t:'Modo Aula',p:'Para dar aula com o app: a tela fica limpa, o tempo da aula corre e no fim o resumo sai pronto para o WhatsApp. Atalho: M.'},
+ {sel:'.thsw',t:'Tema claro ou escuro',p:'Troque a aparência aqui, ou deixe seguir o seu aparelho.'},
+ {t:'Tudo pronto',p:'Bons estudos! Quer uma sugestão de por onde começar no seu nível?',hero:1,end:1}]};
+function tourRect(s){if(!s.sel)return null;const els=s.all?[...document.querySelectorAll(s.sel)]:[document.querySelector(s.sel)];const R=els.filter(e=>e&&vis(e)).map(e=>e.getBoundingClientRect()).filter(r=>r.width>4&&r.height>4&&r.bottom>0&&r.top<innerHeight);
+ if(!R.length)return null;const l=Math.min(...R.map(r=>r.left)),t=Math.min(...R.map(r=>r.top)),r=Math.max(...R.map(r=>r.right)),b=Math.max(...R.map(r=>r.bottom));return {l:Math.max(6,l),t:Math.max(6,t),r:Math.min(innerWidth-6,r),b:Math.min(innerHeight-6,b)}}
+function tour(force){if($('#eftour'))return;if(!force&&L.get('tour',0))return;
+ const go=()=>{if(window.tab&&!vis($('#v-inicio')))tab('inicio');if(typeof hub!=='undefined'&&hub&&hub.classList.contains('on'))closeHub()};go();
+ const S=TOUR_STEPS().filter(s=>!(s.prof&&!isProf()));let i=0,list=S;
+ const ov=document.createElement('div');ov.id='eftour';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Tour do Everfinger');
+ ov.innerHTML='<div class="eft-hole"></div><div class="eft-card" tabindex="-1"><small class="eft-n"></small><h3></h3><p></p><div class="eft-dots"></div><div class="eft-acts"><button type="button" class="eft-skip" data-a="skip">Pular</button><span></span><button type="button" class="efsec2" data-a="back">Voltar</button><button type="button" class="efgo2" data-a="next">Próximo</button></div></div>';
+ document.body.appendChild(ov);document.documentElement.classList.add('eft-on');
+ const hole=ov.querySelector('.eft-hole'),card=ov.querySelector('.eft-card');
+ const steps=()=>list.filter(s=>s.hero||tourRect(s));
+ function show(){list=S;const V=steps();if(i>=V.length)i=V.length-1;if(i<0)i=0;const s=V[i],r=s.hero?null:tourRect(s);
+  card.querySelector('.eft-n').textContent=s.hero?'':(i+' de '+(V.length-2));card.querySelector('h3').textContent=s.t;card.querySelector('p').textContent=s.p;
+  card.querySelector('.eft-dots').innerHTML=V.map((x,k)=>'<i'+(k===i?' class="on"':'')+'></i>').join('');
+  const nb=card.querySelector('[data-a=next]'),bb=card.querySelector('[data-a=back]');nb.textContent=s.end?'Por onde começar':(i===0?'Começar o tour':'Próximo');bb.style.visibility=i===0?'hidden':'';
+  card.querySelector('[data-a=skip]').textContent=s.end?'Fechar':'Pular';
+  ov.classList.toggle('hero',!r);card.classList.remove('in');void card.offsetWidth;
+  if(r){const pad=10;const H={l:r.l-pad,t:r.t-pad,w:r.r-r.l+pad*2,h:r.b-r.t+pad*2};Object.assign(hole.style,{left:H.l+'px',top:H.t+'px',width:H.w+'px',height:H.h+'px'});
+   const cw=Math.min(380,innerWidth-32),ch=card.offsetHeight||220;let x=H.l+H.w/2-cw/2,y;
+   if(H.t+H.h+16+ch<innerHeight-10)y=H.t+H.h+16;else if(H.t-16-ch>10)y=H.t-16-ch;else{y=Math.max(10,(innerHeight-ch)/2);x=H.l+H.w+16+cw<innerWidth?H.l+H.w+16:H.l-16-cw}
+   x=Math.max(16,Math.min(innerWidth-cw-16,x));y=Math.max(10,Math.min(innerHeight-ch-10,y));Object.assign(card.style,{left:x+'px',top:y+'px',width:cw+'px'})}
+  else{Object.assign(hole.style,{left:innerWidth/2+'px',top:innerHeight/2+'px',width:'0px',height:'0px'});const cw=Math.min(460,innerWidth-32);Object.assign(card.style,{width:cw+'px',left:(innerWidth-cw)/2+'px',top:Math.max(10,(innerHeight-(card.offsetHeight||260))/2)+'px'})}
+  requestAnimationFrame(()=>card.classList.add('in'));window.efSnd&&efSnd(i?'step':'open');setTimeout(()=>nb.focus({preventScroll:true}),60)}
+ function end(goOnb){L.set('tour',1);window.efSnd&&efSnd(goOnb?'done':'close');ov.classList.add('out');document.documentElement.classList.remove('eft-on');removeEventListener('resize',show);document.removeEventListener('keydown',key,true);setTimeout(()=>ov.remove(),350);
+  if(goOnb&&typeof onboarding==='function')setTimeout(onboarding,380);else if(!L.get('onb',null))L.set('onb',{seen:1,lv:myLv(),at:day()})}
+ function next(){const V=steps();if(V[i]&&V[i].end)return end(1);i++;show()}
+ function key(e){if(e.key==='Escape'){e.preventDefault();e.stopPropagation();end(0)}else if(e.key==='ArrowRight'||(e.key==='Enter'&&document.activeElement&&document.activeElement.dataset.a!=='skip'&&document.activeElement.dataset.a!=='back')){e.preventDefault();e.stopPropagation();next()}else if(e.key==='ArrowLeft'){e.preventDefault();e.stopPropagation();if(i>0){i--;show()}}}
+ ov.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;if(a==='skip')end(0);else if(a==='back'){if(i>0){i--;show()}}else next()});
+ document.addEventListener('keydown',key,true);addEventListener('resize',show);
+ setTimeout(()=>{ov.classList.add('on');show()},go&&!vis($('#v-inicio'))?500:60)}
+window.efTour=()=>tour(1);
+
+/* ---------- sons de interface (sutis, desligaveis) ---------- */
+let SX=null,SX_k=false;const sndOn=()=>L.get('snd',true);
+function snd(k){try{if(!sndOn()||document.hidden||$$('.study').some(vis))return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;SX=SX||new AC();if(SX.state==='suspended')SX.resume();
+ const t=SX.currentTime+.005,o=SX.destination;
+ const tone=(f,f2,d,g,ty,at)=>{at=at||0;const os=SX.createOscillator(),gn=SX.createGain();os.type=ty||'sine';os.frequency.setValueAtTime(f,t+at);if(f2)os.frequency.exponentialRampToValueAtTime(f2,t+at+d);gn.gain.setValueAtTime(0,t+at);gn.gain.linearRampToValueAtTime(g,t+at+.006);gn.gain.exponentialRampToValueAtTime(.0001,t+at+d);os.connect(gn).connect(o);os.start(t+at);os.stop(t+at+d+.02)};
+ if(k==='tap')tone(1800,900,.045,.035,'sine');
+ else if(k==='open'){tone(520,780,.16,.04,'sine');tone(1040,1560,.12,.012,'sine',.01)}
+ else if(k==='close')tone(700,420,.14,.035,'sine');
+ else if(k==='done'){tone(784,0,.5,.04,'sine');tone(1175,0,.6,.03,'sine',.09);tone(1568,0,.7,.018,'sine',.18)}
+ else if(k==='step')tone(1320,1500,.07,.028,'triangle')}catch(e){}}
+window.efSnd=snd;
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('button,.chip,[role=button],a.efgo2,.efc');if(!b||b.disabled)return;if(b.closest('.study,#rtb,#cvtb,#dtb,#mtb,#eftour'))return;snd('tap')},true);
+openHub=(o=>function(){const was=hub&&hub.classList.contains('on');const r=o.apply(this,arguments);if(!was)snd('open');return r})(openHub);
+closeHub=(o=>function(){const r=o.apply(this,arguments);snd('close');return r})(closeHub);
+toast=(o=>function(){const r=o.apply(this,arguments);snd('done');return r})(toast);
+function sndToggle(){const v=!sndOn();L.set('snd',v);toast(v?'Sons da interface ligados':'Sons da interface desligados')}
+
 /* ---------- 9. primeiro acesso ---------- */
 const Q=[{k:'ja',t:'Você já toca violão?',o:[['Nunca toquei',0],['Sei alguns acordes',0],['Toco com batidas e troco bem',1],['Toco pestana e várias batidas',2]]},
  {k:'gen',t:'O que você quer tocar?',o:[['Sertanejo e modão','country'],['Pop e rock','pop'],['Louvor','balada'],['MPB e bossa','bossa'],['Um pouco de tudo','pop']]},
@@ -6222,11 +6331,13 @@ function vidSlot(ov){return;/* Rafael 19/12: sem o espaço reservado do vídeo *
  const d=document.createElement('div');d.className='efvslot';d.innerHTML='<div class="efvslot-p">'+I.play+'</div><b>Vídeo do Professor</b><span>'+esc(k)+'</span><small>Em breve: ao clicar em Abrir, o seu vídeo sobre este tema abre aqui em tela cheia.</small>';ov.appendChild(d)}
 
 document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('#rp-rit [data-r],#rp-lv [data-l],#rp-all [data-l]');if(!c)return;setTimeout(()=>{const v=$('#v-repertorio');if(v&&scrollY>40)window.scrollTo({top:0,behavior:'smooth'})},60)},true);
+
 /* ---------- inicio ---------- */
 if(L.get('aula',false))setTimeout(()=>toggleAula(true),400);
-setTimeout(()=>{if(!L.get('onb',null)&&!$$('.study').some(vis)&&!vis($('#rvlogin')))onboarding()},1600);
+setTimeout(()=>{if($$('.study').some(vis)||vis($('#rvlogin')))return;if(!L.get('tour',0))tour();else if(!L.get('onb',null))onboarding()},1600);
 
 /* ---------- 10. app instalavel + offline ---------- */
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&window.EF_SW){navigator.serviceWorker.register(window.EF_SW).catch(()=>{})}
 })();
+
 </script></body></html>
