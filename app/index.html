@@ -1261,6 +1261,13 @@ html.eft-on .efh-rack{pointer-events:none}
 @keyframes efwaglow{50%{box-shadow:0 0 0 6px rgba(61,220,132,.16)}}
 @media (max-width:700px){#efsx-al>header span{width:100%;justify-content:space-between}#efsx-al .efsx-wanext{display:none}#efsx-al .efsx-wa{width:100%;justify-content:center}}
 @media (prefers-reduced-motion:reduce){#efsx-al .efsx-wa{animation:none}}
+/* barra superior inteira: sem emenda no meio */
+html body .topbar.tbsplit.tbfull::before{width:calc(50% + 1px)!important;background-size:200% 100%!important;background-position:0 0!important;box-shadow:var(--lg-drop)!important}
+html body .topbar.tbsplit.tbfull::after{background-size:200% 100%!important;background-position:100% 0!important;box-shadow:var(--lg-drop)!important}
+html body .topbar.tbsplit.tbfull{box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)!important;border-radius:999px}
+html body .topbar.tbsplit::before{background-size:200% 100%!important;background-position:0 0!important}
+html body .topbar.tbsplit::after{background-size:200% 100%!important;background-position:100% 0!important}
+html body .topbar.tbsplit:not(.tbfull)::before,html body .topbar.tbsplit:not(.tbfull)::after{transition:width .7s cubic-bezier(.65,0,.25,1),border-radius .7s ease,box-shadow .35s ease .4s,opacity .3s ease!important}
 </style></head><body><title>Everfinger</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20512%20512%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22gi%22%20gradientUnits=%22userSpaceOnUse%22%20x1=%22190%22%20y1=%220%22%20x2=%221010%22%20y2=%220%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%233ddc84%22/%3E%3Cstop%20offset=%22.45%22%20stop-color=%22%23f5c542%22/%3E%3Cstop%20offset=%22.75%22%20stop-color=%22%23f08a3c%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23e0646c%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22512%22%20height=%22512%22%20rx=%22112%22%20fill=%22%230d0d0d%22/%3E%3Cg%20transform=%22translate%28-65.95%20129.37%29%20scale%280.5366%29%22%3E%3Cpath%20d=%22M190%20362C192%20252%20262%20132%20382%20110C482%2092%20556%20146%20598%20184C624%20207%20652%20214%20692%20197C764%20167%20824%20206%20832%20278%22%20fill=%22none%22%20stroke=%22url%28%23gi%29%22%20stroke-width=%2234%22%20stroke-linecap=%22round%22/%3E%3Cg%20stroke=%22url%28%23gi%29%22%20stroke-linecap=%22round%22%20stroke-width=%2217%22%3E%3Cpath%20d=%22M832%20285H1010%22/%3E%3Cpath%20d=%22M812%20317H1010%22/%3E%3Cpath%20d=%22M812%20348H1010%22/%3E%3C/g%3E%3Cg%20stroke=%22url%28%23gi%29%22%20stroke-linecap=%22round%22%20stroke-width=%2211%22%20stroke-opacity=%22.75%22%3E%3Cpath%20d=%22M706%20285H832%22/%3E%3Cpath%20d=%22M706%20317H812%22/%3E%3Cpath%20d=%22M706%20348H812%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -5536,7 +5543,7 @@ function compact(V,fromResize){if(!V||SKIP.includes(V.id))return;const hd=V.quer
  const T=window.EFTOP?EFTOP():20,REP=V.id==='v-repertorio'||(V.id==='v-ritmos'&&document.documentElement.dataset.vt!=='arpejo');
  const bar=V.querySelector(':scope>.efbar'),rows=[...V.querySelectorAll('.mmrow')];let row;
  if(REP){row=rows.find(r=>r.offsetHeight)}else{const L=V.querySelector('.mmrow.mmlast');row=ok(L)?L:rows.filter(ok).pop()}
- if(REP){V.style.marginTop='';hd.style.cssText='';const h=hd.offsetHeight;hd.style.cssText='height:0;margin:0;padding:0;visibility:hidden;transform:translateY('+(-h-40)+'px)';const nx=hd.nextElementSibling;if(nx&&row){const cm=()=>parseFloat(nx.style.marginTop)||0;const rc=row.querySelector('.chip')||row;nx.style.removeProperty('margin-top');const ps=nx.style.getPropertyValue('position'),pp=nx.style.getPropertyPriority('position');nx.style.setProperty('position','static','important');const d=rc.getBoundingClientRect().top+scrollY-T;if(ps)nx.style.setProperty('position',ps,pp);else nx.style.removeProperty('position');if(d>1)nx.style.setProperty('margin-top',Math.min(0,-d)+'px','important')}V.classList.add('efcmp');const tb=document.querySelector('.topbar');if(tb)tb.classList.add('tbhide');if(!fromResize&&!busy){busy=true;dispatchEvent(new Event('resize'));busy=false}return}
+ if(REP){V.style.marginTop='';hd.style.cssText='';const h=hd.offsetHeight;hd.style.cssText='height:0;margin:0;padding:0;visibility:hidden;transform:translateY('+(-h-40)+'px)';const nx=hd.nextElementSibling;if(nx&&row){const cm=()=>parseFloat(nx.style.marginTop)||0;const rc=row.querySelector('.chip')||row;if(V.id==='v-repertorio'){nx.style.removeProperty('margin-top');const ps=nx.style.getPropertyValue('position'),pp=nx.style.getPropertyPriority('position');nx.style.setProperty('position','static','important');const d=rc.getBoundingClientRect().top+scrollY-T;if(ps)nx.style.setProperty('position',ps,pp);else nx.style.removeProperty('position');if(d>1)nx.style.setProperty('margin-top',Math.min(0,-d)+'px','important')}else{for(let k=0;k<4;k++){const d=rc.getBoundingClientRect().top+scrollY-T;if(Math.abs(d)<1)break;nx.style.setProperty('margin-top',Math.min(0,cm()-d)+'px','important')}}}V.classList.add('efcmp');const tb=document.querySelector('.topbar');if(tb)tb.classList.add('tbhide');if(!fromResize&&!busy){busy=true;dispatchEvent(new Event('resize'));busy=false}return}
  if(V.id==='v-ritmos'){if(hd.style.height)hd.style.cssText='';const nx=hd.nextElementSibling;if(nx)nx.style.marginTop=''}
  V.style.marginTop='';const el=hd,cur=()=>parseFloat(el.style.marginTop)||0;
  for(let k=0;k<4;k++){const want=bar?bar.getBoundingClientRect().bottom+(row?22:4):30;
@@ -6047,8 +6054,8 @@ function onboarding(){/* Rafael 19/12: o aluno ja entra nivelado pelo plano comp
    side:(fixo?'':'<div class="efsx-lvb efonb-lv" role="tablist">'+NV.map((v,i)=>'<button type="button" role="tab" data-olv="'+i+'" aria-selected="'+(i===lv)+'">'+v+'</button>').join('')+'</div>')+list('Sugestão de estudos',plan.map(p=>({t:esc(p.t),s:esc(p.d),btn:'data-tab="'+p.tab+'"'})))});
   efName(B.querySelector('.efsx-fold'));
   requestAnimationFrame(()=>requestAnimationFrame(()=>ov.classList.add('in')));
-  B.querySelector('[data-go]').onclick=()=>{close();if(window.tab)tab(plan[0].tab)};B.querySelector('[data-x]').onclick=close;
-  B.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{close();if(window.tab)tab(b.dataset.tab)});
+  B.querySelector('[data-go]').onclick=()=>{close();goPlan(plan[0])};B.querySelector('[data-x]').onclick=close;
+  B.querySelectorAll('[data-tab]').forEach((b,j)=>b.onclick=()=>{close();goPlan(plan[j]||{tab:b.dataset.tab})});
   B.querySelectorAll('[data-olv]').forEach(b=>b.onclick=()=>{lv=+b.dataset.olv;show()});
   B.querySelector('[data-go]').focus({preventScroll:true})};show()}
 
@@ -6299,7 +6306,7 @@ function setLevel(j){const b=$$('.efh-lv .menu button[data-j="'+j+'"]')[0];if(b)
 function trilha(lv,gen){const rr=RIT.filter(r=>r[2]<=lv),gr=rr.find(r=>r[0]===gen)||rr.find(r=>r[2]===lv)||rr[0];
  const song=Object.entries(window.EFSONGS||{}).find(([,v])=>v[1]===lv+1&&v[2]===gr[0])||Object.entries(window.EFSONGS||{}).find(([,v])=>v[1]===lv+1);
  const ac=[['Lista de Acordes I','A, E, D e Em, com o som de cada um.'],['Lista de Acordes III','F e Bm com pestana, e as trocas do dia a dia.'],['Acordes com sétima','As formas com sétima em cada corda.']][lv];
- return [{t:ac[0],d:ac[1],tab:'acordes'},{t:'Ritmo '+gr[1],d:'A primeira levada, com bateria no andamento que você escolher.',tab:'ritmos'},{t:'Desafio da semana',d:lv===0?'Troca A → D: 20 trocas em 1 minuto.':'Troca G → C: 20 trocas em 1 minuto.',tab:'acordes'},song?{t:'Primeira música: '+song[0],d:song[1][0]+' · '+gr[1],tab:'repertorio'}:{t:'Repertório',d:'Escolha uma música do seu nível.',tab:'repertorio'}]}
+ return [{t:ac[0],d:ac[1],tab:'acordes'},{t:'Ritmo '+gr[1],d:'A primeira levada, com bateria no andamento que você escolher.',tab:'ritmos',r:gr[0]},{t:'Desafio da semana',d:lv===0?'Troca A → D: 20 trocas em 1 minuto.':'Troca G → C: 20 trocas em 1 minuto.',tab:'acordes'},song?{t:'Primeira música: '+song[0],d:song[1][0]+' · '+gr[1],tab:'repertorio',song:song[0]}:{t:'Repertório',d:'Escolha uma música do seu nível.',tab:'repertorio'}]}
 
 /* ---------- 6. repertorio guiado ---------- */
 function guide(){const v=$('#v-repertorio');if(!vis(v))return;const lv=myLv();const done=new Set(ritsDone().concat(Object.keys(prog.rits)));
@@ -6346,6 +6353,11 @@ function vidSlot(ov){return;/* Rafael 19/12: sem o espaço reservado do vídeo *
  const d=document.createElement('div');d.className='efvslot';d.innerHTML='<div class="efvslot-p">'+I.play+'</div><b>Vídeo do Professor</b><span>'+esc(k)+'</span><small>Em breve: ao clicar em Abrir, o seu vídeo sobre este tema abre aqui em tela cheia.</small>';ov.appendChild(d)}
 
 document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('#rp-rit [data-r],#rp-lv [data-l],#rp-all [data-l]');if(!c)return;setTimeout(()=>{const v=$('#v-repertorio');if(v&&scrollY>40)window.scrollTo({top:0,behavior:'smooth'})},60)},true);
+
+function goPlan(p){if(!p||!window.tab)return;const v0=[...document.querySelectorAll('main.content>.view')].find(x=>!x.hidden);tab(p.tab);scrollTo(0,0);
+ setTimeout(()=>{if(p.r){const c=document.querySelector('#mpick [data-id="'+p.r+'"]');if(c&&c.getAttribute('aria-pressed')!=='true')c.click()}
+  if(p.song){const all=$('#rp-all [data-l="0"]');all&&all.click();const q=$('#rp-q');if(q){q.value=p.song;q.dispatchEvent(new Event('input',{bubbles:true}))}}
+  scrollTo(0,0);if(window.EFDirect)window.EFDirect()},350);[900,1600].forEach(t=>setTimeout(()=>scrollTo(0,0),t))}
 
 /* ---------- inicio ---------- */
 if(L.get('aula',false))setTimeout(()=>toggleAula(true),400);
