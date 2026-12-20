@@ -5773,7 +5773,9 @@ const bpmTime=(r,min)=>Object.entries(prog.bpm).filter(([k])=>{const[a,b]=k.spli
 /* ---------- papel (teste): professor ou aluno. Na versao final vem da conta (assinatura do professor). ---------- */
 /* Rafael 19/12: conta Admin escolhe ver como Professor ou Aluno; as outras contas (ex.: cliente) veem como Professor */
 const isAdm=()=>document.documentElement.classList.contains('rvadm')||!/(^|\.)everfinger\.com\.br$/.test(location.hostname);
-const isProf=()=>window.EF_PROF!=null?!!window.EF_PROF:(isAdm()?L.get('role','prof')==='prof':true);
+/* Rafael 20/12: 'Ver como Aluno' vale so ate fechar a aba; ao abrir de novo volta sempre a Professor */
+const ROLE={get(){try{return sessionStorage.getItem('ef_role')||'prof'}catch(e){return 'prof'}},set(v){try{sessionStorage.setItem('ef_role',v)}catch(e){}}};try{localStorage.removeItem('efp_role')}catch(e){}
+const isProf=()=>window.EF_PROF!=null?!!window.EF_PROF:(isAdm()?ROLE.get()==='prof':true);
 I.users='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.6c2.4-.2 4.1 1.3 4.6 4"/></svg>';
 I.tv='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2.5"/><path d="M8.5 20.5h7M12 17v3.5"/><path d="M10 9.2v4.6l4-2.3z" fill="currentColor" stroke="none"/></svg>';
 I.route='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.3"/><circle cx="18" cy="6" r="2.3"/><path d="M8.3 18H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.7"/></svg>';
@@ -5823,7 +5825,7 @@ function openHub(t){hubTab=t||hubTab;if(!isProf()&&(hubTab==='professor'||hubTab
  if(!hub){hub=document.createElement('div');hub.className='efsx';hub.setAttribute('role','dialog');hub.setAttribute('aria-modal','true');hub.tabIndex=-1;
   hub.innerHTML='<div class="efsx-top"><span class="efsx-tag"></span><div class="efsx-tr"><div class="efsx-role" role="group" aria-label="Ver como"><span>Ver como</span><button type="button" data-r="prof">Professor</button><button type="button" data-r="aluno">Aluno</button></div><button class="efsx-x" type="button">Voltar</button></div></div><div class="efsx-body"></div>';
   document.body.appendChild(hub);
-  hub.addEventListener('click',e=>{if(e.target.closest('.efsx-x')){closeHub();return}const r=e.target.closest('.efsx-role button');if(r){L.set('role',r.dataset.r);if(!isProf()&&(hubTab==='professor'||hubTab==='resumo'))hubTab='jornada';render();mountBtn(true)}const g=e.target.closest('[data-open]');if(g){hubTab=g.dataset.open;render()}const go=e.target.closest('[data-go]');if(go){closeHub();if(window.tab)tab(go.dataset.go)}});
+  hub.addEventListener('click',e=>{if(e.target.closest('.efsx-x')){closeHub();return}const r=e.target.closest('.efsx-role button');if(r){ROLE.set(r.dataset.r);if(!isProf()&&(hubTab==='professor'||hubTab==='resumo'))hubTab='jornada';render();mountBtn(true)}const g=e.target.closest('[data-open]');if(g){hubTab=g.dataset.open;render()}const go=e.target.closest('[data-go]');if(go){closeHub();if(window.tab)tab(go.dataset.go)}});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&hub.classList.contains('on')&&!$('.efsx-onb'))closeHub()})}
  document.documentElement.classList.add('efpx-open');hub.classList.add('on');render();setTimeout(()=>hub.focus({preventScroll:true}),60)}
 function closeHub(){if(!hub)return;hub.classList.remove('on','in');document.documentElement.classList.remove('efpx-open');stopTimer();paintNav()}
