@@ -6267,7 +6267,8 @@ const TOUR_STEPS=()=>{const mac=/Mac|iPhone|iPad/.test(navigator.platform);retur
  {t:'Tudo pronto',p:'Bons estudos! Quer uma sugestão de por onde começar no seu nível?',hero:1,end:1}]};
 function tourRect(s){if(!s.sel)return null;const els=s.all?[...document.querySelectorAll(s.sel)]:[document.querySelector(s.sel)];const R=els.filter(e=>e&&vis(e)).map(e=>e.getBoundingClientRect()).filter(r=>r.width>4&&r.height>4&&r.bottom>0&&r.top<innerHeight);
  if(!R.length)return null;const l=Math.min(...R.map(r=>r.left)),t=Math.min(...R.map(r=>r.top)),r=Math.max(...R.map(r=>r.right)),b=Math.max(...R.map(r=>r.bottom));return {l:Math.max(6,l),t:Math.max(6,t),r:Math.min(innerWidth-6,r),b:Math.min(innerHeight-6,b)}}
-function tour(force){if($('#eftour'))return;if(!force&&L.get('tour',0))return;
+const TK=()=>{const a=window.RV_AUTH,u=a&&a.user?a.user():null;return u?'tour:'+String(u).toLowerCase():'tour'};
+function tour(force){if($('#eftour'))return;if(!force&&L.get(TK(),0))return;
  const go=()=>{if(window.tab&&!vis($('#v-inicio')))tab('inicio');if(typeof hub!=='undefined'&&hub&&hub.classList.contains('on'))closeHub()};go();
  const S=TOUR_STEPS().filter(s=>!(s.prof&&!isProf()));let i=0,list=S;
  const ov=document.createElement('div');ov.id='eftour';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Tour do Everfinger');
@@ -6287,7 +6288,7 @@ function tour(force){if($('#eftour'))return;if(!force&&L.get('tour',0))return;
    x=Math.max(16,Math.min(innerWidth-cw-16,x));y=Math.max(10,Math.min(innerHeight-ch-10,y));Object.assign(card.style,{left:x+'px',top:y+'px',width:cw+'px'})}
   else{Object.assign(hole.style,{left:innerWidth/2+'px',top:innerHeight/2+'px',width:'0px',height:'0px'});const cw=Math.min(460,innerWidth-32);Object.assign(card.style,{width:cw+'px',left:(innerWidth-cw)/2+'px',top:Math.max(10,(innerHeight-(card.offsetHeight||260))/2)+'px'})}
   requestAnimationFrame(()=>card.classList.add('in'));window.efSnd&&efSnd(i?'step':'open');setTimeout(()=>nb.focus({preventScroll:true}),60)}
- function end(goOnb){L.set('tour',1);window.efSnd&&efSnd(goOnb?'done':'close');ov.classList.add('out');document.documentElement.classList.remove('eft-on');removeEventListener('resize',show);document.removeEventListener('keydown',key,true);setTimeout(()=>ov.remove(),350);
+ function end(goOnb){L.set(TK(),1);window.efSnd&&efSnd(goOnb?'done':'close');ov.classList.add('out');document.documentElement.classList.remove('eft-on');removeEventListener('resize',show);document.removeEventListener('keydown',key,true);setTimeout(()=>ov.remove(),350);
   if(goOnb&&typeof onboarding==='function')setTimeout(onboarding,380);else if(!L.get('onb',null))L.set('onb',{seen:1,lv:myLv(),at:day()})}
  function next(){const V=steps();if(V[i]&&V[i].end)return end(1);i++;show()}
  function key(e){if(e.key==='Escape'){e.preventDefault();e.stopPropagation();end(0)}else if(e.key==='ArrowRight'||(e.key==='Enter'&&document.activeElement&&document.activeElement.dataset.a!=='skip'&&document.activeElement.dataset.a!=='back')){e.preventDefault();e.stopPropagation();next()}else if(e.key==='ArrowLeft'){e.preventDefault();e.stopPropagation();if(i>0){i--;show()}}}
@@ -6395,7 +6396,7 @@ function goPlan(p){if(!p||!window.tab)return;const v0=[...document.querySelector
 
 /* ---------- inicio ---------- */
 if(L.get('aula',false))setTimeout(()=>toggleAula(true),400);
-setTimeout(()=>{if($$('.study').some(vis)||vis($('#rvlogin')))return;if(!L.get('tour',0))tour();else if(!L.get('onb',null))onboarding()},1600);
+{let lastK=null;const chk=()=>{if($('#eftour')||$('.efsx.on')||$$('.study').some(vis)||vis($('#rvlogin'))||!vis($('#v-inicio')))return;const k=TK();if(k===lastK)return;lastK=k;if(!L.get(k,0))tour();else if(!L.get('onb',null))onboarding()};setTimeout(chk,1600);setInterval(chk,2500)}
 
 /* ---------- 10. app instalavel + offline ---------- */
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&window.EF_SW){navigator.serviceWorker.register(window.EF_SW).catch(()=>{})}
