@@ -1250,6 +1250,8 @@ html.eft-on .efh-rack{pointer-events:none}
 .efsx .efj-week em i{transition-delay:calc(var(--j,0)*70ms)}
 .efj-week>div:hover em{box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
 @media (max-width:700px){.efj-wsum{grid-template-columns:1fr 1fr}.efj-wsum>div:nth-child(3){border-left:0}.efj-wsum>div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.09)}.efj-wsum b{font-size:22px}}
+.tabs .efsndbtn[aria-pressed=false] svg{opacity:.55}
+.tabs .efsndbtn[aria-pressed=true]{color:var(--efw,#FAF9F5)}
 </style></head><body><title>Everfinger</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20512%20512%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22gi%22%20gradientUnits=%22userSpaceOnUse%22%20x1=%22190%22%20y1=%220%22%20x2=%221010%22%20y2=%220%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%233ddc84%22/%3E%3Cstop%20offset=%22.45%22%20stop-color=%22%23f5c542%22/%3E%3Cstop%20offset=%22.75%22%20stop-color=%22%23f08a3c%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23e0646c%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22512%22%20height=%22512%22%20rx=%22112%22%20fill=%22%230d0d0d%22/%3E%3Cg%20transform=%22translate%28-65.95%20129.37%29%20scale%280.5366%29%22%3E%3Cpath%20d=%22M190%20362C192%20252%20262%20132%20382%20110C482%2092%20556%20146%20598%20184C624%20207%20652%20214%20692%20197C764%20167%20824%20206%20832%20278%22%20fill=%22none%22%20stroke=%22url%28%23gi%29%22%20stroke-width=%2234%22%20stroke-linecap=%22round%22/%3E%3Cg%20stroke=%22url%28%23gi%29%22%20stroke-linecap=%22round%22%20stroke-width=%2217%22%3E%3Cpath%20d=%22M832%20285H1010%22/%3E%3Cpath%20d=%22M812%20317H1010%22/%3E%3Cpath%20d=%22M812%20348H1010%22/%3E%3C/g%3E%3Cg%20stroke=%22url%28%23gi%29%22%20stroke-linecap=%22round%22%20stroke-width=%2211%22%20stroke-opacity=%22.75%22%3E%3Cpath%20d=%22M706%20285H832%22/%3E%3Cpath%20d=%22M706%20317H812%22/%3E%3Cpath%20d=%22M706%20348H812%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -5732,7 +5734,7 @@ const bpmTime=(r,min)=>Object.entries(prog.bpm).filter(([k])=>{const[a,b]=k.spli
 /* ---------- papel (teste): professor ou aluno. Na versao final vem da conta (assinatura do professor). ---------- */
 /* Rafael 19/12: conta Admin escolhe ver como Professor ou Aluno; as outras contas (ex.: cliente) veem como Professor */
 const isAdm=()=>document.documentElement.classList.contains('rvadm')||!/(^|\.)everfinger\.com\.br$/.test(location.hostname);
-const isProf=()=>window.EF_PROF!=null?!!window.EF_PROF:(isAdm()?L.get('role','prof')==='prof':true);
+const isProf=()=>{if(window.EF_PROF!=null)return !!window.EF_PROF;if(isAdm())return L.get('role','prof')==='prof';const a=window.RV_AUTH,n=a&&a.nivel?a.nivel():null;return n===3};
 I.users='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.6c2.4-.2 4.1 1.3 4.6 4"/></svg>';
 I.tv='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2.5"/><path d="M8.5 20.5h7M12 17v3.5"/><path d="M10 9.2v4.6l4-2.3z" fill="currentColor" stroke="none"/></svg>';
 I.route='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.3"/><circle cx="18" cy="6" r="2.3"/><path d="M8.3 18H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.7"/></svg>';
@@ -6166,7 +6168,7 @@ const CLOUD={ok:false,busy:false,err:'',keys:['prof','chs','profnome']};
   if(pr)A.push({g:'Ações',ic:'act',l:'Praticar',s:'Abrir a prática desta página',k:'praticar pratica tocar exercicio',go:()=>pr.click()});
   if(isProf())A.push({g:'Ações',ic:'act',l:aula?'Sair do Modo Aula':'Modo Aula',s:aula?'Encerrar a aula':'Começar a aula',k:'modo aula aula comecar iniciar sair encerrar',kb:'M',go:()=>toggleAula()});
   if(isProf())A.push({g:'Ações',ic:'act',l:'Resumo da aula',s:'Professor',k:'resumo aula whatsapp enviar cartao',go:()=>openHub('resumo')});
-  A.push({g:'Ações',ic:'act',l:L.get('snd',true)?'Desligar sons da interface':'Ligar sons da interface',s:'Cliques e avisos sutis',k:'sons som audio cliques silencio mudo desligar ligar',go:()=>sndToggle()});
+  A.push({g:'Ações',ic:'act',l:L.get('snd',false)?'Desligar sons do app':'Ligar sons do app',s:'Ferramentas',k:'sons som audio cliques silencio mudo desligar ligar',go:()=>sndToggle()});
   A.push({g:'Ações',ic:'act',l:'Tour do app',s:'Conhecer o Everfinger em 1 minuto',k:'tour ajuda boas vindas como usar',go:()=>window.efTour&&window.efTour()});
   A.push({g:'Ações',ic:'act',l:'Minha Jornada',s:'Seu espaço',k:'minha jornada progresso por onde comecar',go:()=>openHub('jornada')});
   A.push({g:'Ações',ic:'act',l:'Desafios',s:'Seu espaço',k:'desafios metas lembretes',go:()=>openHub('desafios')});
@@ -6221,7 +6223,7 @@ const TOUR_STEPS=()=>{const mac=/Mac|iPhone|iPad/.test(navigator.platform);retur
  {t:'Bem-vindo ao Everfinger',p:'Em menos de um minuto você conhece o app. Use as setas do teclado ou os botões abaixo.',hero:1},
  {sel:'#v-inicio .efh-rack .efc',all:1,t:'Acesso rápido',p:'Arraste para os lados ou use as setas. Toque em Abrir para ver o tema e Praticar para começar.'},
  {sel:'#v-inicio .efh-vid',t:'Aula do tema',p:'Aqui fica a aula do tema. Em Listas você escolhe a parte que quer estudar.'},
- {sel:'#v-inicio .efh-lv',t:'Seu nível',p:'O app mostra o conteúdo do seu nível. Você pode trocar quando quiser.'},
+ {sel:'#v-inicio .efh-lv',t:'Seu nível',p:'Aqui aparece o nível do seu plano, definido na compra. Tudo o que o app mostra segue esse nível.'},
  {sel:'.topbar .srch',t:'Busca rápida',p:'Aperte '+(mac?'⌘K':'Ctrl K')+' em qualquer tela para achar um acorde, um ritmo, uma música ou uma ação.'},
  {sel:'aside.side nav.tabs',t:'Menu',p:'Todas as seções do curso. No computador você pode arrastar o menu para a esquerda, a direita ou embaixo.'},
  {sel:'.efp-nav',all:1,t:'Seu espaço',p:'Minha Jornada mostra seu progresso, Desafios guarda suas metas e lembretes.'+(isProf()?' Professor reúne seus alunos.':'')},
@@ -6260,7 +6262,7 @@ function tour(force){if($('#eftour'))return;if(!force&&L.get('tour',0))return;
 window.efTour=()=>tour(1);
 
 /* ---------- sons de interface (sutis, desligaveis) ---------- */
-let SX=null,SX_k=false;const sndOn=()=>L.get('snd',true);
+let SX=null,SX_k=false;const sndOn=()=>L.get('snd',false);
 function snd(k){try{if(!sndOn()||document.hidden||$$('.study').some(vis))return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;SX=SX||new AC();if(SX.state==='suspended')SX.resume();
  const t=SX.currentTime+.005,o=SX.destination;
  const tone=(f,f2,d,g,ty,at)=>{at=at||0;const os=SX.createOscillator(),gn=SX.createGain();os.type=ty||'sine';os.frequency.setValueAtTime(f,t+at);if(f2)os.frequency.exponentialRampToValueAtTime(f2,t+at+d);gn.gain.setValueAtTime(0,t+at);gn.gain.linearRampToValueAtTime(g,t+at+.006);gn.gain.exponentialRampToValueAtTime(.0001,t+at+d);os.connect(gn).connect(o);os.start(t+at);os.stop(t+at+d+.02)};
@@ -6274,7 +6276,11 @@ document.addEventListener('pointerdown',e=>{const b=e.target.closest('button,.ch
 openHub=(o=>function(){const was=hub&&hub.classList.contains('on');const r=o.apply(this,arguments);if(!was)snd('open');return r})(openHub);
 closeHub=(o=>function(){const r=o.apply(this,arguments);snd('close');return r})(closeHub);
 toast=(o=>function(){const r=o.apply(this,arguments);snd('done');return r})(toast);
-function sndToggle(){const v=!sndOn();L.set('snd',v);toast(v?'Sons da interface ligados':'Sons da interface desligados')}
+const SIC={on:'<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>',off:'<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9.5l5 5M22 9.5l-5 5"/></svg>'};
+function sndBtn(){const nav=$('.tabs');if(!nav)return;let b=$('#efsndbtn');if(!b){const m=nav.querySelector('[data-tab=metronomo]');if(!m)return;b=document.createElement('button');b.type='button';b.id='efsndbtn';b.className='efsndbtn';m.after(b);b.addEventListener('click',e=>{e.stopPropagation();sndToggle()})}
+ const on=sndOn();b.setAttribute('aria-pressed',on);b.title=on?'Sons do app: ligados':'Sons do app: desligados';b.innerHTML=(on?SIC.on:SIC.off)+'<span class="tl">Sons do app</span>'}
+function sndToggle(){const v=!sndOn();L.set('snd',v);sndBtn();toast(v?'Sons do app ligados':'Sons do app desligados');if(v)setTimeout(()=>snd('tap'),60)}
+sndBtn();setTimeout(sndBtn,1500);
 
 /* ---------- 9. primeiro acesso ---------- */
 const Q=[{k:'ja',t:'Você já toca violão?',o:[['Nunca toquei',0],['Sei alguns acordes',0],['Toco com batidas e troco bem',1],['Toco pestana e várias batidas',2]]},
