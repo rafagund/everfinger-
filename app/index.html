@@ -1293,6 +1293,9 @@ html.efdkp-on[data-dock=bottom] main.content #v-ritmos .rprow{display:none!impor
 .study>#efbg{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1}
 /* v5.41 (Rafael 21/12): Trilhas com o quadro e o nome na mesma altura do Inicio */
 @media (min-width:761px){#v-trilhas>.efname{top:calc(84px + clamp(10px,4vh,40px) + 58px)!important}#v-trilhas .efh-rack{transform:translateY(136px)}}
+/* v5.42 (Rafael 21/12): botao Aulas bonus na barra de cima */
+.topbar .tbR .efbon{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.topbar .tbR .efbon svg{width:17px;height:17px;flex:none;opacity:.9}
 </style></head><body><title>Everfinger</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20512%20512%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22gi%22%20gradientUnits=%22userSpaceOnUse%22%20x1=%22190%22%20y1=%220%22%20x2=%221010%22%20y2=%220%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%233ddc84%22/%3E%3Cstop%20offset=%22.45%22%20stop-color=%22%23f5c542%22/%3E%3Cstop%20offset=%22.75%22%20stop-color=%22%23f08a3c%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23e0646c%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22512%22%20height=%22512%22%20rx=%22112%22%20fill=%22%230d0d0d%22/%3E%3Cg%20transform=%22translate%28-65.95%20129.37%29%20scale%280.5366%29%22%3E%3Cpath%20d=%22M190%20362C192%20252%20262%20132%20382%20110C482%2092%20556%20146%20598%20184C624%20207%20652%20214%20692%20197C764%20167%20824%20206%20832%20278%22%20fill=%22none%22%20stroke=%22url%28%23gi%29%22%20stroke-width=%2234%22%20stroke-linecap=%22round%22/%3E%3Cg%20stroke=%22url%28%23gi%29%22%20stroke-linecap=%22round%22%20stroke-width=%2217%22%3E%3Cpath%20d=%22M832%20285H1010%22/%3E%3Cpath%20d=%22M812%20317H1010%22/%3E%3Cpath%20d=%22M812%20348H1010%22/%3E%3C/g%3E%3Cg%20stroke=%22url%28%23gi%29%22%20stroke-linecap=%22round%22%20stroke-width=%2211%22%20stroke-opacity=%22.75%22%3E%3Cpath%20d=%22M706%20285H832%22/%3E%3Cpath%20d=%22M706%20317H812%22/%3E%3Cpath%20d=%22M706%20348H812%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -5835,7 +5838,7 @@ window.EFPLUS={open:openHub,close:closeHub};
 function render(){stopTimer();checkMedals();hub.classList.remove('in');hub.querySelectorAll('.efsx-role button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.r==='prof')===isProf()));hub.querySelector('.efsx-role').hidden=!isAdm();
  const lv=myLv();hub.style.setProperty('--n',lv>=0?NVC[lv]:'#3ddc84');hub.querySelector('.efsx-tag').textContent='Seu espaço · '+TT[hubTab];hub.setAttribute('aria-label',TT[hubTab]);
  const B=hub.querySelector('.efsx-body');B.innerHTML='';B.scrollTop=0;B.className='efsx-body efv-'+hubTab;
- ({jornada:vJornada,desafios:vDesafios,professor:vProf,resumo:vResumo})[hubTab](B);efName(B.querySelector('.efsx-fold'));paintNav();
+ ({jornada:vJornada,desafios:vDesafios,professor:vProf,resumo:vResumo,bonus:vBonus})[hubTab](B);efName(B.querySelector('.efsx-fold'));paintNav();
  requestAnimationFrame(()=>requestAnimationFrame(()=>{hub.classList.add('in');B.querySelectorAll('.efj-arc').forEach(a=>a.style.strokeDashoffset=a.dataset.to)}))}
 /* nome Everfinger animado por trás (igual ao Início) */
 function efName(fd){if(!fd||fd.querySelector(':scope>.efname'))return;const src=document.querySelector('#v-inicio .efname');const n=src?src.cloneNode(true):Object.assign(document.createElement('div'),{className:'efname',innerHTML:'<span class="gh">Everfinger</span><span class="lit">Everfinger</span>'});
@@ -6215,6 +6218,7 @@ const CLOUD={ok:false,busy:false,err:'',keys:['prof','chs','profnome']};
   A.push({g:'Ações',ic:'act',l:'Tour do app',s:'Conhecer o Everfinger em 1 minuto',k:'tour ajuda boas vindas como usar',go:()=>window.efTour&&window.efTour()});
   A.push({g:'Ações',ic:'act',l:'Minha Jornada',s:'Seu espaço',k:'minha jornada progresso por onde comecar',go:()=>openHub('jornada')});
   A.push({g:'Ações',ic:'act',l:'Desafios',s:'Seu espaço',k:'desafios metas lembretes',go:()=>openHub('desafios')});
+  A.push({g:'Ações',ic:'act',l:'Aulas bônus',s:'Aulas no canal do YouTube',k:'aulas bonus youtube canal videos extra',go:()=>openHub('bonus')});
   if(isProf())A.push({g:'Ações',ic:'act',l:'Professor',s:'Alunos e tarefas',k:'professor alunos tarefas cadastrar',go:()=>openHub('professor')});
   return A}
  function secs(){return Object.entries(TABN).map(([k,l])=>({g:'Seções',ic:'sec',l,s:'Ir para a seção',k:l+' '+k,go:()=>goTab(k)}))}
@@ -6340,6 +6344,26 @@ sndBtn();setTimeout(sndBtn,1500);
  new MutationObserver(()=>setTimeout(up,60)).observe(document.querySelector('main.content')||document.body,{attributes:true,subtree:true,attributeFilter:['hidden']});
  new MutationObserver(up).observe(H,{attributes:true,attributeFilter:['data-dock','class','data-vt']});
  addEventListener('resize',()=>setTimeout(up,50));document.addEventListener('click',()=>setTimeout(up,300));setInterval(up,1200);setTimeout(up,800)})();
+
+/* ---------- Aulas bonus (Rafael 21/12): botao na barra de cima + tela no estilo de Desafios com as aulas do canal do YouTube ---------- */
+/* Lista editavel: window.EF_BONUS = {canal:'https://www.youtube.com/@...', aulas:[{t:'Titulo',s:'Descricao curta',d:'12:30',url:'https://youtu.be/...'}]} */
+/* Rafael 21/12: o canal ainda nao tem aulas, so o professor tocando; a lista mostra esses videos ate as aulas chegarem */
+const BONUS_DEF={canal:'https://www.youtube.com/channel/UC_1Wh-T3-oAHQ02hJD11TSw',aulas:[],videos:[{t:'Gracioso',s:'Garoto',d:'3:42',url:'https://www.youtube.com/watch?v=IRgDxUn1Kd8'},{t:'Jorge do Fusa',s:'Garoto',d:'3:12',url:'https://www.youtube.com/watch?v=5Ao-9GUJB4M'},{t:'Samba de uma nota só',s:'Tom Jobim',d:'1:10',url:'https://www.youtube.com/watch?v=lyqWMSVq5Gw'},{t:'Pavana I',s:'Luis Milán',d:'1:30',url:'https://www.youtube.com/watch?v=L25YjzGfoXI'},{t:'Wave',s:'Tom Jobim',d:'1:17',url:'https://www.youtube.com/watch?v=XUkBWY1r6uY'},{t:'Ele Exaltado',s:'Violão solo',d:'0:55',url:'https://www.youtube.com/watch?v=oi0-aWrC044'},{t:'Pétala',s:'Djavan · transcrição do solo',d:'1:20',url:'https://www.youtube.com/watch?v=J-2pkKH6DnI'},{t:'Por que Ele vive',s:'Violão solo',d:'0:56',url:'https://www.youtube.com/watch?v=xRzFrYg_9gc'}]};
+const bonusData=()=>{const b=window.EF_BONUS||BONUS_DEF;return {canal:b.canal||BONUS_DEF.canal,aulas:Array.isArray(b.aulas)?b.aulas:[],videos:Array.isArray(b.videos)?b.videos:BONUS_DEF.videos}};
+TT.bonus='Aulas bônus';
+I.yt='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="2.8" y="5.5" width="18.4" height="13" rx="3.6"/><path d="M10.2 9.4v5.2l4.5-2.6z" fill="currentColor" stroke="none"/></svg>';
+function openYT(u){const w=window.open(u,'_blank','noopener');if(!w){const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}}
+function vBonus(B){const D=bonusData(),n=D.aulas.length,rows=n?D.aulas:D.videos,m=rows.length;
+ B.innerHTML=fold({k:n?n+(n===1?' aula':' aulas')+' no YouTube':'Em breve no meu canal',t:'Aulas bônus',
+  p:n?'Aulas extras no meu canal do YouTube para ir além do curso.':'As aulas bônus chegam em breve. Enquanto isso, veja o professor tocando no canal.',
+  acts:go('Abrir o canal','data-yt="'+esc(D.canal)+'"',1),
+  side:list(n?'Aulas no canal':'No canal',rows.map(a=>({t:esc(a.t||''),s:esc(a.s||''),r:esc(a.d||''),btn:'data-yt="'+esc(a.url||D.canal)+'"'})))});
+ B.querySelectorAll('[data-yt]').forEach(b=>b.onclick=e=>{e.preventDefault();openYT(b.dataset.yt)})}
+/* botao "Aulas bonus" na pilula da direita da barra de cima (aparece quando a barra se divide em duas) */
+(function mountBonus(){const R=document.querySelector('.topbar .tbR');if(!R){setTimeout(mountBonus,400);return}
+ if(R.querySelector('.efbon'))return;const b=document.createElement('button');b.type='button';b.className='tbqtg efbon';b.innerHTML=I.yt+'<span>Aulas bônus</span>';
+ b.addEventListener('click',e=>{e.stopPropagation();openHub('bonus')});R.insertBefore(b,R.firstChild);
+ setTimeout(()=>dispatchEvent(new Event('resize')),60)})();
 
 /* ---------- 9. primeiro acesso ---------- */
 const Q=[{k:'ja',t:'Você já toca violão?',o:[['Nunca toquei',0],['Sei alguns acordes',0],['Toco com batidas e troco bem',1],['Toco pestana e várias batidas',2]]},
