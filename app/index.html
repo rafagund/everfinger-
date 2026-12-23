@@ -4222,7 +4222,7 @@ setInterval(lvPaint,500);document.addEventListener('click',()=>setTimeout(lvPain
 
 /* cadeado por nível (Rafael 12/12): cada aluno vê só o nível comprado (Professor, nível 3, vê os três). Só vale com nível vindo da compra (claim nivel); 3 = professor vê tudo; sem claim nada trava.
    EF_PLANOS: link para o aluno mudar de plano (Hotmart). Vazio = sem link. */
-window.EF_PLANOS=window.EF_PLANOS||'';
+window.EF_PLANOS=window.EF_PLANOS||'https://everfinger.com.br/#planos';
 const LKSVG='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V7a5 5 0 0110 0v3h1a1 1 0 011 1v9a1 1 0 01-1 1H6a1 1 0 01-1-1v-9a1 1 0 011-1zm2 0h6V7a3 3 0 00-6 0z"/></svg>';
 const lkMax=()=>{const a=window.RV_AUTH,n=a&&a.nivel?a.nivel():null;return n==null||n>=3?null:n};
 /* Ferramentas (afinador, metrônomo) ficam livres para todos */
