@@ -4937,21 +4937,35 @@ for(const k of ['r','s']){const el=k==='r'?rb:sb;if(el&&now-lt[k]>1.6&&!BQ.some(
  const mail=u=>u.includes('@')?u:u+'@noteyou.com.br';
  /* nível vindo da compra na Hotmart (claim "nivel" no token do Firebase, gravado pelo servidor do webhook) */
  const nv=t=>{try{let p=t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');while(p.length%4)p+='=';const n=JSON.parse(atob(p)).nivel;return n==null?null:+n}catch(e){return null}};
+ /* fim do período pago depois de cancelar a assinatura (claim "ate", em ms) */
+ const fimTk=t=>{try{let p=t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');while(p.length%4)p+='=';const a=JSON.parse(atob(p)).ate;return a==null?null:+a}catch(e){return null}};
  const tell=()=>{try{dispatchEvent(new Event('rvauth'))}catch(e){}};
  const get=()=>{try{return JSON.parse(localStorage.getItem(TK)||sessionStorage.getItem(TK)||'null')}catch(e){return null}};
  const put=(d,keep)=>{try{localStorage.removeItem(TK);sessionStorage.removeItem(TK);(keep?localStorage:sessionStorage).setItem(TK,JSON.stringify(d))}catch(e){}};
  const post=async(url,body,form)=>{const r=await fetch(url,{method:'POST',headers:{'Content-Type':form?'application/x-www-form-urlencoded':'application/json'},body:form?body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error((j.error&&j.error.message)||'erro');return j};
  window.RV_AUTH={
-  async login(u,p,keep){const j=await post(IT+'signInWithPassword?key='+K,{email:mail(u),password:p,returnSecureToken:true});put({e:j.email,r:j.refreshToken,t:Date.now(),n:nv(j.idToken)},keep);tell()},
+  async login(u,p,keep){const j=await post(IT+'signInWithPassword?key='+K,{email:mail(u),password:p,returnSecureToken:true});put({e:j.email,r:j.refreshToken,t:Date.now(),n:nv(j.idToken),a:fimTk(j.idToken)},keep);tell()},
   async reset(u){/* e-mail em português pelo servidor do Everfinger (Resend); se falhar, usa o e-mail padrão do Firebase */try{const r=await fetch('https://everfinger-hotmart.rafaelfagundesilva.workers.dev/senha',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:mail(u)})});if(r.ok)return}catch(e){}await post(IT+'sendOobCode?key='+K,{requestType:'PASSWORD_RESET',email:mail(u)})},
   async current(){const d=get();if(!d||!d.r)return false;
-   try{const j=await post('https://securetoken.googleapis.com/v1/token?key='+K,'grant_type=refresh_token&refresh_token='+encodeURIComponent(d.r),1);d.r=j.refresh_token||d.r;d.t=Date.now();d.n=nv(j.id_token);put(d,!!localStorage.getItem(TK));tell();return true}
+   try{const j=await post('https://securetoken.googleapis.com/v1/token?key='+K,'grant_type=refresh_token&refresh_token='+encodeURIComponent(d.r),1);d.r=j.refresh_token||d.r;d.t=Date.now();d.n=nv(j.id_token);d.a=fimTk(j.id_token);put(d,!!localStorage.getItem(TK));tell();return true}
    catch(e){return !navigator.onLine||!/TOKEN|USER|INVALID/.test(e.message)}},
   logout(){try{localStorage.removeItem(TK);sessionStorage.removeItem(TK)}catch(e){}location.hash='';location.reload()},
   user(){const d=get();return d&&d.e},
   _t:'',_x:0,async token(){const d=get();if(!d||!d.r)return null;if(this._t&&Date.now()<this._x)return this._t;const j=await post('https://securetoken.googleapis.com/v1/token?key='+K,'grant_type=refresh_token&refresh_token='+encodeURIComponent(d.r),1);d.r=j.refresh_token||d.r;put(d,!!localStorage.getItem(TK));this._t=j.id_token;this._x=Date.now()+50*60e3;return this._t},
-  nivel(){const d=get();return d&&d.n!=null?d.n:null}};
+  nivel(){const d=get();return d&&d.n!=null?d.n:null},
+  fim(){const d=get();return d&&d.a!=null?d.a:null}};
  window.rvLogout=()=>window.RV_AUTH.logout();
+ /* Rafael 23/12: assinatura cancelada vale até o fim do período pago; depois, tela de renovar */
+ const fimChk=()=>{const a=window.RV_AUTH.fim();let el=document.getElementById('effim');
+  if(!a||Date.now()<a){if(el)el.remove();return}
+  if(el)return;el=document.createElement('div');el.id='effim';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');
+  const dt=new Date(a).toLocaleDateString('pt-BR'),pl=window.EF_PLANOS||'https://everfinger.com.br/#planos';
+  el.innerHTML='<div class="effim-b"><b>Sua assinatura terminou</b><p>O acesso ao Everfinger foi até '+dt+'. Renove para continuar estudando de onde parou.</p><a class="effim-go" href="'+pl+'" target="_blank" rel="noopener">Renovar assinatura</a><button type="button" class="effim-out">Sair</button></div>';
+  el.querySelector('.effim-out').onclick=()=>window.RV_AUTH.logout();
+  if(!document.getElementById('effim-css')){const st=document.createElement('style');st.id='effim-css';st.textContent='#effim{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:24px;background:rgba(8,8,8,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-family:Inter,system-ui,sans-serif}#effim .effim-b{max-width:420px;width:100%;display:grid;gap:14px;justify-items:center;text-align:center;padding:32px 26px;border-radius:22px;background:#161616;color:#FAF9F5;border:1px solid rgba(255,255,255,.12)}#effim b{font-size:22px}#effim p{margin:0;font-size:15px;line-height:1.5;color:#bdbab2}#effim .effim-go{display:inline-block;padding:13px 24px;border-radius:999px;background:#FAF9F5;color:#161616;font-weight:700;text-decoration:none}#effim .effim-out{all:unset;cursor:pointer;font-size:14px;color:#bdbab2;text-decoration:underline;text-underline-offset:3px}';document.head.appendChild(st)}
+  document.body.appendChild(el)};
+ addEventListener('rvauth',()=>setTimeout(fimChk,0));
+ const fimGo=()=>{fimChk();setInterval(fimChk,60e3)};document.readyState==='loading'?document.addEventListener('DOMContentLoaded',fimGo):fimGo();
 })();
 </script>
 <!-- Login (Rafael 11/12): tela de entrada com usuário e senha. Fica desligada até escolher como as contas funcionam; prévia com #login no endereço -->
