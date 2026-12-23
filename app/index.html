@@ -5802,7 +5802,7 @@ const bpmTime=(r,min)=>Object.entries(prog.bpm).filter(([k])=>{const[a,b]=k.spli
 const isAdm=()=>document.documentElement.classList.contains('rvadm')||!/(^|\.)everfinger\.com\.br$/.test(location.hostname);
 /* Rafael 20/12: 'Ver como Aluno' vale so ate fechar a aba; ao abrir de novo volta sempre a Professor */
 const ROLE={get(){try{return sessionStorage.getItem('ef_role')||'prof'}catch(e){return 'prof'}},set(v){try{sessionStorage.setItem('ef_role',v)}catch(e){}}};try{localStorage.removeItem('efp_role')}catch(e){}
-const isProf=()=>window.EF_PROF!=null?!!window.EF_PROF:(isAdm()?ROLE.get()==='prof':true);
+const isProf=()=>{if(window.EF_PROF!=null)return !!window.EF_PROF;if(isAdm())return ROLE.get()==='prof';/* Rafael 23/12: aluno da Hotmart (claim nivel 0-2) não vê as telas de Professor; sem claim ou nível 3 = Professor */const A=window.RV_AUTH,n=A&&A.nivel?A.nivel():null;return n==null||n>=3};
 I.users='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.6c2.4-.2 4.1 1.3 4.6 4"/></svg>';
 I.tv='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2.5"/><path d="M8.5 20.5h7M12 17v3.5"/><path d="M10 9.2v4.6l4-2.3z" fill="currentColor" stroke="none"/></svg>';
 I.route='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.3"/><circle cx="18" cy="6" r="2.3"/><path d="M8.3 18H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.7"/></svg>';
