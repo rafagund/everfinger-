@@ -4943,7 +4943,7 @@ for(const k of ['r','s']){const el=k==='r'?rb:sb;if(el&&now-lt[k]>1.6&&!BQ.some(
  const post=async(url,body,form)=>{const r=await fetch(url,{method:'POST',headers:{'Content-Type':form?'application/x-www-form-urlencoded':'application/json'},body:form?body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error((j.error&&j.error.message)||'erro');return j};
  window.RV_AUTH={
   async login(u,p,keep){const j=await post(IT+'signInWithPassword?key='+K,{email:mail(u),password:p,returnSecureToken:true});put({e:j.email,r:j.refreshToken,t:Date.now(),n:nv(j.idToken)},keep);tell()},
-  async reset(u){await post(IT+'sendOobCode?key='+K,{requestType:'PASSWORD_RESET',email:mail(u)})},
+  async reset(u){/* e-mail em português pelo servidor do Everfinger (Resend); se falhar, usa o e-mail padrão do Firebase */try{const r=await fetch('https://everfinger-hotmart.rafaelfagundesilva.workers.dev/senha',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:mail(u)})});if(r.ok)return}catch(e){}await post(IT+'sendOobCode?key='+K,{requestType:'PASSWORD_RESET',email:mail(u)})},
   async current(){const d=get();if(!d||!d.r)return false;
    try{const j=await post('https://securetoken.googleapis.com/v1/token?key='+K,'grant_type=refresh_token&refresh_token='+encodeURIComponent(d.r),1);d.r=j.refresh_token||d.r;d.t=Date.now();d.n=nv(j.id_token);put(d,!!localStorage.getItem(TK));tell();return true}
    catch(e){return !navigator.onLine||!/TOKEN|USER|INVALID/.test(e.message)}},
