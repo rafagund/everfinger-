@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#050505">
+<title>Criar senha · Everfinger</title>
+<link rel="icon" href="../app/favicon-32.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Righteous&display=swap">
+<style>
+/* Mesmo visual da tela de login do app */
+:root{color-scheme:dark;--fg:#FAF9F5;--mut:#a5a39d;--line:#3a3a3a;--ok:#6fdc8c;--erro:#f08a90}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;min-height:100dvh;background:#050505;color:var(--fg);font:400 16px/1.5 Inter,system-ui,sans-serif;display:grid;place-items:center;padding:24px;overflow-x:clip}
+.nome{position:fixed;inset:0;display:grid;place-items:center;font:400 clamp(6rem,19vw,19rem)/1 Righteous,Inter,sans-serif;color:#0d0d0d;pointer-events:none;user-select:none;white-space:nowrap;overflow:hidden}
+main{position:relative;width:min(400px,100%);display:grid;gap:26px}
+.logo{display:block;width:min(280px,66vw);height:auto;margin:0 auto}
+section{border-radius:24px;padding:28px 24px;background:rgba(22,22,24,.62);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 20px 60px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.09)}
+section[hidden]{display:none}
+h1{margin:0 0 6px;font-size:22px;line-height:1.25;font-weight:700;text-align:center;text-wrap:balance}
+p{margin:0;color:var(--mut);font-size:15px;text-align:center;overflow-wrap:anywhere}
+p b{color:var(--fg);font-weight:500}
+form{display:grid;gap:16px;margin-top:22px}
+label{display:block;font-size:14px;color:var(--mut);margin-bottom:6px}
+.campo{position:relative}
+input{width:100%;height:50px;font:inherit;color:var(--fg);background:transparent;border:1px solid var(--line);border-radius:12px;padding:0 14px;outline:none}
+.campo input{padding-right:88px}
+input:focus{border-color:var(--fg)}
+.olho{position:absolute;right:2px;top:3px;height:44px;padding:0 12px;border:0;background:none;color:var(--mut);font:inherit;font-size:14px;cursor:pointer;border-radius:10px}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:14px;color:var(--mut)}
+li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor;margin-right:10px}
+li.ok{color:var(--ok)}li.ok::before{background:currentColor}
+.go{display:block;width:100%;min-height:50px;border:0;border-radius:999px;background:var(--fg);color:#161616;font:600 16px/50px Inter,system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+.go:disabled{opacity:.55;cursor:default}
+.go:focus-visible,.olho:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.msg{font-size:14px;color:var(--erro)}.msg:empty{display:none}.msg.bom{color:var(--ok)}
+#feito .go{margin-top:22px}
+</style>
+</head>
+<body>
+<div class="nome" aria-hidden="true">Everfinger</div>
+<main>
+ <a href="https://everfinger.com.br"><img class="logo" src="logo.png" alt="Everfinger"></a>
+
+ <section id="espera"><p role="status">Conferindo o seu link…</p></section>
+
+ <section id="criar" hidden>
+  <h1 id="titulo">Crie a sua nova senha</h1>
+  <p>Conta: <b id="conta"></b></p>
+  <form id="f1" novalidate>
+   <input type="text" id="usuario" autocomplete="username" hidden>
+   <div><label for="s1">Nova senha</label><div class="campo"><input type="password" id="s1" autocomplete="new-password"><button type="button" class="olho" aria-label="Mostrar senha">Mostrar</button></div></div>
+   <div><label for="s2">Repita a senha</label><input type="password" id="s2" autocomplete="new-password"></div>
+   <ul><li id="r1">Pelo menos 8 caracteres</li><li id="r2">As duas senhas iguais</li></ul>
+   <button class="go">Salvar senha</button>
+   <p class="msg" id="m1" role="alert"></p>
+  </form>
+ </section>
+
+ <section id="feito" hidden>
+  <h1>Senha salva!</h1>
+  <p>Tudo pronto para tocar. Nas próximas vezes, entre com <b id="conta2"></b> e a senha que você acabou de criar.</p>
+  <button class="go" id="entrar">Entrar no app</button>
+ </section>
+
+ <section id="vencido" hidden>
+  <h1>Este link não vale mais</h1>
+  <p>Ele dura 1 hora e só funciona uma vez. Digite o seu e-mail para receber outro.</p>
+  <form id="f2" novalidate>
+   <div><label for="em">E-mail da compra</label><input type="email" id="em" autocomplete="email" inputmode="email"></div>
+   <button class="go">Receber outro link</button>
+   <p class="msg" id="m2" role="alert"></p>
+  </form>
+ </section>
+
+ <section id="falha" hidden>
+  <h1 id="ft">Não deu para abrir o link</h1>
+  <p id="fp">Confira a sua internet e tente de novo.</p>
+  <form><button type="button" class="go" id="denovo">Tentar de novo</button></form>
+ </section>
+</main>
+<script>
+{
+/* O e-mail aponta para /senha/#c=<código>&n=1 (n=1: primeira senha, depois da compra).
+   O código fica depois do # para não ir parar em registros de servidor. Quem troca a senha é o Worker, rota /nova-senha. */
+const SRV = 'https://everfinger-hotmart.rafaelfagundesilva.workers.dev', APP = 'https://everfinger.com.br/app/';
+const K = 'AIzaSyCBU6eeAyDri59c18ah2VB11V1NNh-U-jw'; // chave pública do app
+const $ = i => document.getElementById(i);
+const arg = new URLSearchParams(location.hash.slice(1)), codigo = arg.get('c') || '';
+let email = '', senha = '';
+
+const mostra = id => { for (const s of document.querySelectorAll('section')) s.hidden = s.id !== id; };
+const pede = async (rota, corpo) => {
+  const r = await fetch(SRV + rota, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) });
+  if (rota === '/senha') { if (!r.ok) throw new Error('envio'); return {}; }
+  return r.json();
+};
+const problema = e => {
+  if (e === 'vencido') { $('em').value = email; mostra('vencido'); return true; }
+  if (e === 'bloqueado') { $('ft').textContent = 'Seu acesso está encerrado'; $('fp').textContent = 'Para voltar, escolha um plano e assine com o mesmo e-mail.'; $('denovo').textContent = 'Ver os planos'; $('denovo').onclick = () => { location.href = 'https://everfinger.com.br/#planos'; }; mostra('falha'); return true; }
+  return false;
+};
+
+const abre = async () => {
+  if (!codigo) { mostra('vencido'); return; }
+  mostra('espera');
+  try {
+    const j = await pede('/nova-senha', { codigo });
+    if (problema(j.erro)) return;
+    if (!j.email) throw new Error(j.erro);
+    email = j.email;
+    $('conta').textContent = $('conta2').textContent = $('usuario').value = email;
+    if (arg.get('n') === '1') { $('titulo').textContent = 'Crie a sua senha'; document.querySelector('label[for=s1]').textContent = 'Senha'; }
+    mostra('criar'); $('s1').focus();
+  } catch (e) { mostra('falha'); }
+};
+$('denovo').onclick = abre;
+
+const regras = () => {
+  const a = $('s1').value, b = $('s2').value, r1 = a.length >= 8, r2 = !!a && a === b;
+  $('r1').className = r1 ? 'ok' : ''; $('r2').className = r2 ? 'ok' : '';
+  return r1 && r2;
+};
+$('s1').oninput = $('s2').oninput = () => { regras(); $('m1').textContent = ''; };
+document.querySelector('.olho').onclick = e => {
+  const v = $('s1').type === 'password';
+  $('s1').type = $('s2').type = v ? 'text' : 'password';
+  e.target.textContent = v ? 'Ocultar' : 'Mostrar'; e.target.setAttribute('aria-label', v ? 'Ocultar senha' : 'Mostrar senha');
+};
+
+$('f1').onsubmit = async e => {
+  e.preventDefault();
+  if (!regras()) { $('m1').textContent = $('s1').value.length < 8 ? 'A senha precisa ter pelo menos 8 caracteres.' : 'As duas senhas estão diferentes.'; return; }
+  const b = e.target.querySelector('.go'); b.disabled = true; b.textContent = 'Salvando…';
+  try {
+    const j = await pede('/nova-senha', { codigo, senha: $('s1').value });
+    if (!problema(j.erro)) {
+      if (!j.ok) throw new Error(j.erro);
+      senha = $('s1').value; mostra('feito'); $('entrar').focus();
+    }
+  } catch (x) { $('m1').textContent = 'Não foi possível salvar. Confira a internet e tente de novo.'; }
+  b.disabled = false; b.textContent = 'Salvar senha';
+};
+
+/* Já entra logado: grava a sessão no mesmo formato da tela de login do app (rv_auth). Se algo falhar, o app pede o login. */
+const claims = t => { try { return JSON.parse(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))); } catch (e) { return {}; } };
+$('entrar').onclick = async e => {
+  e.target.disabled = true; e.target.textContent = 'Entrando…';
+  try {
+    const r = await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=' + K, { method: 'POST', referrerPolicy: 'strict-origin-when-cross-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password: senha, returnSecureToken: true }) });
+    const j = await r.json();
+    if (r.ok) { const c = claims(j.idToken); sessionStorage.removeItem('rv_auth'); localStorage.setItem('rv_auth', JSON.stringify({ e: j.email, r: j.refreshToken, t: Date.now(), n: c.nivel ?? null, a: c.ate ?? null })); }
+  } catch (x) {}
+  location.href = APP;
+};
+
+$('f2').onsubmit = async e => {
+  e.preventDefault();
+  const v = $('em').value.trim(), m = $('m2'); m.className = 'msg';
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { m.textContent = 'Digite um e-mail válido.'; return; }
+  const b = e.target.querySelector('.go'); b.disabled = true;
+  try { await pede('/senha', { email: v }); m.className = 'msg bom'; m.textContent = 'Se este e-mail tiver uma conta ativa, o link novo chega em cerca de 1 minuto.'; }
+  catch (x) { m.textContent = 'Não foi possível enviar. Tente de novo em instantes.'; }
+  b.disabled = false;
+};
+abre();
+}
+</script>
+</body>
+</html>
