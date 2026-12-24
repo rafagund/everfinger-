@@ -6457,7 +6457,7 @@ const PC=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'],FL={Db:'C#',Eb:'
 function cvNotes(){const box=$('#cview .cvinfo');if(!box)return[];const row=[...box.querySelectorAll('*')].find(e=>e.children.length&&/^Notas/.test(e.textContent.trim()));if(!row)return[];return row.textContent.replace(/^Notas/,'').split('·').map(s=>s.trim().replace('♯','#')).map(s=>FL[s]||s).filter(s=>PC.includes(s))}
 function micMount(){const cv=$('#cview');if(!vis(cv))return;const as=cv.querySelector('.cvinfo');if(!as||as.querySelector('.efmic'))return;const d=document.createElement('div');d.className='cvbox2 efmic';
  d.innerHTML='<small class="efmic-k">Ouvir meu acorde</small><p class="efp-mut">Toque o acorde e o app confere se as notas soaram.</p><button class="efp-btn" type="button">'+I.mic+' Ouvir</button><div class="efmic-r" aria-live="polite"></div>';as.appendChild(d);d.querySelector('button').onclick=()=>listen(d)}
-setInterval(micMount,700);
+/* Rafael 24/12: quadro "Ouvir meu acorde" removido */
 async function listen(d){const r=d.querySelector('.efmic-r'),btn=d.querySelector('button');const want=cvNotes();if(!want.length){r.textContent='Não encontrei as notas deste acorde.';return}
  let st;try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}catch(e){r.innerHTML='<span class="bad">Sem acesso ao microfone. Permita o microfone no navegador.</span>';return}
  btn.disabled=true;const ac=new (window.AudioContext||window.webkitAudioContext)();const src=ac.createMediaStreamSource(st),an=ac.createAnalyser();an.fftSize=16384;an.smoothingTimeConstant=0;src.connect(an);
