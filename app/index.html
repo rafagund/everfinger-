@@ -3684,7 +3684,7 @@ for(const k of ['r','s']){const el=k==='r'?rb:sb;if(el&&now-lt[k]>1.6&&!BQ.some(
 </style>
 <div id="rvlogin" hidden role="dialog" aria-modal="true" aria-labelledby="lg-t">
  <div class="lg-box">
-  <div class="lg-brand"><span class="lg-ic"></span><b>Everfinger</b><small>Tudo o que você precisa para Aprender e Ensinar Violão</small></div>
+  <div class="lg-brand"><span class="lg-ic"></span><b>Everfinger</b><small data-noi18n="1" class="lg-sig">LEARN · PLAY · ALWAYS</small><!-- Rafael 25/12: antes "Tudo o que você precisa para Aprender e Ensinar Violão" --></div>
   <form id="lg-form" novalidate>
    <h2 id="lg-t">Entrar</h2>
    <label>E-mail ou usuário<input type="text" id="lg-user" autocomplete="username" required></label>
@@ -5779,6 +5779,8 @@ html[data-dock=left] #efrole,html[data-dock=right] #efrole{bottom:22px}
 <style id="cvalign">/* Rafael 24/12: coluna Informações + Dica termina na mesma linha do quadro do diagrama/braço */#cview .cvlay{align-items:stretch!important}#cview:not([data-mode=prac]) .cvinfo{display:flex!important;flex-direction:column;align-self:stretch!important}#cview .cvinfo>:last-child{flex:1 1 auto}</style>
 <style id="cvsoft">/* Rafael 24/12: violão entra e sai da tela sem corte reto (bordas esfumadas nos 4 lados) */#cview #cvsvg{-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.35) 7%,#000 24%,#000 86%,rgba(0,0,0,.4) 95%,transparent 100%),linear-gradient(180deg,transparent 0,#000 16%,#000 84%,transparent 100%)!important;mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.35) 7%,#000 24%,#000 86%,rgba(0,0,0,.4) 95%,transparent 100%),linear-gradient(180deg,transparent 0,#000 16%,#000 84%,transparent 100%)!important;-webkit-mask-composite:source-in!important;mask-composite:intersect!important;-webkit-mask-size:100% 100%!important;mask-size:100% 100%!important;-webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important}</style>
 <style id="efsxfix">
+/* Rafael 25/12: assinatura do login igual a do Inicio */
+#rvlogin .lg-brand small.lg-sig{font:600 12px Inter,system-ui,sans-serif!important;letter-spacing:.32em!important;max-width:none!important;white-space:nowrap}
 /* Rafael 25/12: nome Everfinger das Trilhas um pouco mais visivel, como no Inicio */
 #v-trilhas>.efname.efrest:not(.on) .lit{opacity:.85!important}
 #v-trilhas>.efname .gh{color:rgba(255,255,255,.03)!important}
