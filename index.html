@@ -739,10 +739,11 @@ img{-webkit-user-drag:none}
     <article class="plan hot">
       <span class="rib">Para quem quer Aprender</span>
       <div><div class="who">Aluno</div><h3>Everfinger por nível</h3></div>
+      <div class="lvtg" role="group" aria-label="Forma de pagamento"><button type="button" class="on" data-p="m" aria-pressed="true">Mensal</button><button type="button" data-p="a" aria-pressed="false">Anual <small>2 meses grátis</small></button></div>
       <div class="lvp">
-        <div class="lvrow" style="--lc:#7fe3a5"><span class="lvn">Iniciante</span><span class="lvv"><b>R$ 47,00</b>/mês</span><span class="lvy">ou <b>R$ 470</b> no plano anual (2 meses grátis)</span><span class="lvbt"><a class="btn pri" href="https://pay.hotmart.com/Q109133610F?off=wjl4si5p" target="_blank" rel="noopener">Assinar mensal</a><a class="btn ghost" href="https://pay.hotmart.com/Q109133610F?off=0tdfobvo" target="_blank" rel="noopener">Assinar anual</a></span></div>
-        <div class="lvrow" style="--lc:#3fa8e8"><span class="lvn">Intermediário</span><span class="lvv"><b>R$ 57,00</b>/mês</span><span class="lvy">ou <b>R$ 570</b> no plano anual (2 meses grátis)</span><span class="lvbt"><a class="btn pri" href="https://pay.hotmart.com/Q109133610F?off=uts1gkd2" target="_blank" rel="noopener">Assinar mensal</a><a class="btn ghost" href="https://pay.hotmart.com/Q109133610F?off=2wafn1s9" target="_blank" rel="noopener">Assinar anual</a></span></div>
-        <div class="lvrow" style="--lc:#ef5b77"><span class="lvn">Avançado</span><span class="lvv"><b>R$ 67,00</b>/mês</span><span class="lvy">ou <b>R$ 670</b> no plano anual (2 meses grátis)</span><span class="lvbt"><a class="btn pri" href="https://pay.hotmart.com/Q109133610F?off=9yedzfc6" target="_blank" rel="noopener">Assinar mensal</a><a class="btn ghost" href="https://pay.hotmart.com/Q109133610F?off=drc6yqua" target="_blank" rel="noopener">Assinar anual</a></span></div>
+        <div class="lvrow" style="--lc:#7fe3a5"><span class="lvn">Iniciante</span><span class="lvv"><b>R$ 47,00</b>/mês</span><span class="lva"><b>R$ 470</b>/ano</span><span class="lvy">ou <b>R$ 470</b> no plano anual (2 meses grátis)</span><span class="lvbt"><a class="btn pri" href="https://pay.hotmart.com/Q109133610F?off=wjl4si5p" target="_blank" rel="noopener">Assinar mensal</a><a class="btn ghost" href="https://pay.hotmart.com/Q109133610F?off=0tdfobvo" target="_blank" rel="noopener">Assinar anual</a></span></div>
+        <div class="lvrow" style="--lc:#3fa8e8"><span class="lvn">Intermediário</span><span class="lvv"><b>R$ 57,00</b>/mês</span><span class="lva"><b>R$ 570</b>/ano</span><span class="lvy">ou <b>R$ 570</b> no plano anual (2 meses grátis)</span><span class="lvbt"><a class="btn pri" href="https://pay.hotmart.com/Q109133610F?off=uts1gkd2" target="_blank" rel="noopener">Assinar mensal</a><a class="btn ghost" href="https://pay.hotmart.com/Q109133610F?off=2wafn1s9" target="_blank" rel="noopener">Assinar anual</a></span></div>
+        <div class="lvrow" style="--lc:#ef5b77"><span class="lvn">Avançado</span><span class="lvv"><b>R$ 67,00</b>/mês</span><span class="lva"><b>R$ 670</b>/ano</span><span class="lvy">ou <b>R$ 670</b> no plano anual (2 meses grátis)</span><span class="lvbt"><a class="btn pri" href="https://pay.hotmart.com/Q109133610F?off=9yedzfc6" target="_blank" rel="noopener">Assinar mensal</a><a class="btn ghost" href="https://pay.hotmart.com/Q109133610F?off=drc6yqua" target="_blank" rel="noopener">Assinar anual</a></span></div>
       </div>
       <ul><li>Acesso ao conteúdo do nível que você assinar (o Avançado inclui também o Intermediário)</li><li>Materiais pensados para o seu nível</li><li>Teste de nivelamento para começar no ponto certo</li><li>Prática guiada com áudio, ritmos e bateria</li><li>Repertório adequado ao seu nível, em todos os níveis</li><li>Bônus: e-book Guia do Método</li></ul>
     </article>
@@ -1202,5 +1203,33 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es
 .plans .plan{cursor:pointer;transition:transform .6s var(--efe,ease),box-shadow .45s,border-color .45s}
 </style>
 <script id="planpick-js">(()=>{const ps=[...document.querySelectorAll('.plans .plan')];ps.forEach(p=>p.addEventListener('click',()=>{ps.forEach(x=>x.classList.toggle('hot',x===p))}))})();</script>
+<style id="planscompact">
+/* Rafael 25/12: secao de planos mais compacta. Aluno: escolha Mensal/Anual e um botao por nivel (os 6 links da Hotmart continuam nos mesmos botoes) */
+#planos .plan{gap:14px;padding:24px 22px}
+#planos .price b{font-size:clamp(30px,3.2vw,38px)}
+#planos .plan ul{gap:8px;font-size:14.5px}
+.lvtg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.lvtg button{appearance:none;border:0;border-radius:9px;background:transparent;color:var(--mut);font:600 14px Inter,system-ui,sans-serif;height:36px;cursor:pointer}
+.lvtg button small{font-weight:500;font-size:11.5px;opacity:.8;margin-left:4px}
+.lvtg button.on{background:#f4f4f2;color:#161616}
+.lvp{gap:8px}
+.lvrow{grid-template-columns:minmax(0,1fr) auto auto!important;gap:10px!important;padding:10px 10px 10px 14px!important}
+.lvrow .lvy{display:none!important}
+.lvrow .lvn{font-size:15px;min-width:0}.lvrow .lvv,.lvrow .lva{font-size:12.5px!important}.lvrow .lvv b,.lvrow .lva b{font-size:17px!important}
+.lvrow .lvbt{grid-column:auto!important;display:block!important}
+.lvrow .lvbt .btn{min-height:36px!important;height:36px;padding:0 14px!important;font-size:14px}
+.lvrow .lva{display:none;color:var(--mut);font-size:14px;white-space:nowrap}.lvrow .lva b{color:var(--ink);font-size:20px;margin-right:2px}
+.lvrow .lvbt .btn.ghost{display:none}
+.lvp.an .lvrow .lvv{display:none}.lvp.an .lvrow .lva{display:inline}
+.lvp.an .lvrow .lvbt .btn.pri{display:none}#planos .lvp.an .lvrow .lvbt .btn.ghost{display:inline-flex!important;align-items:center;justify-content:center;background:#f4f4f2!important;color:#161616!important;border-color:#f4f4f2!important;opacity:1!important}
+@media (max-width:480px){.lvrow{gap:8px!important;padding:9px 8px 9px 12px!important}.lvrow .lvn{font-size:14px}.lvrow .lvv b,.lvrow .lva b{font-size:15px!important}.lvrow .lvv,.lvrow .lva{font-size:11.5px!important}.lvrow .lvbt .btn{padding:0 11px!important;font-size:13.5px}}
+@media (max-width:340px){.lvrow{grid-template-columns:minmax(0,1fr) auto!important}.lvrow .lvbt{grid-column:1/-1!important}.lvrow .lvbt .btn{width:100%}}
+</style>
+<script id="planscompact-js">
+(function(){const t=document.querySelector('#planos .lvtg'),p=document.querySelector('#planos .lvp');if(!t||!p)return;
+ t.addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;e.stopPropagation();t.querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});p.classList.toggle('an',b.dataset.p==='a');
+  p.querySelectorAll('.lvbt .btn').forEach(a=>a.textContent='Assinar')});
+ p.querySelectorAll('.lvbt .btn').forEach(a=>a.textContent='Assinar')})();
+</script>
 </body>
 </html>
