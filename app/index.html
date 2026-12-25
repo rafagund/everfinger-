@@ -3090,7 +3090,10 @@ const P=[
 [/^Desenho (\d+)$/i,(m,n)=>'Pattern '+n],
 [/^Lista de Acordes (I+)$/,(m,r)=>'Chord list '+r],
 [/^([A-G][♯♭#b]?) (maior|menor|menor natural|menor harmônico|menor melódico)$/,(m,n,q)=>n+' '+({'maior':'major','menor':'minor','menor natural':'natural minor','menor harmônico':'harmonic minor','menor melódico':'melodic minor'})[q]],
-[/^Nada encontrado para “(.*)”$/,(m,q)=>'Nothing found for “'+q+'”']
+[/^Nada encontrado para “(.*)”$/,(m,q)=>'Nothing found for “'+q+'”'],
+/* cadeado de nível em inglês (25/12) */
+[/^Conteúdo do nível (Iniciante|Intermediário|Avançado)$/,(m,l)=>D[l]+' level content'],
+[/^O seu plano é (Iniciante|Intermediário|Avançado)\. Você tem acesso ao conteúdo do nível (Iniciante|Intermediário|Avançado)\.$/,(m,a,b)=>'Your plan is '+D[a]+'. You have access to '+D[b]+' level content.']
 ];
 const isUp=s=>s===s.toUpperCase()&&s!==s.toLowerCase();
 function one(s){if(D.hasOwnProperty(s))return D[s];
