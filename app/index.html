@@ -5781,6 +5781,12 @@ html[data-dock=left] #efrole,html[data-dock=right] #efrole{bottom:22px}
 <style id="cvalign">/* Rafael 24/12: coluna Informações + Dica termina na mesma linha do quadro do diagrama/braço */#cview .cvlay{align-items:stretch!important}#cview:not([data-mode=prac]) .cvinfo{display:flex!important;flex-direction:column;align-self:stretch!important}#cview .cvinfo>:last-child{flex:1 1 auto}</style>
 <style id="cvsoft">/* Rafael 24/12: violão entra e sai da tela sem corte reto (bordas esfumadas nos 4 lados) */#cview #cvsvg{-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.35) 7%,#000 24%,#000 86%,rgba(0,0,0,.4) 95%,transparent 100%),linear-gradient(180deg,transparent 0,#000 16%,#000 84%,transparent 100%)!important;mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.35) 7%,#000 24%,#000 86%,rgba(0,0,0,.4) 95%,transparent 100%),linear-gradient(180deg,transparent 0,#000 16%,#000 84%,transparent 100%)!important;-webkit-mask-composite:source-in!important;mask-composite:intersect!important;-webkit-mask-size:100% 100%!important;mask-size:100% 100%!important;-webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important}</style>
 <style id="efsxfix">
+/* Rafael 25/12 (iPad em pe / celular): o vidro (backdrop-filter) do cabecalho .side prendia a barra de menu fixa dentro dele, no topo. Ate 900px o cabecalho fica sem vidro e a barra volta a flutuar embaixo */
+@media (max-width:900px){html body .side,html[data-dock] body .side{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border-color:transparent!important;filter:none!important;transform:none!important}
+ /* a linha do cabecalho nao estica (deixava um vazio alto embaixo da logo) */
+ html body .app{grid-template-rows:auto 1fr!important}}
+/* celular: Modo Aula e tema claro/escuro ficam acima da barra, sem cobri-la */
+@media (max-width:600px){html body #efaulafab,html body .thsw{bottom:calc(98px + env(safe-area-inset-bottom,0px))!important}}
 /* aviso dos links #ir= de outro nivel (25/12) */
 #efirw{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:9700;width:min(440px,calc(100vw - 32px));box-sizing:border-box;padding:18px 20px;border-radius:16px;background:rgba(14,14,14,.96);border:1px solid rgba(63,168,232,.55);box-shadow:0 18px 50px rgba(0,0,0,.5);color:#eceae5;font:400 14px/1.45 Inter,system-ui,sans-serif;text-align:center}
 #efirw b{display:block;font-size:16px;font-weight:600;margin-bottom:6px}#efirw p{margin:0 0 14px;color:#b9b7b0}
