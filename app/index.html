@@ -1953,9 +1953,10 @@ $('#c7root').innerHTML=PS.map((p,i)=>'<option value="'+i+'"'+(i===c7r?' selected
 const card=(c,i,g)=>'<button class="shape" data-g="'+g+'" data-i="'+i+'"><b>'+c.n+'</b>'+chd(c,c.n)+'<small class="full">'+c.full+'</small></button>';
 function c7list(){return C7S.map(t=>{const base={6:4,5:9,4:2}[t.rs],r=((c7r-base)%12+12)%12||12;return Object.assign({},t,{n:nm(c7r,FLATK.has(c7r))+t.q,fr:t.rel.map(x=>x===null?null:r+x),start:Math.max(1,Math.min(...t.rel.filter(x=>x!==null).map(x=>r+x)))})})}
 /* Movimento de Quartas (Rafael 26/12): tônica sobe uma quarta a cada compasso, 12 acordes, forma mais perto da anterior (tônica na 6ª ou 5ª) */
-window.EFquart=function(q){q=q||'7';const FL=new Set([1,3,6,8,10]),out=[];let ps=null;const rs0=c7rs===4?6:c7rs;
- for(let k=0;k<12;k++){const root=(c7r+5*k)%12;const cs=[6,5].map(rs=>{const t=C7S.find(x=>x.q===q&&x.rs===rs);if(!t)return null;const base={6:4,5:9}[rs],r=((root-base)%12+12)%12||12;const fr=t.rel.map(x=>x===null?null:r+x);return Object.assign({},t,{n:nm(root,FL.has(root))+t.q,fr,start:Math.max(1,Math.min(...fr.filter(x=>x!==null)))})}).filter(Boolean);
-  let c=k===0?(cs.find(x=>x.rs===rs0)||cs[0]):cs.reduce((a,b)=>Math.abs(b.start-ps)<Math.abs(a.start-ps)?b:a);ps=c.start;out.push(c)}
+window.EFquart=function(){/* graus do campo harmônico maior em quartas: I IV vii iii vi ii V (Rafael 26/12) */
+ const FL=new Set([5,10,3,8]),flat=FL.has(c7r),G=[[0,'7M'],[5,'7M'],[11,'m7(b5)'],[4,'m7'],[9,'m7'],[2,'m7'],[7,'7'],[0,'7M']],out=[];let ps=null;const rs0=c7rs===4?6:c7rs;
+ G.forEach(([iv,q],k)=>{const root=(c7r+iv)%12;const cs=[6,5].map(rs=>{const t=C7S.find(x=>x.q===q&&x.rs===rs);if(!t)return null;const base={6:4,5:9}[rs],r=((root-base)%12+12)%12||12;const fr=t.rel.map(x=>x===null?null:r+x);return Object.assign({},t,{n:nm(root,flat)+t.q,fr,start:Math.max(1,Math.min(...fr.filter(x=>x!==null)))})}).filter(Boolean);
+  let c=k===0?(cs.find(x=>x.rs===rs0)||cs[0]):cs.reduce((a,b)=>Math.abs(b.start-ps)<Math.abs(a.start-ps)?b:a);ps=c.start;out.push(c)});
  return out};
 function renderChords(){$('#clist1').innerHTML=CL1.map((c,i)=>card(c,i,1)).join('');$('#clist2').innerHTML=CL2.map((c,i)=>card(c,i,2)).join('');$('#clist3').innerHTML=CL3.map((c,i)=>card(c,i,3)).join('');{const e=$('#clist9');if(e)e.innerHTML=CL9.map((c,i)=>card(c,i,9)).join('')}{const e=$('#clistS');if(e)e.innerHTML=CLS.map((c,i)=>card(c,i,'S')).join('')}{const e=$('#clistA');if(e){e.innerHTML=CLA[claG].L.map((c,i)=>card(c,i,'A')).join('');$('#clag').innerHTML=CLA.map((g,i)=>'<button class="chip" data-cg="'+i+'" aria-pressed="'+(i===claG)+'">'+g.t+'</button>').join('')}}$('#c7list').innerHTML=c7cur().map((c,i)=>card(c,i,7)).join('');$('#c7rsel').innerHTML=[6,5,4].map(n=>'<button class="chip" data-rs="'+n+'" aria-pressed="'+(n===c7rs)+'">'+n+'ª</button>').join('');
 if($('#chowto'))$('#chowto').innerHTML=chd(CL2[2],'Am')}
@@ -3296,7 +3297,7 @@ up();addEventListener('resize',up);new ResizeObserver(up).observe(m);document.ad
    const pr=(a,b)=>dCust.title==='CAGED'?[a,a,b,b,a,a,b,b]:[a,a,b,b];
    for(let i=0;i+1<base.length;i++)cb.push({l:lab([nm(base[i]),nm(base[i+1])]),items:pr(base[i],base[i+1])});
    if(base.length>2)cb.push({l:lab([nm(base[base.length-1]),nm(base[0])]),items:pr(base[base.length-1],base[0])});
-   if(dCust.title==='Acordes com sétima'&&window.EFquart){try{const qi=window.EFquart('7').map(c=>({n:c.n,c}));if(qi.length===12)cb.push({l:'Movimento de Quartas',items:qi})}catch(e){}}
+   if(dCust.title==='Acordes com sétima'&&window.EFquart){try{const qi=window.EFquart().map(c=>({n:c.n,c}));if(qi.length===8)cb.push({l:'Movimento de Quartas',items:qi})}catch(e){}}
    X={kind:'it',t:dCust.title,full:{l:dCust.label,items},cb,j:-1};return}
   if(!dCust.items&&!dCust.title&&dCust.names&&/Campo/.test(h2())){
    const b=dCust.names.slice(0,7);if(b.length<7){X=null;return}
