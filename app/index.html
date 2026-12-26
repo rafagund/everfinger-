@@ -2490,17 +2490,18 @@ function tnDraw(f){const st=$t('#tn-st'),nd=$t('#tn-ndl');
  const ok=Math.abs(cents)<=5;st.className='tn-st '+(ok?'ok':cents<0?'lo':'hi');st.textContent=ok?'Afinado':cents<0?'Abaixo: aperte a corda':'Acima: afrouxe a corda';
  vt.querySelectorAll('#tn-strs button').forEach((b,i)=>{const on=near&&STR[i][0]===tgt;if(lock<0)b.setAttribute('aria-pressed',on);b.classList.toggle('ok',on&&ok)});hsState(near?STR.findIndex(x=>x[0]===tgt):-1,cents,ok)}
 /* headstock: acende a corda, mostra para que lado ir e marca a que já foi afinada */
-let hsT=0,hsOkI=-1,hsOkT=0,hsBad=0;const hsDone=new Set();
+let hsT=0,hsOkI=-1,hsOkT=0,hsBad=0,hsBeepI=-1,hsMuteT=0;const hsDone=new Set();
+function hsBeep(){try{const a=audio();if(a.state==='suspended')a.resume();const t=a.currentTime+.01;hsMuteT=performance.now()+450;[[1318.5,0],[1760,.11]].forEach(([f,d])=>{const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.22,t+d+.012);g.gain.exponentialRampToValueAtTime(.0008,t+d+.22);o.connect(g);g.connect(a.destination);o.start(t+d);o.stop(t+d+.25)})}catch(e){}}
 function hsState(i,c,ok){const h=$t('#tn-strs'),k=c===null?'':ok?'ok':c<0?'lo':'hi';
  $t('#hs-nd').style.left=(50+(c||0))+'%';$t('#hs-mt').dataset.k=k;
  h.querySelectorAll('.hs-s').forEach(g=>{g.dataset.k=+g.dataset.s===i?(k||'ref'):''});
  h.querySelectorAll('.hs-k').forEach(b=>{const on=+b.dataset.i===i;b.dataset.k=on?(k||'ref'):''});
- const n=performance.now();if(ok&&i>=0){hsBad=0;if(hsOkI!==i){hsOkI=i;hsOkT=n}else if(n-hsOkT>500&&!hsDone.has(i)){hsDone.add(i);h.querySelector('[data-i="'+i+'"]').classList.add('done')}}else{hsOkI=-1;if(i<0||c===null||Math.abs(c)<=12||!hsDone.has(i))hsBad=0;else if(!hsBad)hsBad=n;else if(n-hsBad>600&&hsDone.delete(i))h.querySelector('[data-i="'+i+'"]').classList.remove('done')}
+ const n=performance.now();if(ok&&i>=0){hsBad=0;if(hsOkI!==i){hsOkI=i;hsOkT=n}else if(n-hsOkT>500&&hsBeepI!==i){hsBeepI=i;hsBeep()}if(hsOkI===i&&n-hsOkT>500&&!hsDone.has(i)){hsDone.add(i);h.querySelector('[data-i="'+i+'"]').classList.add('done')}}else{hsOkI=-1;if(i>=0&&c!==null&&Math.abs(c)>8&&hsBeepI===i)hsBeepI=-1;if(i<0||c===null||Math.abs(c)<=12||!hsDone.has(i))hsBad=0;else if(!hsBad)hsBad=n;else if(n-hsBad>600&&hsDone.delete(i))h.querySelector('[data-i="'+i+'"]').classList.remove('done')}
  if(ok&&hsDone.size===6)$t('#tn-st').textContent='Violão afinado';hsVib(i)}
 function hsVib(i){clearTimeout(hsT);$t('#tn-strs').querySelectorAll('.hs-s').forEach(g=>g.classList.toggle('vib',+g.dataset.s===i));hsT=setTimeout(()=>$t('#tn-strs').querySelectorAll('.vib').forEach(g=>g.classList.remove('vib')),tnS?350:1700)}
-function hsClear(){hsDone.clear();hsOkI=-1;$t('#tn-strs').querySelectorAll('.done').forEach(b=>b.classList.remove('done'));hsState(-1,null,false)}
+function hsClear(){hsDone.clear();hsOkI=-1;hsBeepI=-1;$t('#tn-strs').querySelectorAll('.done').forEach(b=>b.classList.remove('done'));hsState(-1,null,false)}
 function tnLvl(r){const m=vt.querySelector('#tn-lvl i');if(m)m.style.width=Math.min(100,Math.sqrt(r)*260)+'%'}
-function tnLoop(){if(!tnA)return;tnFr++;if(tnFr%2===0){tnA.getFloatTimeDomainData(tnBuf);tnDraw(acf(tnBuf,ac.sampleRate))}tnRaf=requestAnimationFrame(tnLoop)}
+function tnLoop(){if(!tnA)return;tnFr++;if(tnFr%2===0&&performance.now()>hsMuteT){tnA.getFloatTimeDomainData(tnBuf);tnDraw(acf(tnBuf,ac.sampleRate))}tnRaf=requestAnimationFrame(tnLoop)}
 async function tnStart(){const st=$t('#tn-st');st.className='tn-st';
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){st.className='tn-st hi';st.textContent=(window.top!==window.self?'A prévia não libera o microfone. Abra pelo site everfinger.com.br/app.':'Este navegador não liberou o microfone. Abra pelo site everfinger.com.br/app (https).');return}
  st.textContent='Aguardando permissão do microfone…';
@@ -2785,16 +2786,18 @@ v.innerHTML='<div class="head"><div style="display:grid;gap:8px"><div class="eyb
 '<div class="prrow"><button class="practice" id="cgpract"><svg viewBox="0 0 20 20"><path d="M6 3.5l11 6.5-11 6.5z" fill="currentColor"/></svg>Praticar</button></div>';
 main.appendChild(v);
 const $c=q=>v.querySelector(q);
-function neck(){const W=1100,FR=15,ML=70,MR=20,top=58,sh=34,H=top+5*sh+58,fw=(W-ML-MR)/(FR+.6),X=f=>f===0?ML+fw*.3:ML+fw*.6+(f-.5)*fw,Y=k=>top+k*sh,XF=f=>ML+fw*.6+f*fw;
+function neck(){const W=1100,FR=15,ML=58,MR=2,top=58,sh=34,H=top+5*sh+58,fw=(W-ML-MR)/(FR+.6),X=f=>f===0?ML+fw*.3:ML+fw*.6+(f-.5)*fw,Y=k=>top+k*sh,XF=f=>ML+fw*.6+f*fw;
  const RN=['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV'];const G={id:'rvc',n:ML+fw*.6,f:FR,fw,y:top,sh,m:17,a:ML-4,z:W};let o=rvWood(G);
  const L=list().filter(x=>sel<0||x.i===sel),occ=[];L.forEach(x=>{[x.n,x.n+12].forEach(n=>{const fr=x.s.rel.map(r=>r===null?null:n+r);if(Math.max(...fr.filter(y=>y!==null))<=FR)occ.push({...x,n,fr,dup:n!==x.n})})});
  occ.forEach(o2=>{const v2=o2.fr.filter(y=>y!==null),lo=Math.min(...v2),hi=Math.max(...v2),x0=lo===0?ML-4:XF(Math.max(0,lo-1))+2,x1=XF(hi)-2,on=sel===o2.i;
   o+='<g class="cgr'+(on?' on':'')+'" data-i="'+o2.i+'"><rect x="'+x0+'" y="'+(top-18)+'" width="'+(x1-x0)+'" height="'+(5*sh+36)+'" rx="10" fill="'+(on?'rgba(220,196,156,.16)':'rgba(220,196,156,.06)')+'" stroke="'+(on?'rgba(220,196,156,.7)':'rgba(220,196,156,.22)')+'"/><text x="'+((x0+x1)/2)+'" y="'+(top-28)+'" text-anchor="middle" font-size="20" font-weight="800" fill="'+(on?'#f2f2f2':'#dcc49c')+'" opacity="'+(o2.dup&&!on?.6:1)+'">'+o2.s.l+'</text></g>'});
  o+=rvMetal(G);
  for(let f=1;f<=FR;f++){const x=XF(f);o+='<text x="'+(x-fw/2)+'" y="'+(top+5*sh+38)+'" text-anchor="middle" class="rn" font-size="16" font-weight="700" fill="#ef5b77">'+RN[f]+'</text>'}
- ['Mi','Lá','Ré','Sol','Si','Mi'].forEach((n,k)=>{o+='<text x="14" y="'+(Y(k)+5)+'" font-size="15" font-weight="700" fill="#eeeeee">'+n+'</text><text x="44" y="'+(Y(k)+5)+'" font-size="13" font-weight="700" fill="#ef5b77">'+(6-k)+'ª</text>'});
- const seen={},IV={0:'1',4:'3',7:'5'};occ.forEach(o2=>{const cc=sel>=0?toC(o2.s,o2.n):null;o2.fr.forEach((f,k)=>{if(f===null)return;const id=k+'-'+f;if(seen[id])return;seen[id]=1;const pc=((OPEN[k]+f-key)%12+12)%12,rt=pc===0,x=X(f),y=Y(k);
-  const fgl=cc?(cc.fg[k]!==''&&cc.fg[k]!=null?String(cc.fg[k]):(cc.barre&&f===cc.barre.f&&k>=cc.barre.a?'1':'')):(IV[pc]||'');
+ ['Mi','Lá','Ré','Sol','Si','Mi'].forEach((n,k)=>{o+='<text x="0" y="'+(Y(k)+5)+'" font-size="15" font-weight="700" fill="#eeeeee">'+n+'</text><text x="31" y="'+(Y(k)+5)+'" font-size="13" font-weight="700" fill="#ef5b77">'+(6-k)+'ª</text>'});
+ /* Rafael 26/12: pestana desenhada no braco onde o dedo 1 prende varias cordas */
+ if(sel>=0)occ.forEach(o2=>{const cc=toC(o2.s,o2.n),b=cc.barre;if(!b||!b.f)return;const x=X(b.f),y0=Y(b.a),y1=Y(b.b);o+='<rect x="'+(x-12)+'" y="'+(y0-10)+'" width="24" height="'+(y1-y0+22)+'" rx="12" fill="#000" fill-opacity=".45" pointer-events="none"/><rect class="cgbar" x="'+(x-12.5)+'" y="'+(y0-12.5)+'" width="25" height="'+(y1-y0+25)+'" rx="12.5" fill="#f2f2f2" pointer-events="none"/>'+(cc.fr[b.a]!==b.f?'<text x="'+x+'" y="'+(y0+5)+'" text-anchor="middle" font-size="14" font-weight="800" fill="#141414" pointer-events="none">1</text>':'')});
+ const seen={},IV={0:'1',4:'3',7:'5'};occ.forEach(o2=>{const cc=sel>=0?toC(o2.s,o2.n):null;o2.fr.forEach((f,k)=>{if(f===null)return;const id=k+'-'+f;if(seen[id])return;seen[id]=1;if(cc&&cc.barre&&cc.barre.f&&f===cc.barre.f&&k>cc.barre.a&&k<=cc.barre.b&&((OPEN[k]+f-key)%12+12)%12!==0)return;const pc=((OPEN[k]+f-key)%12+12)%12,rt=pc===0,x=X(f),y=Y(k);
+  const fgl=cc?(cc.fg[k]!==''&&cc.fg[k]!=null?String(cc.fg[k]):(cc.barre&&f===cc.barre.f&&k>=cc.barre.a?(k===cc.barre.a?'1':''):'')):(IV[pc]||'');
   o+='<circle cx="'+x+'" cy="'+(y+2.4)+'" r="13" fill="#000" fill-opacity=".45" pointer-events="none"/><g class="fgn" data-m="'+(OPEN[k]+f)+'"><circle cx="'+x+'" cy="'+y+'" r="12.5" fill="'+(rt?'#b3343e':'#f2f2f2')+'"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" font-size="14" font-weight="800" fill="'+(rt?'#fff':'#141414')+'">'+fgl+'</text></g>'})});
  const s=$c('#cg-svg');s.setAttribute('viewBox','0 0 '+W+' '+H);s.innerHTML=o;if(sel>=0)store.set('cg_sel',sel);const al=$c('#cg-all');if(al){al.hidden=sel<0;if(sel>=0)al.querySelector('b').textContent='Forma de '+CG[sel].f}}
 function render(){v.querySelectorAll('#cg-keys .chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.k===key));const K=kname(key);
@@ -5949,39 +5952,26 @@ setInterval(fix,500);addEventListener('resize',()=>setTimeout(fix,80))})();</scr
 <style id="efcuts">/* Rafael 26/12: cortes aprovados */
 .matrow[hidden],.matpr[hidden]{display:none!important}
 #efsndbtn,html body .side .tabs #efsndbtn{display:none!important}
-html body .side .tabs button[data-tab=afinador],html body .side .tabs button[data-tab=metronomo]{display:none!important}
-html body .side .tabs button.effer{display:flex}
-.efferm{position:fixed;z-index:950;display:grid;gap:4px;padding:6px;border-radius:16px;background:rgba(22,22,21,.96);border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 40px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font:500 14px Inter,system-ui,sans-serif}
-.efferm[hidden]{display:none}
-.efferm button{display:flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;border:0;border-radius:11px;background:transparent;color:#eceae5;cursor:pointer;font:inherit;text-align:left;white-space:nowrap}
-.efferm button:hover,.efferm button.on{background:rgba(255,255,255,.08);color:#fff}
-.efferm button svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 </style>
-<script id="efcuts-js">/* Rafael 26/12: Afinador e Metronomo dentro de um so icone, Ferramentas */
-(()=>{const tabs=document.querySelector('.side .tabs');if(!tabs)return;const af=tabs.querySelector('[data-tab=afinador]'),mt=tabs.querySelector('[data-tab=metronomo]');if(!af||!mt)return;
- const b=af.cloneNode(true);b.removeAttribute('data-tab');b.removeAttribute('id');b.classList.add('effer');b.dataset.k='ferr';b.setAttribute('aria-selected','false');b.title='Ferramentas';b.setAttribute('aria-label','Ferramentas');b.setAttribute('aria-haspopup','menu');
- const ic='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L4 16.8V20h3.2l5.3-5.3a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.3-.6-.6-2.3z"/></svg>';
- const sv=b.querySelector('svg');if(sv){const t=document.createElement('span');t.innerHTML=ic;const n=t.firstChild;n.setAttribute('class',sv.getAttribute('class')||'');sv.replaceWith(n)}
- const tl=b.querySelector('.tl');if(tl){tl.innerHTML='<span class="efl">Ferramentas</span>';if(tl.dataset.s)tl.dataset.s='Ferramentas'}
- if(!b.querySelector('.tl')){const sp=document.createElement('span');sp.className='tl';sp.textContent='Ferramentas';b.appendChild(sp)}
- af.before(b);
- const m=document.createElement('div');m.className='efferm';m.hidden=true;m.setAttribute('role','menu');
- const it=(src,lab)=>{const x=document.createElement('button');x.type='button';x.setAttribute('role','menuitem');const s2=src.querySelector('svg');x.innerHTML=(s2?s2.outerHTML:'')+'<span>'+lab+'</span>';x.onclick=e=>{e.stopPropagation();m.hidden=true;src.click()};x.dataset.t=src.dataset.tab;return x};
- m.append(it(af,'Afinador'),it(mt,'Metrônomo'));document.body.appendChild(m);
- const place=()=>{const r=b.getBoundingClientRect(),w=m.offsetWidth,h=m.offsetHeight,D=document.documentElement.dataset.dock;let x,y;
-  if(D==='bottom'||innerWidth<=900){x=r.left+r.width/2-w/2;y=r.top-h-10}else if(D==='right'){x=r.left-w-10;y=r.top+r.height/2-h/2}else{x=r.right+10;y=r.top+r.height/2-h/2}
-  m.style.left=Math.max(8,Math.min(innerWidth-w-8,x))+'px';m.style.top=Math.max(8,Math.min(innerHeight-h-8,y))+'px'};
- b.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();if(!m.hidden){m.hidden=true;return}m.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.t===(document.querySelector('.side .tabs [aria-selected=true][data-tab]')||{}).dataset?.tab));m.hidden=false;place()},true);
- document.addEventListener('pointerdown',e=>{if(m.hidden||m.contains(e.target)||b.contains(e.target))return;m.hidden=true},true);
- document.addEventListener('keydown',e=>{if(e.key==='Escape')m.hidden=true});addEventListener('resize',()=>{m.hidden=true});
- const sync=()=>{const on=af.getAttribute('aria-selected')==='true'||mt.getAttribute('aria-selected')==='true';if(b.getAttribute('aria-selected')!==String(on))b.setAttribute('aria-selected',on);b.classList.toggle('on',on);const g=af.dataset.gc||'0';if(b.dataset.gc!==g)b.dataset.gc=g};
- new MutationObserver(sync).observe(tabs,{attributes:true,subtree:true,attributeFilter:['aria-selected','data-gc']});sync()})();</script>
 <script id="efcasagap-js">/* Rafael 26/12: espacinho entre "Casa da pestana" e os cartoes (mesmo com o cartao levantado) */
 (()=>{const fix=()=>{const v=document.getElementById('v-pestanas');if(!v||v.hidden)return;const sel=v.querySelector('#sfret');const L=sel&&sel.closest('label');if(!L||!L.offsetHeight)return;
  const card=[...v.querySelectorAll('.shape')].find(c=>c.offsetHeight);if(!card)return;const cur=parseFloat(L.dataset.ty||0);
  const gap=card.offsetTop+(card.offsetParent?0:0);const lb=L.getBoundingClientRect().bottom-cur,ct=card.getBoundingClientRect().top-(parseFloat((getComputedStyle(card).translate||'').split(' ')[1])||0);
  const ty=Math.max(-22,Math.min(0,Math.round(ct-lb-18)));if(ty!==cur){L.dataset.ty=ty;L.style.setProperty('transform','translateY('+ty+'px)','important')}};
 setInterval(fix,500);addEventListener('resize',()=>setTimeout(fix,80))})();</script>
+<style id="efcgalign">/* Rafael 26/12: braco do CAGED alinhado com os cartoes */html body #v-caged>.cg-neck{padding-left:0!important;padding-right:0!important}html body #v-caged #cg-all{margin-left:0!important;margin-right:0!important}</style>
+<style id="efpillair">/* Rafael 26/12: mais respiro nas barras de escolha (Tom, Tônica, Tônica na corda) */
+html body main.content #v-caged .cg-ctl>.f,html body main.content #v-acordes .controls>.f:has(>#c7rsel),html body main.content #v-acordes .controls:has(#c7rsel)>label.f:has(#c7root){gap:22px!important;height:60px!important;padding:0 10px 0 26px!important;border-radius:16px!important}
+html body main.content #v-caged .cg-ctl>.f>span,html body main.content #v-acordes .controls>.f:has(>#c7rsel)>.mmlab{margin:0!important;padding:0!important;width:auto!important;min-width:0!important;flex:none!important}
+html body main.content #v-caged #cg-keys,html body main.content #v-acordes .controls>.f>#c7rsel{gap:8px!important}
+html body main.content #v-caged #cg-keys .chip{min-width:44px!important;height:42px!important;padding:0 12px!important}
+html body main.content #v-acordes #c7rsel .chip{min-width:52px!important;height:42px!important;padding:0 14px!important}
+html body main.content #v-acordes #c7root{height:42px!important;padding:0 40px 0 18px!important}
+html body main.content #v-acordes .controls:has(#c7rsel){gap:24px!important;margin:22px auto 18px!important}
+html body main.content #v-caged .cg-ctl{margin:24px 0 20px!important}
+html body main.content #v-caged.efcmp.efnomid #cg-keys,html body main.content #v-caged #cg-keys{gap:8px!important;translate:none!important;transform:none!important}
+html body main.content #v-acordes .controls>.f>#c7rsel{translate:none!important}
+</style>
 <script id="efir">
 /* Rafael 25/12: QR codes da apostila abrem o app direto na parte a estudar: https://everfinger.com.br/app/#ir=ID
    IDs = ids das TRILHAS (l1, l2, c7, pest, country...) + secoes (acordes, ritmos, escalas, repertorio, trilhas...) + extras abaixo.
