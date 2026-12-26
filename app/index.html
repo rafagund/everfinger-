@@ -3624,6 +3624,11 @@ for(const k of ['r','s']){const el=k==='r'?rb:sb;if(el&&now-lt[k]>1.6&&!BQ.some(
  /* botão discreto nas práticas, ao lado do fechar */
  document.querySelectorAll('.study').forEach(st=>{const x=st.querySelector('.stclose');if(!x)return;const b=document.createElement('button');b.type='button';b.className='matpr';b.title='Áudio e PDF do exercício';b.setAttribute('aria-label','Áudio e PDF do exercício');b.innerHTML=DL;x.after(b)});
  new MutationObserver(()=>{if(!menu.hidden&&mOpen&&mOpen.classList.contains('matpr')&&!document.querySelector('.study:not([hidden])'))close()}).observe(document.body,{attributes:true,subtree:true,attributeFilter:['hidden']});
+ /* Rafael 26/12: o botao so aparece onde ja existe audio ou PDF */
+ const has=id=>{if(!id)return false;const m=MAT[id];if(m&&(m.audio||m.pdf))return true;return !!(GROUPS[id]&&GROUPS[id].some(k=>{const v=MAT[k];return v&&(v.audio||v.pdf)}))};
+ const rowId=rw=>{if(rw.dataset.dyn)return dynId(rw.dataset.dyn);const v=rw.previousElementSibling;return v?(v.id==='video'?(typeof cur!=='undefined'&&cur&&cur.id):v.dataset.vslot):''};
+ const vis=()=>{document.querySelectorAll('.matrow').forEach(rw=>{const h=!has(rowId(rw));if(rw.hidden!==h)rw.hidden=h});document.querySelectorAll('.matpr').forEach(b=>{const st=b.closest('.study');const h=!st||!has(pracId(st));if(b.hidden!==h)b.hidden=h})};
+ setInterval(vis,700);vis();
 })();
 
 /* nomes das seções ao passar o mouse no menu de ícones (barra embaixo ou trilho recolhido) */
@@ -5941,6 +5946,42 @@ setInterval(fix,600);addEventListener('resize',()=>setTimeout(fix,60));v.addEven
  const dx=Math.round(card.getBoundingClientRect().left-pr.left-pl);if(Math.abs((parseFloat(L.style.marginLeft)||-999)-dx)<1)return;
  L.style.setProperty('margin-left',dx+'px','important');L.style.setProperty('margin-right','auto','important')};
 setInterval(fix,500);addEventListener('resize',()=>setTimeout(fix,80))})();</script>
+<style id="efcuts">/* Rafael 26/12: cortes aprovados */
+.matrow[hidden],.matpr[hidden]{display:none!important}
+#efsndbtn,html body .side .tabs #efsndbtn{display:none!important}
+html body .side .tabs button[data-tab=afinador],html body .side .tabs button[data-tab=metronomo]{display:none!important}
+html body .side .tabs button.effer{display:flex}
+.efferm{position:fixed;z-index:950;display:grid;gap:4px;padding:6px;border-radius:16px;background:rgba(22,22,21,.96);border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 40px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font:500 14px Inter,system-ui,sans-serif}
+.efferm[hidden]{display:none}
+.efferm button{display:flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;border:0;border-radius:11px;background:transparent;color:#eceae5;cursor:pointer;font:inherit;text-align:left;white-space:nowrap}
+.efferm button:hover,.efferm button.on{background:rgba(255,255,255,.08);color:#fff}
+.efferm button svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<script id="efcuts-js">/* Rafael 26/12: Afinador e Metronomo dentro de um so icone, Ferramentas */
+(()=>{const tabs=document.querySelector('.side .tabs');if(!tabs)return;const af=tabs.querySelector('[data-tab=afinador]'),mt=tabs.querySelector('[data-tab=metronomo]');if(!af||!mt)return;
+ const b=af.cloneNode(true);b.removeAttribute('data-tab');b.removeAttribute('id');b.classList.add('effer');b.dataset.k='ferr';b.setAttribute('aria-selected','false');b.title='Ferramentas';b.setAttribute('aria-label','Ferramentas');b.setAttribute('aria-haspopup','menu');
+ const ic='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L4 16.8V20h3.2l5.3-5.3a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.3-.6-.6-2.3z"/></svg>';
+ const sv=b.querySelector('svg');if(sv){const t=document.createElement('span');t.innerHTML=ic;const n=t.firstChild;n.setAttribute('class',sv.getAttribute('class')||'');sv.replaceWith(n)}
+ const tl=b.querySelector('.tl');if(tl){tl.innerHTML='<span class="efl">Ferramentas</span>';if(tl.dataset.s)tl.dataset.s='Ferramentas'}
+ if(!b.querySelector('.tl')){const sp=document.createElement('span');sp.className='tl';sp.textContent='Ferramentas';b.appendChild(sp)}
+ af.before(b);
+ const m=document.createElement('div');m.className='efferm';m.hidden=true;m.setAttribute('role','menu');
+ const it=(src,lab)=>{const x=document.createElement('button');x.type='button';x.setAttribute('role','menuitem');const s2=src.querySelector('svg');x.innerHTML=(s2?s2.outerHTML:'')+'<span>'+lab+'</span>';x.onclick=e=>{e.stopPropagation();m.hidden=true;src.click()};x.dataset.t=src.dataset.tab;return x};
+ m.append(it(af,'Afinador'),it(mt,'Metrônomo'));document.body.appendChild(m);
+ const place=()=>{const r=b.getBoundingClientRect(),w=m.offsetWidth,h=m.offsetHeight,D=document.documentElement.dataset.dock;let x,y;
+  if(D==='bottom'||innerWidth<=900){x=r.left+r.width/2-w/2;y=r.top-h-10}else if(D==='right'){x=r.left-w-10;y=r.top+r.height/2-h/2}else{x=r.right+10;y=r.top+r.height/2-h/2}
+  m.style.left=Math.max(8,Math.min(innerWidth-w-8,x))+'px';m.style.top=Math.max(8,Math.min(innerHeight-h-8,y))+'px'};
+ b.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();if(!m.hidden){m.hidden=true;return}m.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.t===(document.querySelector('.side .tabs [aria-selected=true][data-tab]')||{}).dataset?.tab));m.hidden=false;place()},true);
+ document.addEventListener('pointerdown',e=>{if(m.hidden||m.contains(e.target)||b.contains(e.target))return;m.hidden=true},true);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')m.hidden=true});addEventListener('resize',()=>{m.hidden=true});
+ const sync=()=>{const on=af.getAttribute('aria-selected')==='true'||mt.getAttribute('aria-selected')==='true';if(b.getAttribute('aria-selected')!==String(on))b.setAttribute('aria-selected',on);b.classList.toggle('on',on);const g=af.dataset.gc||'0';if(b.dataset.gc!==g)b.dataset.gc=g};
+ new MutationObserver(sync).observe(tabs,{attributes:true,subtree:true,attributeFilter:['aria-selected','data-gc']});sync()})();</script>
+<script id="efcasagap-js">/* Rafael 26/12: espacinho entre "Casa da pestana" e os cartoes (mesmo com o cartao levantado) */
+(()=>{const fix=()=>{const v=document.getElementById('v-pestanas');if(!v||v.hidden)return;const sel=v.querySelector('#sfret');const L=sel&&sel.closest('label');if(!L||!L.offsetHeight)return;
+ const card=[...v.querySelectorAll('.shape')].find(c=>c.offsetHeight);if(!card)return;const cur=parseFloat(L.dataset.ty||0);
+ const gap=card.offsetTop+(card.offsetParent?0:0);const lb=L.getBoundingClientRect().bottom-cur,ct=card.getBoundingClientRect().top-(parseFloat((getComputedStyle(card).translate||'').split(' ')[1])||0);
+ const ty=Math.max(-22,Math.min(0,Math.round(ct-lb-18)));if(ty!==cur){L.dataset.ty=ty;L.style.setProperty('transform','translateY('+ty+'px)','important')}};
+setInterval(fix,500);addEventListener('resize',()=>setTimeout(fix,80))})();</script>
 <script id="efir">
 /* Rafael 25/12: QR codes da apostila abrem o app direto na parte a estudar: https://everfinger.com.br/app/#ir=ID
    IDs = ids das TRILHAS (l1, l2, c7, pest, country...) + secoes (acordes, ritmos, escalas, repertorio, trilhas...) + extras abaixo.
@@ -6360,7 +6401,7 @@ document.addEventListener('keydown',e=>{if((e.key==='m'||e.key==='M')&&(isProf()
 setInterval(paintAula,1000);
 
 /* ---------- 5. tudo no bloco "Seu espaço" do menu ---------- */
-const NAV=()=>(window.EF_JD?[['jornada','Minha Jornada',I.route,'Jornada'],['desafios','Desafios',I.medal,'Desafios']]:[]).concat(isProf()?[['professor','Professor',I.users,'Professor']]:[]).concat(isProf()?[['aula','Modo Aula',I.tv,'Aula']]:[]);
+const NAV=()=>(window.EF_JD?[['jornada','Minha Jornada',I.route,'Jornada'],['desafios','Desafios',I.medal,'Desafios']]:[]).concat(isProf()?[['professor','Professor',I.users,'Professor']]:[]);
 function mountBtn(force){const tabs=$('.side .tabs');if(!tabs)return;const tr=tabs.querySelector('[data-tab=trilhas]');if(!tr)return;
  const have=$$('.efp-nav',tabs).map(b=>b.dataset.k).join();if(!force&&have===NAV().map(n=>n[0]).join()){$$('.efp-nav',tabs).forEach(b=>b.dataset.gc=tr.dataset.gc||'0');return}
  $$('.efp-nav',tabs).forEach(b=>b.remove());let at=tr;
