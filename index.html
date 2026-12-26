@@ -568,6 +568,7 @@ main.content .view.efcmp:not(#v-repertorio):not(#v-ritmos)>.head{visibility:hidd
 
 .fc-junto .fc-jgrid{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(20px,3.5vw,52px);align-items:center}
 .fc-feat{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 22px}
+.fc-jcol{display:flex;flex-direction:column;align-self:stretch;justify-content:space-between}.fc-jcol .sec-h{margin-bottom:8px!important}.fc-jcol .fc-feat{margin:0 0 12px}.fc-jcol .fc-f{padding-top:13px;padding-bottom:13px}.fc-jcol .btn{width:100%;box-sizing:border-box}
 .fc-f{padding:16px;border:1px solid #262626;border-radius:16px;display:grid;gap:6px;transition:border-color .25s}
 .fc-f:hover{border-color:#3a3a3a}
 .fc-f b{font:600 15px/1.2 Inter,system-ui,sans-serif;color:#f6f4f1}
@@ -689,7 +690,7 @@ img{-webkit-user-drag:none}
 
 <section class="band fc-junto" id="junto"><div class="wrap fc-jgrid">
   <div class="fc-shot fc-rv"><div class="chrome"><i></i><i></i><i></i><em>everfinger.com.br/app · Praticar</em></div><img src="img/vendas/pratica.jpg" alt="Tela de prática do app Everfinger" loading="lazy" width="1104" height="720"></div>
-  <div class="fc-rv">
+  <div class="fc-rv fc-jcol">
     <div class="sec-h" style="margin-bottom:18px"><h2>Você não só assiste. Você toca junto.</h2><p class="lead">Toda prática abre em tela cheia, com a barra de controle sempre à mão.</p></div>
     <div class="fc-feat">
       <div class="fc-f"><svg viewBox="0 0 24 24"><path d="M8 21h8l-2-17h-4z"/><path d="M12 15l5-8"/></svg><b>Andamento</b><span>Comece devagar e acelere quando estiver pronto.</span></div>
