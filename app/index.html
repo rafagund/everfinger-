@@ -5946,6 +5946,12 @@ const rest=n=>{put(n,spot(n,'rest'));n.classList.remove('on');n.classList.add('e
 const enter=n=>{const m=spot(n,'mid');if(!m)return;n.classList.add('efnojump','efrest');n.classList.remove('on');put(n,m);void n.offsetWidth;requestAnimationFrame(()=>{n.classList.remove('efnojump');setTimeout(()=>rest(n),60)})};
 let raf=0,lastE=null;window.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;lastE=e;if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const e=lastE;all().forEach(n=>{if(!vis(n))return;const b=box(n);if(!b)return;const r=b.r,m=24;const over=e.clientX>=r.left-m&&e.clientX<=r.right+m&&e.clientY>=r.top-m&&e.clientY<=r.bottom+m;if(over){const N=n.getBoundingClientRect();put(n,[e.clientX-N.left,e.clientY-N.top]);n.classList.add('on');n.classList.remove('efrest');n._ov=1}else{n._ov=0;if(n.classList.contains('on')||!n.classList.contains('efrest'))rest(n);else{const p=spot(n,'rest');if(p&&Math.abs(parseFloat(n.style.getPropertyValue('--bx'))-p[0])>2)put(n,p)}}})})},true);
 const seen=new WeakMap();setInterval(()=>{all().forEach(n=>{const v=!!vis(n);if(v&&!seen.get(n)){if(document.fonts&&document.fonts.status!=='loaded')return;enter(n)}seen.set(n,v)})},250)})();</script>
+<style id="efinicio-nome">/* Rafael 26/12: nome do Inicio do mesmo tamanho do das Trilhas */
+#v-inicio>.efname{font-size:min(15rem,16.5vw)!important}
+</style>
+<script id="efrpfix-js">/* Rafael 26/12: Repertorio abria com sobra em cima (medida feita durante a animacao de entrada); refaz o encaixe quando a animacao termina */
+(()=>{const v=document.getElementById('v-repertorio');if(!v)return;let was=v.hidden;new MutationObserver(()=>{if(was&&!v.hidden&&window.EFCompact)[700,1250,1900].forEach(t=>setTimeout(()=>{if(!v.hidden)window.EFCompact()},t));was=v.hidden}).observe(v,{attributes:true,attributeFilter:['hidden']});
+addEventListener('load',()=>{if(!v.hidden&&window.EFCompact)[900,1600].forEach(t=>setTimeout(window.EFCompact,t))})})();</script>
 <script id="efir">
 /* Rafael 25/12: QR codes da apostila abrem o app direto na parte a estudar: https://everfinger.com.br/app/#ir=ID
    IDs = ids das TRILHAS (l1, l2, c7, pest, country...) + secoes (acordes, ritmos, escalas, repertorio, trilhas...) + extras abaixo.
