@@ -4792,7 +4792,7 @@ function HRack(root,{items,start=0,onOpen,onFocus}){
   c.addEventListener('click',()=>{if(moved)return;const d=wrap(i-target);if(Math.abs(d)>.5){target=Math.round(target+d);run()}else onOpen&&onOpen(x,c,i)});
   st.appendChild(c);return c});
  const wrap=d=>{d=((d%N)+N)%N;return d>=N/2?d-N:d};
- function bleed(){if(!root.parentElement)return;const vw=document.documentElement.clientWidth,pr=root.parentElement.getBoundingClientRect();if(!pr.width)return;let L0=0,R0=vw;const sd=document.querySelector('.side'),dk=document.documentElement.dataset.dock;if(sd&&innerWidth>900&&getComputedStyle(sd).display!=='none'){const r=sd.getBoundingClientRect();if(r.width&&r.height>innerHeight*.5){if(r.left<vw/2)L0=Math.max(0,r.right+6);else R0=Math.min(vw,r.left-6)}}root.style.marginLeft=(L0-pr.left)+'px';root.style.marginRight='0';root.style.width=(R0-L0)+'px'}
+ function bleed(){if(!root.parentElement)return;const vw=document.documentElement.clientWidth,pr=root.parentElement.getBoundingClientRect();if(!pr.width)return;let L0=0,R0=vw;const sd=document.querySelector('.side'),dk=document.documentElement.dataset.dock;if(false&&sd&&innerWidth>900&&getComputedStyle(sd).display!=='none'){const r=sd.getBoundingClientRect();if(r.width&&r.height>innerHeight*.5){if(r.left<vw/2)L0=Math.max(0,r.right+6);else R0=Math.min(vw,r.left-6)}}root.style.marginLeft=(L0-pr.left)+'px';root.style.marginRight='0';root.style.width=(R0-L0)+'px'}
  function size(){bleed();W=cards[0].offsetWidth||200;const H=root.clientHeight,ch=cards[0].offsetHeight,cy=Math.max(10,(H-ch)/2-14);root.style.setProperty('--cy',cy+'px');st.style.setProperty('--py',(cy+ch/2)+'px')}
  function lay(){cards.forEach((c,i)=>{const d=wrap(i-pos),a=Math.abs(d),s=Math.sign(d),m=Math.min(a,1);
    const o=Math.max(0,a-1),X=s*(m*1.39+o*1.42)*W,Z=(-m*.4-o*.2)*W,R=-s*(m*33-Math.min(o,1)*5);
@@ -5885,6 +5885,9 @@ html[data-dock=left] #efrole,html[data-dock=right] #efrole{bottom:22px}
   const R=document.getElementById('v-ritmos');if(R&&matchMedia('(min-width:1100px)').matches){const n=document.getElementById('sname');const t=n?(window.EFPT?window.EFPT(n):n.textContent).trim():'';if(t)T(R,t,h=>R.appendChild(h))}};
  up();setInterval(up,700);addEventListener('resize',up)})();
 </script>
+<script id="efcenter-js">/* Rafael 26/12: Trilhas/Início centrados na tela inteira com o menu na esquerda ou direita, igual ao menu embaixo */
+(()=>{const fix=()=>{const vw=document.documentElement.clientWidth;document.querySelectorAll('#v-inicio>.efname,#v-trilhas>.efname').forEach(n=>{const h=n.parentElement;if(!h||h.hidden)return;const r=h.getBoundingClientRect();if(!r.width)return;n.style.setProperty('left',(-r.left)+'px','important');n.style.setProperty('right',(r.right-vw)+'px','important')})};
+addEventListener('resize',()=>setTimeout(fix,60));new MutationObserver(()=>setTimeout(fix,60)).observe(document.documentElement,{attributes:true,attributeFilter:['data-dock'],subtree:false});document.addEventListener('click',()=>setTimeout(fix,320),true);setInterval(fix,900);setTimeout(fix,300)})();</script>
 <script id="efir">
 /* Rafael 25/12: QR codes da apostila abrem o app direto na parte a estudar: https://everfinger.com.br/app/#ir=ID
    IDs = ids das TRILHAS (l1, l2, c7, pest, country...) + secoes (acordes, ritmos, escalas, repertorio, trilhas...) + extras abaixo.
