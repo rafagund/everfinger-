@@ -5854,7 +5854,7 @@ html[data-dock=left] #efrole,html[data-dock=right] #efrole{bottom:22px}
 .eftt{margin:0;font:500 19px/20.52px Inter,-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif;letter-spacing:-.38px;color:#f4f4f2}
 /* Pestanas: titulo + casa da pestana na mesma linha; desenhos do tamanho dos acordes */
 #v-pestanas .bgrid>.panel.sub{position:relative}
-@media (min-width:600px){#v-pestanas .bgrid>.panel.sub>.controls{position:absolute;top:6px;right:0;min-height:0;margin:0;padding:0;height:auto;z-index:2}
+@media (min-width:600px){#v-pestanas .bgrid>.panel.sub>.controls{position:absolute;top:2px;left:calc(var(--ttw,110px) + 18px);right:auto;min-height:0;margin:0;padding:0;height:auto;z-index:2}#v-pestanas .bgrid>.panel.sub>.controls label.f{padding-right:4px!important}#v-pestanas .bgrid>.panel.sub>.controls select{height:26px!important;margin:3px 0!important}
 #v-pestanas .bgrid>.panel.sub>.controls label.f{margin:0;height:32px;align-items:center}#v-pestanas .bgrid>.panel.sub>.controls select{height:32px!important;min-height:0!important;padding-top:0!important;padding-bottom:0!important}}
 #v-pestanas #shapes .shape svg,#v-caged #cg-shapes .shape svg{max-width:150px}
 /* CAGED: cartoes primeiro, depois o tom e o braco */
@@ -5863,30 +5863,40 @@ html[data-dock=left] #efrole,html[data-dock=right] #efrole{bottom:22px}
 @media (max-width:900px){#v-caged #cg-shapes{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media (min-width:1100px){
  /* Ritmos e Dedilhado: padrao a esquerda (lugar dos cartoes), video + Apreciacao a direita */
- #v-ritmos.efcmp:not([hidden]){display:grid!important;grid-template-columns:minmax(0,1fr) 469px;column-gap:18px;row-gap:10px;align-content:start;align-items:start}
- #v-ritmos.efcmp:not([hidden])>*{grid-column:1/-1}
- #v-ritmos.efcmp:not([hidden])>.eftt{grid-row:3;margin-top:8px}
- #v-ritmos.efcmp:not([hidden])>#stage{grid-column:1;grid-row:4;margin-top:0!important;padding-top:0!important;align-self:start}
- #v-ritmos.efcmp:not([hidden])>.cols>.panel.sub:not(.rsugg){grid-column:2;grid-row:4 / span 3;padding:0!important;margin:0!important}
- #v-ritmos.efcmp:not([hidden])>.cols{display:contents}
- #v-ritmos.efcmp:not([hidden]) .vapr{grid-template-columns:minmax(0,1fr)!important;gap:18px!important;width:auto!important;max-width:none!important;margin:0!important}
- #v-ritmos.efcmp:not([hidden]) .vapr>.vcol,#v-ritmos.efcmp:not([hidden]) .vapr>.acol{width:auto!important;max-width:none!important}
- #v-ritmos.efcmp:not([hidden])>#stage>.shead{justify-content:flex-start}
- #v-ritmos.efcmp:not([hidden]) #stage #bar{justify-content:start!important}
- #v-ritmos.efcmp:not([hidden]) .vapr>.vcol>.vah{display:none!important}
- #v-ritmos.efcmp:not([hidden]) .vapr>.acol>.vah,#v-ritmos.efcmp:not([hidden]) .vapr>.acol>h3{font:600 11px/1.4 Inter,system-ui,sans-serif!important;letter-spacing:.14em;text-transform:uppercase;color:#8f8d87!important;text-align:left!important;margin:0 0 8px 2px!important}
+ html[data-vt=arpejo] #v-ritmos.efcmp:not([hidden]){display:grid!important;grid-template-columns:minmax(0,1fr) 469px;column-gap:18px;row-gap:10px;align-content:start;align-items:start}
+ html[data-vt=arpejo] #v-ritmos.efcmp:not([hidden])>*{grid-column:1/-1}
+ html[data-vt=arpejo] #v-ritmos.efcmp:not([hidden])>.eftt{grid-row:3;margin-top:8px}
+ html[data-vt=arpejo] #v-ritmos.efcmp:not([hidden])>#stage{grid-column:1;grid-row:4;margin-top:0!important;padding-top:0!important;align-self:start}
+ html[data-vt=arpejo] #v-ritmos.efcmp:not([hidden])>.cols>.panel.sub:not(.rsugg){grid-column:2;grid-row:4 / span 3;padding:0!important;margin:0!important}
+ html[data-vt=arpejo] #v-ritmos.efcmp:not([hidden])>.cols{display:contents}
+ html[data-vt=arpejo] #v-ritmos.efcmp:not([hidden]) .vapr{grid-template-columns:minmax(0,1fr)!important;gap:18px!important;width:auto!important;max-width:none!important;margin:0!important}
+ html[data-vt=arpejo] #v-ritmos.efcmp:not([hidden]) .vapr>.vcol,html[data-vt=arpejo] #v-ritmos.efcmp:not([hidden]) .vapr>.acol{width:auto!important;max-width:none!important}
+ html[data-vt=arpejo] #v-ritmos.efcmp:not([hidden])>#stage>.shead{justify-content:flex-start}
+ html[data-vt=arpejo] #v-ritmos.efcmp:not([hidden]) #stage #bar{justify-content:start!important}
+ html[data-vt=arpejo] #v-ritmos.efcmp:not([hidden]) .vapr>.vcol>.vah{display:none!important}
+ html[data-vt=arpejo] #v-ritmos.efcmp:not([hidden]) .vapr>.acol>.vah,html[data-vt=arpejo] #v-ritmos.efcmp:not([hidden]) .vapr>.acol>h3{font:600 11px/1.4 Inter,system-ui,sans-serif!important;letter-spacing:.14em;text-transform:uppercase;color:#8f8d87!important;text-align:left!important;margin:0 0 8px 2px!important}
 }
+/* Rafael 26/12: Ritmos volta ao layout anterior (molde novo só no Dedilhado) */
+html:not([data-vt=arpejo]) #v-ritmos>.eftt{display:none!important}
 </style>
 <script id="efsame-js">
 /* titulo de pagina no lugar do "Lista de Acordes 1" (Pestanas, CAGED, Ritmos, Dedilhado) */
 (function(){const T=(v,txt,where)=>{if(!v)return;let h=v.querySelector('.eftt');if(!h){h=document.createElement('h3');h.className='eftt';where(h)}if(h.dataset.pt!==txt){h.dataset.pt=txt;h.textContent=txt}};
- const up=()=>{const P=document.getElementById('v-pestanas');if(P){const pn=P.querySelector('.bgrid>.panel.sub');if(pn)T(P,'Pestanas',h=>pn.insertBefore(h,pn.firstChild))}
+ const up=()=>{const P=document.getElementById('v-pestanas');if(P){const pn=P.querySelector('.bgrid>.panel.sub');if(pn){T(P,'Pestanas',h=>pn.insertBefore(h,pn.firstChild));const h=pn.querySelector(':scope>.eftt');if(h){const rg=document.createRange();rg.selectNodeContents(h);const w=Math.ceil(rg.getBoundingClientRect().width);if(w)pn.style.setProperty('--ttw',w+'px')}}}
   const C=document.getElementById('v-caged');if(C){const k=C.querySelector('#cg-keys .chip.on,#cg-keys .chip[aria-pressed=true]');T(C,'CAGED'+(k?' · '+k.textContent.trim():''),h=>C.appendChild(h))}
   const R=document.getElementById('v-ritmos');if(R&&matchMedia('(min-width:1100px)').matches){const n=document.getElementById('sname');const t=n?(window.EFPT?window.EFPT(n):n.textContent).trim():'';if(t)T(R,t,h=>R.appendChild(h))}};
  up();setInterval(up,700);addEventListener('resize',up)})();
 </script>
+<style id="efcenter">/* Rafael 26/12: setas do carrossel e bordas simétricas com o menu de lado */
+.efh-stage{-webkit-mask-image:linear-gradient(90deg,transparent var(--efsd,0px),#000 calc(var(--efsd,0px) + 9%),#000 calc(91% - var(--efsd,0px)),transparent calc(100% - var(--efsd,0px)))!important;mask-image:linear-gradient(90deg,transparent var(--efsd,0px),#000 calc(var(--efsd,0px) + 9%),#000 calc(91% - var(--efsd,0px)),transparent calc(100% - var(--efsd,0px)))!important}
+.efh-nav{width:48px!important;height:48px!important;top:calc(var(--cy,30px) + var(--ch)/2 - 24px)!important;background:rgba(18,18,18,.82)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 10px 28px rgba(0,0,0,.5)!important;color:#FAF9F5!important;transition:opacity .3s,background .2s,color .2s,transform .2s!important}
+.efh-nav:hover{background:#FAF9F5!important;color:#111!important;transform:scale(1.06)}
+.efh-nav:active{transform:scale(.96)}
+.efh-nav svg{width:17px!important;height:17px!important}
+.efh-nav.p{left:calc(var(--efsd,0px) + clamp(16px,4vw,64px))!important}.efh-nav.n{right:calc(var(--efsd,0px) + clamp(16px,4vw,64px))!important}
+</style>
 <script id="efcenter-js">/* Rafael 26/12: Trilhas/Início centrados na tela inteira com o menu na esquerda ou direita, igual ao menu embaixo */
-(()=>{const fix=()=>{const vw=document.documentElement.clientWidth;document.querySelectorAll('#v-inicio>.efname,#v-trilhas>.efname').forEach(n=>{const h=n.parentElement;if(!h||h.hidden)return;const r=h.getBoundingClientRect();if(!r.width)return;n.style.setProperty('left',(-r.left)+'px','important');n.style.setProperty('right',(r.right-vw)+'px','important')})};
+(()=>{const fix=()=>{const vw=document.documentElement.clientWidth,H=document.documentElement,sd=document.querySelector('.side');let g=0;if(sd&&innerWidth>900&&H.dataset.dock!=='bottom'&&getComputedStyle(sd).display!=='none'){const q=sd.getBoundingClientRect();if(q.width&&q.height>innerHeight*.5)g=Math.round(q.left<vw/2?q.right:vw-q.left)+14}H.style.setProperty('--efsd',g+'px');document.querySelectorAll('#v-inicio>.efname,#v-trilhas>.efname').forEach(n=>{const h=n.parentElement;if(!h||h.hidden)return;const r=h.getBoundingClientRect();if(!r.width)return;n.style.setProperty('left',(-r.left)+'px','important');n.style.setProperty('right',(r.right-vw)+'px','important')})};
 addEventListener('resize',()=>setTimeout(fix,60));new MutationObserver(()=>setTimeout(fix,60)).observe(document.documentElement,{attributes:true,attributeFilter:['data-dock'],subtree:false});document.addEventListener('click',()=>setTimeout(fix,320),true);setInterval(fix,900);setTimeout(fix,300)})();</script>
 <script id="efir">
 /* Rafael 25/12: QR codes da apostila abrem o app direto na parte a estudar: https://everfinger.com.br/app/#ir=ID
