@@ -5947,6 +5947,12 @@ const seen=new WeakMap();setInterval(()=>{all().forEach(n=>{const v=!!vis(n);if(
 <script id="efrpfix-js">/* Rafael 26/12: Repertorio abria com sobra em cima (medida feita durante a animacao de entrada); refaz o encaixe quando a animacao termina */
 (()=>{const v=document.getElementById('v-repertorio');if(!v)return;let was=v.hidden;new MutationObserver(()=>{if(was&&!v.hidden&&window.EFCompact)[700,1250,1900].forEach(t=>setTimeout(()=>{if(!v.hidden)window.EFCompact()},t));was=v.hidden}).observe(v,{attributes:true,attributeFilter:['hidden']});
 addEventListener('load',()=>{if(!v.hidden&&window.EFCompact)[900,1600].forEach(t=>setTimeout(window.EFCompact,t))})})();</script>
+<style id="efring">/* Rafael 26/12: anel branco (como o do foco) com animacao na opcao escolhida do menu */
+@keyframes efringin{0%{outline-color:rgba(250,249,245,0);outline-offset:9px}60%{outline-color:rgba(250,249,245,.95);outline-offset:1px}100%{outline-color:rgba(250,249,245,.9);outline-offset:2px}}
+.side .tabs button[role=tab][aria-selected=true]{outline:2.5px solid rgba(250,249,245,.9)!important;outline-offset:2px!important;border-radius:12px;animation:efringin .55s cubic-bezier(.2,.9,.3,1.25) both}
+.side .tabs button[role=tab]:focus-visible:not([aria-selected=true]){outline:2.5px solid rgba(250,249,245,.5)!important}
+html[data-ui=light] .side .tabs button[role=tab][aria-selected=true]{outline-color:rgba(250,249,245,.9)!important}
+</style>
 <script id="efir">
 /* Rafael 25/12: QR codes da apostila abrem o app direto na parte a estudar: https://everfinger.com.br/app/#ir=ID
    IDs = ids das TRILHAS (l1, l2, c7, pest, country...) + secoes (acordes, ritmos, escalas, repertorio, trilhas...) + extras abaixo.
