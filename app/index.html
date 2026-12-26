@@ -5754,6 +5754,18 @@ html.efdkp-on[data-dock=bottom] main.content #v-ritmos .rprow{display:none!impor
 /* v5.42 (Rafael 21/12): botao Aulas bonus na barra de cima */
 .topbar .tbR .efbon{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
 .topbar .tbR .efbon svg{width:17px;height:17px;flex:none;opacity:.9}
+.topbar .tbR .efbon{position:relative}
+.efbon .efbdot{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#ef5b77;color:#fff;font:700 11px/18px Inter,system-ui,sans-serif;font-style:normal;text-align:center;box-shadow:0 0 0 2px #161618;animation:efbPulse 2.2s ease-in-out infinite}
+@keyframes efbPulse{0%,100%{box-shadow:0 0 0 2px #161618,0 0 0 2px rgba(239,91,119,.55)}50%{box-shadow:0 0 0 2px #161618,0 0 0 8px rgba(239,91,119,0)}}
+.efbtip{position:fixed;z-index:2147483000;display:flex;align-items:center;gap:10px;max-width:min(360px,calc(100vw - 20px));padding:10px 10px 10px 14px;border-radius:16px;background:rgba(22,22,24,.96);border:1px solid rgba(255,255,255,.12);color:#FAF9F5;box-shadow:0 14px 40px rgba(0,0,0,.45);cursor:pointer;opacity:0;transform:translateY(-6px);transition:opacity .35s,transform .35s;font:500 13px/1.3 Inter,system-ui,sans-serif}
+.efbtip.on{opacity:1;transform:none}
+.efbtip::before{content:"";position:absolute;top:-6px;left:var(--ax,50%);width:12px;height:12px;margin-left:-6px;background:inherit;border-left:1px solid rgba(255,255,255,.12);border-top:1px solid rgba(255,255,255,.12);transform:rotate(45deg)}
+.efbtip.efbtip-low{width:min(360px,calc(100vw - 32px));transform:translate(-50%,6px)}.efbtip.efbtip-low.on{transform:translate(-50%,0)}.efbtip.efbtip-low::before{display:none}
+.efbtip>svg{width:22px;height:22px;flex:none;color:#ef5b77}
+.efbtip span{display:grid;gap:2px;min-width:0;flex:1}.efbtip b{font-weight:700}.efbtip small{font-size:12px;opacity:.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.efbtip em{font-style:normal;font-weight:600;padding:6px 12px;border-radius:10px;background:#FAF9F5;color:#161616;white-space:nowrap}
+.efbtip .efbx{appearance:none;border:0;background:transparent;color:inherit;opacity:.55;font-size:18px;line-height:1;padding:2px 4px;cursor:pointer}
+.efbnew{display:inline-block;margin-right:4px;padding:1px 7px;border-radius:7px;background:#ef5b77;color:#fff;font:700 10.5px/16px Inter,system-ui,sans-serif;letter-spacing:.02em;vertical-align:1px}
 /* v5.43 (Rafael 21/12): toda lista do Seu espaco igual a das Aulas bonus: do lado direito, numerada, cresce para cima e os itens sobem ao entrar (tambem ao trocar o nivel dos alunos) */
 .efsx-lvs .efsx-list{max-height:min(60vh,600px)!important;overflow-y:auto}
 .efsx-li.lvn>i{color:var(--c)!important}
@@ -6462,17 +6474,47 @@ const bonusData=()=>{const b=window.EF_BONUS||BONUS_DEF;return {canal:b.canal||B
 TT.bonus='Aulas bônus';
 I.yt='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="2.8" y="5.5" width="18.4" height="13" rx="3.6"/><path d="M10.2 9.4v5.2l4.5-2.6z" fill="currentColor" stroke="none"/></svg>';
 function openYT(u){const w=window.open(u,'_blank','noopener');if(!w){const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}}
-function vBonus(B){const D=bonusData(),n=D.aulas.length,rows=n?D.aulas:D.videos,m=rows.length;
+function vBonus(B){const D=bonusData(),n=D.aulas.length,rows=n?D.aulas:D.videos,m=rows.length;const NW=window.EFBonusNew?window.EFBonusNew():[];
  B.innerHTML=fold({k:n?n+(n===1?' aula':' aulas')+' no YouTube':'Em breve no meu canal',t:'Aulas bônus',
   p:n?'Aulas extras no meu canal do YouTube para ir além do curso.':'As aulas bônus chegam em breve. Enquanto isso, veja o professor tocando no canal.',
   acts:go('Abrir o canal','data-yt="'+esc(D.canal)+'"',1),
-  side:list(n?'Aulas no canal':'No canal',rows.map(a=>({t:esc(a.t||''),s:esc(a.s||''),r:esc(a.d||''),btn:'data-yt="'+esc(a.url||D.canal)+'"'})))});
- B.querySelectorAll('[data-yt]').forEach(b=>b.onclick=e=>{e.preventDefault();openYT(b.dataset.yt)})}
+  side:list(n?'Aulas no canal':'No canal',rows.map(a=>({t:esc(a.t||''),s:(NW.indexOf(a.url)>=0?'<b class="efbnew">'+(document.documentElement.lang==='en'?'New':'Nova')+'</b> ':'')+esc(a.s||''),r:esc(a.d||''),btn:'data-yt="'+esc(a.url||D.canal)+'"'})))});
+ B.querySelectorAll('[data-yt]').forEach(b=>b.onclick=e=>{e.preventDefault();openYT(b.dataset.yt)});if(window.EFBonusSeen)window.EFBonusSeen()}
 /* botao "Aulas bonus" na pilula da direita da barra de cima (aparece quando a barra se divide em duas) */
 (function mountBonus(){const R=document.querySelector('.topbar .tbR');if(!R){setTimeout(mountBonus,400);return}
  if(R.querySelector('.efbon'))return;const b=document.createElement('button');b.type='button';b.className='tbqtg efbon';b.innerHTML=I.yt+'<span>Aulas bônus</span>';
  b.addEventListener('click',e=>{e.stopPropagation();openHub('bonus')});R.insertBefore(b,R.firstChild);
  setTimeout(()=>dispatchEvent(new Event('resize')),60)})();
+/* Rafael 26/12: aviso de aula bonus nova. Cada video da lista (aulas, ou videos enquanto nao houver aulas) e lembrado por url em localStorage ef_bonus_seen.
+   Na primeira visita tudo conta como visto. Video novo na lista -> bolinha com o numero no botao "Aulas bonus" + balao "Aula nova: titulo" (uma vez por sessao),
+   etiqueta "Nova" na lista; ao abrir Aulas bonus tudo vira visto. Em telas sem o botao (celular/iPad em pe) o balao aparece acima da barra de baixo. */
+(function(){const K='ef_bonus_seen',en=()=>document.documentElement.lang==='en';
+ const rows=()=>{const D=bonusData();return (D.aulas.length?D.aulas:D.videos).filter(a=>a&&a.url)};
+ const get=()=>{try{const v=localStorage.getItem(K);return v?JSON.parse(v):null}catch(e){return []}};
+ const put=a=>{try{localStorage.setItem(K,JSON.stringify(a))}catch(e){}};
+ if(get()===null)put(rows().map(a=>a.url));
+ const fresh=()=>{const S=get()||[];return rows().filter(a=>S.indexOf(a.url)<0)};
+ window.EFBonusNew=()=>fresh().map(a=>a.url);
+ let tip=null;
+ const paint=()=>{const b=document.querySelector('.topbar .tbR .efbon'),N=fresh();
+  if(b){let d=b.querySelector('.efbdot');if(N.length){if(!d){d=document.createElement('i');d.className='efbdot';b.appendChild(d)}d.textContent=N.length>9?'9+':N.length;b.classList.add('efbon-new')}else{if(d)d.remove();b.classList.remove('efbon-new')}}
+  if(!N.length&&tip){tip.remove();tip=null}};
+ window.EFBonusSeen=()=>{put(Array.from(new Set((get()||[]).concat(rows().map(a=>a.url)))));try{sessionStorage.setItem('ef_bonus_tip','1')}catch(e){}paint()};
+ const vis=el=>{if(!el)return false;const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(el).visibility!=='hidden'&&r.bottom>0&&r.top<innerHeight};
+ const place=()=>{if(!tip)return;const b=document.querySelector('.topbar .tbR .efbon');
+  if(vis(b)){const r=b.getBoundingClientRect();tip.classList.remove('efbtip-low');tip.style.top=(r.bottom+10)+'px';tip.style.left=Math.max(10,Math.min(innerWidth-tip.offsetWidth-10,r.left+r.width/2-tip.offsetWidth/2))+'px';tip.style.bottom='';tip.style.setProperty('--ax',(r.left+r.width/2-parseFloat(tip.style.left))+'px')}
+  else{tip.classList.add('efbtip-low');tip.style.top='';tip.style.left='50%';tip.style.bottom='calc(104px + env(safe-area-inset-bottom,0px))'}};
+ const show=()=>{const N=fresh();if(!N.length||tip)return;try{if(sessionStorage.getItem('ef_bonus_tip'))return}catch(e){}
+  const lg=document.querySelector('#rvlogin');if(lg&&lg.getBoundingClientRect().width>0&&getComputedStyle(lg).display!=='none'){setTimeout(show,1500);return}
+  tip=document.createElement('div');tip.className='efbtip';tip.setAttribute('role','status');tip.setAttribute('data-noi18n','1');
+  const t=N.length===1?(en()?'New bonus lesson':'Aula bônus nova'):(en()?N.length+' new bonus lessons':N.length+' aulas bônus novas');
+  tip.innerHTML=I.yt+'<span><b>'+t+'</b>'+(N.length===1?'<small>'+esc(N[N.length-1].t||'')+'</small>':'')+'</span><em>'+(en()?'Watch':'Ver')+'</em><button type="button" class="efbx" aria-label="'+(en()?'Close':'Fechar')+'">×</button>';
+  document.body.appendChild(tip);
+  tip.addEventListener('click',e=>{e.stopPropagation();const x=e.target.closest('.efbx');try{sessionStorage.setItem('ef_bonus_tip','1')}catch(_){}
+   if(tip){tip.remove();tip=null}if(!x)openHub('bonus')});
+  place();requestAnimationFrame(()=>tip&&tip.classList.add('on'));
+  setTimeout(()=>{if(tip){tip.classList.remove('on');try{sessionStorage.setItem('ef_bonus_tip','1')}catch(_){}setTimeout(()=>{if(tip){tip.remove();tip=null}},400)}},14000)};
+ addEventListener('resize',place);setInterval(()=>{paint();place()},1500);setTimeout(()=>{paint();show()},2500);addEventListener('rvauth',()=>setTimeout(show,1500))})();
 
 /* ---------- aviso "Vendo como Aluno" (Rafael 22/12): sempre visivel para quem tem a chave Ver como e esta em Aluno ---------- */
 (function(){let el=null;
