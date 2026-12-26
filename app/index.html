@@ -4949,7 +4949,7 @@ function compact(V,fromResize){if(!V||SKIP.includes(V.id))return;const hd=V.quer
  const T=window.EFTOP?EFTOP():20,REP=V.id==='v-repertorio'||(V.id==='v-ritmos'&&document.documentElement.dataset.vt!=='arpejo');
  const bar=V.querySelector(':scope>.efbar'),rows=[...V.querySelectorAll('.mmrow')];let row;
  if(REP){row=rows.find(r=>r.offsetHeight)}else{const L=V.querySelector('.mmrow.mmlast');row=ok(L)?L:rows.filter(ok).pop()}
- if(REP){V.style.marginTop='';hd.style.cssText='';const h=hd.offsetHeight;hd.style.cssText='height:0;margin:0;padding:0;visibility:hidden;transform:translateY('+(-h-40)+'px)';const nx=hd.nextElementSibling;if(nx&&row){const cm=()=>parseFloat(nx.style.marginTop)||0;const rc=row.querySelector('.chip')||row;if(V.id==='v-repertorio'){nx.style.removeProperty('margin-top');const ps=nx.style.getPropertyValue('position'),pp=nx.style.getPropertyPriority('position');nx.style.setProperty('position','static','important');const d=rc.getBoundingClientRect().top+scrollY-T;if(ps)nx.style.setProperty('position',ps,pp);else nx.style.removeProperty('position');if(d>1)nx.style.setProperty('margin-top',Math.min(0,-d)+'px','important')}else{for(let k=0;k<4;k++){const d=rc.getBoundingClientRect().top+scrollY-T;if(Math.abs(d)<1)break;nx.style.setProperty('margin-top',Math.min(0,cm()-d)+'px','important')}}}V.classList.add('efcmp');const tb=document.querySelector('.topbar');if(tb)tb.classList.add('tbhide');if(!fromResize&&!busy){busy=true;dispatchEvent(new Event('resize'));busy=false}return}
+ if(REP){V.style.marginTop='';hd.style.cssText='';const h=hd.offsetHeight;hd.style.cssText='height:0;margin:0;padding:0;visibility:hidden;transform:translateY('+(-h-40)+'px)';const nx=hd.nextElementSibling;if(nx&&row){const cm=()=>parseFloat(nx.style.marginTop)||0;const rc=row.querySelector('.chip')||row;if(V.id==='v-repertorio'){nx.style.removeProperty('margin-top');const ps=nx.style.getPropertyValue('position'),pp=nx.style.getPropertyPriority('position');nx.style.setProperty('position','static','important');const d=(window.EFDocTop?EFDocTop(rc):rc.getBoundingClientRect().top+scrollY)-T-4;if(ps)nx.style.setProperty('position',ps,pp);else nx.style.removeProperty('position');if(d>1)nx.style.setProperty('margin-top',Math.min(0,-d)+'px','important')}else{for(let k=0;k<4;k++){const d=rc.getBoundingClientRect().top+scrollY-T;if(Math.abs(d)<1)break;nx.style.setProperty('margin-top',Math.min(0,cm()-d)+'px','important')}}}V.classList.add('efcmp');const tb=document.querySelector('.topbar');if(tb)tb.classList.add('tbhide');if(!fromResize&&!busy){busy=true;dispatchEvent(new Event('resize'));busy=false}return}
  if(V.id==='v-ritmos'){if(hd.style.height)hd.style.cssText='';const nx=hd.nextElementSibling;if(nx)nx.style.marginTop=''}
  V.style.marginTop='';const el=hd,cur=()=>parseFloat(el.style.marginTop)||0;
  for(let k=0;k<4;k++){const want=bar?bar.getBoundingClientRect().bottom+(row?22:4):30;
@@ -5945,7 +5945,7 @@ const seen=new WeakMap();setInterval(()=>{all().forEach(n=>{const v=!!vis(n);if(
 #v-inicio>.efname{font-size:min(15rem,16.5vw)!important}
 </style>
 <script id="efrpfix-js">/* Rafael 26/12: Repertorio abria com sobra em cima (medida feita durante a animacao de entrada); refaz o encaixe quando a animacao termina */
-(()=>{const v=document.getElementById('v-repertorio');if(!v)return;let was=v.hidden;new MutationObserver(()=>{if(was&&!v.hidden&&window.EFCompact)[700,1250,1900].forEach(t=>setTimeout(()=>{if(!v.hidden)window.EFCompact()},t));was=v.hidden}).observe(v,{attributes:true,attributeFilter:['hidden']});
+(()=>{const v=document.getElementById('v-repertorio');if(!v)return;let was=v.hidden;new MutationObserver(()=>{if(was&&!v.hidden&&window.EFCompact)[].forEach(t=>setTimeout(()=>{if(!v.hidden)window.EFCompact()},t));was=v.hidden}).observe(v,{attributes:true,attributeFilter:['hidden']});
 addEventListener('load',()=>{if(!v.hidden&&window.EFCompact)[900,1600].forEach(t=>setTimeout(window.EFCompact,t))})})();</script>
 <style id="efring">/* Rafael 26/12: anel branco (como o do foco) com animacao na opcao escolhida do menu */
 @keyframes efringin{0%{outline-color:rgba(250,249,245,0);outline-offset:9px}60%{outline-color:rgba(250,249,245,.95);outline-offset:1px}100%{outline-color:rgba(250,249,245,.9);outline-offset:2px}}
@@ -5954,6 +5954,12 @@ addEventListener('load',()=>{if(!v.hidden&&window.EFCompact)[900,1600].forEach(t
 html[data-ui=light] .side .tabs button[role=tab][aria-selected=true]{outline-color:rgba(250,249,245,.9)!important}
 </style>
 <style id="efwahelp">.efcard-acts a.efgo2,.efcard-acts a.efsec2{display:flex;align-items:center;gap:8px;text-decoration:none}.efwa-help{margin:0;font-size:13px;color:#a9a7a1}.efwa-help a{color:#7fe3a5}</style>
+<script id="efrptop-js">/* Rafael 26/12 ("de novo o erro"): Repertório mede a posição sem animações/transformações e se corrige sozinho */
+window.EFDocTop=el=>{let y=0,e=el;while(e){y+=e.offsetTop;e=e.offsetParent}return y};
+(()=>{const v=document.getElementById('v-repertorio');if(!v)return;
+const fix=()=>{if(v.hidden||!v.classList.contains('efcmp'))return;const f=v.querySelector(':scope>.rp-filt'),rc=v.querySelector('#rp-rit .chip');if(!f||!rc||!rc.offsetHeight)return;
+ const T=(window.EFTOP?EFTOP():20)+4,d=EFDocTop(rc)-T;if(Math.abs(d)<2)return;const cur=parseFloat(f.style.marginTop)||0;f.style.setProperty('margin-top',Math.min(0,cur-d)+'px','important')};
+setInterval(fix,600);addEventListener('resize',()=>setTimeout(fix,60));v.addEventListener('animationend',fix)})();</script>
 <script id="efir">
 /* Rafael 25/12: QR codes da apostila abrem o app direto na parte a estudar: https://everfinger.com.br/app/#ir=ID
    IDs = ids das TRILHAS (l1, l2, c7, pest, country...) + secoes (acordes, ritmos, escalas, repertorio, trilhas...) + extras abaixo.
