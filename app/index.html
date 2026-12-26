@@ -5897,21 +5897,9 @@ html[data-dock=left] #efrole,html[data-dock=right] #efrole{bottom:22px}
 @media (max-width:900px){#v-caged #cg-shapes{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media (min-width:1100px){
  /* Ritmos e Dedilhado: padrao a esquerda (lugar dos cartoes), video + Apreciacao a direita */
- html[data-vt=arpejo] #v-ritmos.efcmp:not([hidden]){display:grid!important;grid-template-columns:minmax(0,1fr) 469px;column-gap:18px;row-gap:10px;align-content:start;align-items:start}
- html[data-vt=arpejo] #v-ritmos.efcmp:not([hidden])>*{grid-column:1/-1}
- html[data-vt=arpejo] #v-ritmos.efcmp:not([hidden])>.eftt{grid-row:3;margin-top:8px}
- html[data-vt=arpejo] #v-ritmos.efcmp:not([hidden])>#stage{grid-column:1;grid-row:4;margin-top:0!important;padding-top:0!important;align-self:start}
- html[data-vt=arpejo] #v-ritmos.efcmp:not([hidden])>.cols>.panel.sub:not(.rsugg){grid-column:2;grid-row:4 / span 3;padding:0!important;margin:0!important}
- html[data-vt=arpejo] #v-ritmos.efcmp:not([hidden])>.cols{display:contents}
- html[data-vt=arpejo] #v-ritmos.efcmp:not([hidden]) .vapr{grid-template-columns:minmax(0,1fr)!important;gap:18px!important;width:auto!important;max-width:none!important;margin:0!important}
- html[data-vt=arpejo] #v-ritmos.efcmp:not([hidden]) .vapr>.vcol,html[data-vt=arpejo] #v-ritmos.efcmp:not([hidden]) .vapr>.acol{width:auto!important;max-width:none!important}
- html[data-vt=arpejo] #v-ritmos.efcmp:not([hidden])>#stage>.shead{justify-content:flex-start}
- html[data-vt=arpejo] #v-ritmos.efcmp:not([hidden]) #stage #bar{justify-content:start!important}
- html[data-vt=arpejo] #v-ritmos.efcmp:not([hidden]) .vapr>.vcol>.vah{display:none!important}
- html[data-vt=arpejo] #v-ritmos.efcmp:not([hidden]) .vapr>.acol>.vah,html[data-vt=arpejo] #v-ritmos.efcmp:not([hidden]) .vapr>.acol>h3{font:600 11px/1.4 Inter,system-ui,sans-serif!important;letter-spacing:.14em;text-transform:uppercase;color:#8f8d87!important;text-align:left!important;margin:0 0 8px 2px!important}
 }
 /* Rafael 26/12: Ritmos volta ao layout anterior (molde novo só no Dedilhado) */
-html:not([data-vt=arpejo]) #v-ritmos>.eftt{display:none!important}
+#v-ritmos>.eftt{display:none!important}
 </style>
 <script id="efsame-js">
 /* titulo de pagina no lugar do "Lista de Acordes 1" (Pestanas, CAGED, Ritmos, Dedilhado) */
@@ -5932,6 +5920,15 @@ html:not([data-vt=arpejo]) #v-ritmos>.eftt{display:none!important}
 <script id="efcenter-js">/* Rafael 26/12: Trilhas/Início centrados na tela inteira com o menu na esquerda ou direita, igual ao menu embaixo */
 (()=>{const fix=()=>{const vw=document.documentElement.clientWidth,H=document.documentElement,sd=document.querySelector('.side');let g=0;if(sd&&innerWidth>900&&H.dataset.dock!=='bottom'&&getComputedStyle(sd).display!=='none'){const q=sd.getBoundingClientRect();if(q.width&&q.height>innerHeight*.5)g=Math.round(q.left<vw/2?q.right:vw-q.left)+14}H.style.setProperty('--efsd',g+'px');document.querySelectorAll('#v-inicio>.efname,#v-trilhas>.efname').forEach(n=>{const h=n.parentElement;if(!h||h.hidden)return;const r=h.getBoundingClientRect();if(!r.width)return;n.style.setProperty('left',(-r.left)+'px','important');n.style.setProperty('right',(r.right-vw)+'px','important')})};
 addEventListener('resize',()=>setTimeout(fix,60));new MutationObserver(()=>setTimeout(fix,60)).observe(document.documentElement,{attributes:true,attributeFilter:['data-dock'],subtree:false});document.addEventListener('click',()=>setTimeout(fix,320),true);setInterval(fix,900);setTimeout(fix,300)})();</script>
+<style id="efcgneck">/* Rafael 26/12: formas móveis do CAGED no espaço ao lado da 5ª forma, embaixo do vídeo */
+@media (min-width:1100px){#v-caged .acgrid.efcgn{grid-template-columns:repeat(4,minmax(0,1fr)) 469px!important;column-gap:14px!important;row-gap:14px!important;align-items:start}
+#v-caged .acgrid.efcgn>.acmain,#v-caged .acgrid.efcgn>.acmain>#cg-shapes{display:contents!important}
+#v-caged .acgrid.efcgn>.acvid{grid-column:5;grid-row:1;margin-left:4px}
+#v-caged .acgrid.efcgn>.cg-neck{grid-column:2/-1;grid-row:2;margin:0!important;align-self:stretch;min-width:0}}
+</style>
+<script id="efcgneck-js">(()=>{const fit=()=>{const v=document.getElementById('v-caged');if(!v)return;const g=v.querySelector(':scope>.acgrid'),n=v.querySelector('.cg-neck'),c=v.querySelector(':scope>.controls.cg-ctl');if(!g||!n)return;const wide=matchMedia('(min-width:1100px)').matches;
+if(wide&&n.parentElement!==g){g.appendChild(n);g.classList.add('efcgn');dispatchEvent(new Event('resize'))}else if(!wide&&n.parentElement===g){g.classList.remove('efcgn');(c&&c.parentElement===v)?c.after(n):v.appendChild(n)}};
+fit();setInterval(fit,800);addEventListener('resize',()=>setTimeout(fit,50))})();</script>
 <script id="efir">
 /* Rafael 25/12: QR codes da apostila abrem o app direto na parte a estudar: https://everfinger.com.br/app/#ir=ID
    IDs = ids das TRILHAS (l1, l2, c7, pest, country...) + secoes (acordes, ritmos, escalas, repertorio, trilhas...) + extras abaixo.
