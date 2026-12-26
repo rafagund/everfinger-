@@ -5953,6 +5953,7 @@ addEventListener('load',()=>{if(!v.hidden&&window.EFCompact)[900,1600].forEach(t
 .side .tabs button[role=tab]:focus-visible:not([aria-selected=true]){outline:2.5px solid rgba(250,249,245,.5)!important}
 html[data-ui=light] .side .tabs button[role=tab][aria-selected=true]{outline-color:rgba(250,249,245,.9)!important}
 </style>
+<style id="efwahelp">.efcard-acts a.efgo2,.efcard-acts a.efsec2{display:flex;align-items:center;gap:8px;text-decoration:none}.efwa-help{margin:0;font-size:13px;color:#a9a7a1}.efwa-help a{color:#7fe3a5}</style>
 <script id="efir">
 /* Rafael 25/12: QR codes da apostila abrem o app direto na parte a estudar: https://everfinger.com.br/app/#ir=ID
    IDs = ids das TRILHAS (l1, l2, c7, pest, country...) + secoes (acordes, ritmos, escalas, repertorio, trilhas...) + extras abaixo.
@@ -6242,7 +6243,7 @@ new MutationObserver(()=>{if(!document.documentElement.classList.contains('efaul
 
 /* ---------- cartão da aula (imagem estilo story para o WhatsApp) - Rafael 19/12 ---------- */
 const MES=['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
-function cardIcon(){const s=document.querySelector('.appicon svg,.brand svg');if(!s)return Promise.resolve(null);const c=s.cloneNode(true);c.setAttribute('xmlns','http://www.w3.org/2000/svg');
+function cardIcon(){const s=document.querySelector('svg.appicon')||document.querySelector('.appicon svg,.brand svg');if(!s)return Promise.resolve(null);const c=s.cloneNode(true);c.setAttribute('xmlns','http://www.w3.org/2000/svg');
  const defs=document.querySelector('#efdefs');if(defs&&!c.querySelector('defs'))c.insertAdjacentHTML('afterbegin','<defs>'+[...defs.querySelectorAll('linearGradient,radialGradient')].map(g=>g.outerHTML).join('')+'</defs>');
  const src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(c.outerHTML);return new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src})}
 function wrapT(x,t,w){const out=[];String(t).split('\n').forEach(par=>{let line='';par.split(/\s+/).filter(Boolean).forEach(wd=>{const tr=line?line+' '+wd:wd;if(x.measureText(tr).width>w&&line){out.push(line);line=wd}else line=tr});out.push(line)});return out.filter(l=>l!=='')}
@@ -6256,7 +6257,7 @@ async function makeCard(o){
  x.fillStyle='rgba(255,255,255,.045)';for(let yy=30;yy<H;yy+=36)for(let xx=30;xx<W;xx+=36){x.beginPath();x.arc(xx,yy,1.6,0,7);x.fill()}
  const P=84;
  /* cabeçalho */
- const ic=await cardIcon();if(ic){x.save();x.beginPath();x.arc(P+44,128,44,0,7);x.fillStyle='rgba(255,255,255,.06)';x.fill();x.restore();x.drawImage(ic,P+12,96,64,64)}
+ const ic=await cardIcon();if(ic){x.save();x.beginPath();x.roundRect(P-4,80,96,96,22);x.clip();x.drawImage(ic,P-4,80,96,96);x.restore();x.save();x.beginPath();x.roundRect(P-4,80,96,96,22);x.strokeStyle='rgba(255,255,255,.12)';x.lineWidth=2;x.stroke();x.restore()}
  x.font='400 46px Righteous, Inter, sans-serif';x.fillStyle='#ffffff';x.textBaseline='middle';x.fillText('Everfinger',P+112,116);
  x.font='600 24px Inter, sans-serif';x.fillStyle='#8f8d87';x.letterSpacing='5px';x.fillText('AULA DE VIOLÃO',P+114,158);x.letterSpacing='0px';
  /* data + título */
@@ -6280,12 +6281,13 @@ async function makeCard(o){
 async function shareLesson(o){
  const c=await makeCard(o);const blob=await new Promise(r=>c.toBlob(r,'image/png'));const nome='everfinger-'+(o.file||'aula')+'.png';const file=new File([blob],nome,{type:'image/png'});
  let ov=$('#efcard');if(ov)ov.remove();ov=document.createElement('div');ov.id='efcard';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Cartão da aula');
+ const ph=o.phone?String(o.phone).replace(/\D/g,''):'',tx=encodeURIComponent(o.text);const WAU='https://api.whatsapp.com/send?'+(ph?'phone='+ph+'&':'')+'text='+tx,WAW='https://web.whatsapp.com/send?'+(ph?'phone='+ph+'&':'')+'text='+tx;
  const url=URL.createObjectURL(blob);const mob=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent)&&!matchMedia('(hover:hover)').matches);const canFile=mob&&!!(navigator.canShare&&navigator.canShare({files:[file]}));
  ov.innerHTML='<div class="efcard-in"><img alt="Cartão da aula" src="'+url+'"><div class="efcard-side"><small>Mensagem para '+esc(o.aluno)+'</small><h3>Cartão da aula</h3><p>'+(canFile?'Envie a imagem e o texto juntos pelo WhatsApp.':'O WhatsApp abre sozinho com o texto pronto e a imagem copiada: escolha o aluno e cole a imagem na conversa (Cmd/Ctrl + V).')+'</p><div class="efcard-acts">'+
-  (canFile?'<button type="button" class="efgo2" data-c="share">'+I.wa+'Enviar imagem + texto</button>':'<button type="button" class="efgo2" data-c="copy">'+I.wa+'Enviar imagem + texto</button>')+
-  '<button type="button" class="efsec2" data-c="txt">Enviar só o texto</button><button type="button" class="efsec2" data-c="dl">Baixar imagem</button></div><button type="button" class="efcard-x" data-c="x">Fechar</button></div></div>';
+  (canFile?'<button type="button" class="efgo2" data-c="share">'+I.wa+'Enviar imagem + texto</button>':'<a class="efgo2" data-c="copy" target="_blank" rel="noopener" href="'+WAU+'">'+I.wa+'Enviar imagem + texto</a>')+
+  '<a class="efsec2" data-c="txt" target="_blank" rel="noopener" href="'+WAU+'">Enviar só o texto</a><button type="button" class="efsec2" data-c="dl">Baixar imagem</button></div><button type="button" class="efcard-x" data-c="x">Fechar</button><p class="efwa-help" hidden>Não abriu? <a target="_blank" rel="noopener" href="'+WAU+'">Abrir o WhatsApp</a> ou <a target="_blank" rel="noopener" href="'+WAW+'">WhatsApp Web</a>.</p></div></div>';
  document.body.appendChild(ov);requestAnimationFrame(()=>ov.classList.add('on'));
- const ph=o.phone?String(o.phone).replace(/\D/g,''):'',tx=encodeURIComponent(o.text);
+ const help=()=>{const h=ov.querySelector('.efwa-help');if(h)h.hidden=false};
  const wa=()=>{if(mob){window.open('https://wa.me/'+ph+'?text='+tx,'_blank','noopener');return}
   let gone=false;const g=()=>{gone=true};window.addEventListener('blur',g,{once:true});document.addEventListener('visibilitychange',g,{once:true});
   const a3=document.createElement('a');a3.href='whatsapp://send?'+(ph?'phone='+ph+'&':'')+'text='+tx;document.body.appendChild(a3);a3.click();a3.remove();
@@ -6296,8 +6298,8 @@ async function shareLesson(o){
  ov.onclick=async e=>{const b=e.target.closest('[data-c]');if(!b){if(e.target===ov)close();return}const k=b.dataset.c;
   if(k==='x')close();
   else if(k==='share'){try{await navigator.share({files:[file],text:o.text,title:o.title})}catch(er){}}
-  else if(k==='copy'){let p=null;try{p=navigator.clipboard.write([new ClipboardItem({'image/png':blob})])}catch(er){}wa();let ok=false;try{if(p){await p;ok=true}}catch(er){}toast(ok?'WhatsApp aberto e imagem copiada: escolha o aluno e cole (Cmd/Ctrl + V)':'WhatsApp aberto com o texto. Para a imagem, use Baixar imagem',I.wa)}
-  else if(k==='txt'){wa();toast('Abrindo o WhatsApp',I.wa)}
+  else if(k==='copy'){let p=null;try{p=navigator.clipboard.write([new ClipboardItem({'image/png':blob})])}catch(er){}help();let ok=false;try{if(p){await p;ok=true}}catch(er){}toast(ok?'Imagem copiada: no WhatsApp, escolha o aluno e cole (Cmd/Ctrl + V)':'Abrindo o WhatsApp com o texto. Para a imagem, use Baixar imagem',I.wa)}
+  else if(k==='txt'){try{navigator.clipboard.writeText(o.text)}catch(er){}help();toast('Abrindo o WhatsApp',I.wa)}
   else if(k==='dl'){const a2=document.createElement('a');a2.href=url;a2.download=nome;document.body.appendChild(a2);a2.click();a2.remove()}};
  ov.addEventListener('keydown',e=>{if(e.key==='Escape')close()});setTimeout(()=>{const f=ov.querySelector('.efgo2');f&&f.focus()},60)}
 
