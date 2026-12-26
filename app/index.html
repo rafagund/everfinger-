@@ -3028,6 +3028,8 @@ apply();setTimeout(apply,0);})();
 /* idioma do app: Português / English (seletor no canto superior esquerdo, escolha salva no aparelho) */
 (function(){
 const D={
+/* Rafael 26/12: Seu espaço (Desafios, Jornada, Professor, Aulas bônus) em inglês */
+"Ver como":"View as","Aluno":"Student","Pequenas ações levam você a aprender com consistência.":"Small actions help you learn with consistency.","Editar desafios":"Edit challenges","Em andamento":"In progress","Todos os desafios":"All challenges","Desafios":"Challenges","Minha jornada":"My journey","Minha Jornada":"My Journey","Dias de prática":"Practice days","Tempo de prática":"Practice time","Troca de acordes":"Chord change","Ritmo no andamento":"Rhythm at tempo","Vários ritmos":"Several rhythms","Lista de acordes":"Chord list","Dias seguidos":"Days in a row","Tarefa livre":"Free task","Meia hora de violão":"Half an hour of guitar","Três ritmos":"Three rhythms","Sete dias seguidos":"Seven days in a row","Primeira semana":"First week","As notificações estão bloqueadas no navegador. Libere nas configurações do site.":"Notifications are blocked in the browser. Allow them in the site settings.","Horário":"Time","Monte os desafios de acordo com a aula. Crie, edite ou apague; as mudanças valem na hora.":"Set up challenges for the lesson. Create, edit or delete; changes apply right away.","Novo desafio":"New challenge","Concluir edição":"Finish editing","Tipos de desafio":"Challenge types","modo de edição":"edit mode","Tipo":"Type","Título":"Title","Dias":"Days","Descrição (opcional)":"Description (optional)","Para":"For","Salvar":"Save","Apagar":"Delete","Editar":"Edit","Confirmar":"Confirm","Cancelar":"Cancel","Os desafios ficam salvos neste aparelho.":"Challenges are saved on this device.","Em branco, o app escreve sozinho":"Leave blank and the app writes it","Todos os alunos":"All students","+ Cadastrar novo aluno":"+ Add new student","Nome do aluno":"Student name","Acorde 1":"Chord 1","Acorde 2":"Chord 2","Trocas":"Changes","Segundos":"Seconds","Ritmo":"Rhythm","BPM mínimo":"Minimum BPM","Minutos":"Minutes","Marcar como feito":"Mark as done","Conquistado":"Achieved","Criar o próximo":"Create the next one","Combinado na aula. Marque quando concluir.":"Agreed in class. Mark it when you finish.","Próximos passos":"Next steps","Meta de hoje":"Today’s goal","Seu progresso":"Your progress","na semana":"this week","dias com prática":"days with practice","Abra um acorde e pratique em \"No braço\" ou \"Praticar\". Os acordes aparecem aqui.":"Open a chord and practice in \"On the neck\" or \"Practice\". The chords show up here.","Seu progresso fica salvo neste aparelho.":"Your progress is saved on this device.","Assinatura do Professor":"Teacher subscription","Cadastre seus alunos para marcar tarefas, anotar as aulas e enviar o resumo pelo WhatsApp.":"Add your students to assign tasks, take lesson notes and send the summary on WhatsApp.","Resumo da aula":"Lesson summary","Novo aluno":"New student","Seu nome nas mensagens":"Your name in messages","Nenhum aluno neste nível":"No students at this level","Use \"Novo aluno\"":"Use \"New student\"","Em breve no meu canal":"Coming soon on my channel","As aulas bônus chegam em breve. Enquanto isso, veja o professor tocando no canal.":"Bonus lessons are coming soon. Meanwhile, watch the teacher playing on the channel.","Abrir o canal":"Open the channel","No canal":"On the channel","Violão solo":"Solo guitar","Aulas no canal":"Lessons on the channel","Aulas extras no meu canal do YouTube para ir além do curso.":"Extra lessons on my YouTube channel to go beyond the course.","Mostrar todas as formas":"Show all shapes","transcrição do solo":"solo transcription","Apreciação":"Listening","Vídeo do Professor":"Teacher's video","Listas":"Lists","Formas":"Shapes","Tipos":"Types","Opções":"Options","Dedilhados":"Fingerpicking patterns",
 /* Rafael 26/12: quadros das Trilhas/Início em inglês */
 "Primeiros acordes, ritmos básicos e as ferramentas para estudar sozinho.":"First chords, basic rhythms and the tools to study on your own.","Pestanas, novos acordes, mais ritmos, dedilhado e as primeiras escalas.":"Barre chords, new chords, more rhythms, fingerpicking and the first scales.","O braço todo: CAGED, campo harmônico, tétrades e ritmos sofisticados.":"The whole neck: CAGED, harmonic field, seventh chords and sophisticated rhythms.","Harmonia":"Harmony",
 "Nesta trilha":"In this track","Começar":"Start","Diagrama e som de cada acorde":"Diagram and sound of each chord","Vídeo da lista":"List video","Estudo de mudanças":"Chord change study","Praticar com ritmo":"Practice with rhythm","Sugestões de músicas":"Song suggestions","Ouvir a batida":"Listen to the strum","Desenho da mão":"Hand pattern","Praticar no metrônomo":"Practice with the metronome","Praticar com bateria":"Practice with drums","Músicas no repertório":"Songs in the repertoire","Notas no braço":"Notes on the neck","Graus da escala":"Scale degrees","Praticar no tempo":"Practice in time","Formas na 6ª e na 5ª corda":"Shapes on the 6th and 5th strings","Fórmulas P I M A":"P I M A patterns","Praticar com o acorde":"Practice with the chord","Músicas do nível":"Songs of the level","Cifra e vídeo":"Chord chart and video","Tocar junto":"Play along","As cinco formas":"The five shapes","Pelo braço em qualquer tom":"Across the neck in any key","Tríades":"Triads","Tétrades":"Seventh chords","Tom maior e modos menores":"Major key and minor modes",
@@ -3090,7 +3092,20 @@ const P=[
 [/^(\d+) compassos?$/,(m,n)=>n+(n==='1'?' bar':' bars')],
 [/^(\d+) padrões$/,(m,n)=>n+' patterns'],
 [/^(\d+) trilhas?$/,(m,n)=>n+(n==='1'?' track':' tracks')],
-[/^(\d+) de (\d+)$/,(m,a,b)=>a+' of '+b],[/^Trilha (Iniciante|Intermediário|Avançado)$/,(m,l)=>D[l]+' track'],[/^Aperte (.+) em qualquer tela para achar um acorde, um ritmo, uma música ou uma ação\.$/,(m,k)=>'Press '+k+' on any screen to find a chord, a rhythm, a song or an action.'],[/^Primeira música: (.+)$/,(m,x)=>'First song: '+x],
+[/^(\d+) de (\d+)$/,(m,a,b)=>a+' of '+b],[/^de (\d+)$/,(m,b)=>'of '+b],[/^Exemplo (\d+)$/,(m,n)=>'Example '+n],
+[/^(\d+) de (\d+) conquistados$/,(m,a,b)=>a+' of '+b+' achieved'],[/^(\d+) de (\d+) concluídos$/,(m,a,b)=>a+' of '+b+' completed'],[/^(\d+) dominados$/,(m,a)=>a+' mastered'],
+[/^(\d+) min concluem um ritmo$/,(m,a)=>a+' min complete a rhythm'],[/^(\d+) min dominam um acorde$/,(m,a)=>a+' min master a chord'],[/^Faltam (\d+) min para concluir$/,(m,a)=>a+' min left to finish'],
+[/^de (\d+) min$/,(m,a)=>'of '+a+' min'],[/^meta de (\d+) min por dia$/,(m,a)=>'goal of '+a+' min a day'],
+[/^Hoje você tocou (\d+) de (\d+) min\. (\d+) dias? seguidos?, (\d+) min no total\.$/,(m,a,b,c,d)=>'Today you played '+a+' of '+b+' min. '+c+(c==='1'?' day':' days')+' in a row, '+d+' min in total.'],
+[/^Começar (.+)$/,(m,x)=>'Start '+(D[x]||x)],[/^Troca (\S+) → (\S+)$/,(m,a,b)=>a+' → '+b+' change'],[/^(.+) a (\d+) BPM$/,(m,a,b)=>(D[a]||a)+' at '+b+' BPM'],[/^(\d+) minutos de violão$/,(m,a)=>a+' minutes of guitar'],
+[/^Faça (\d+) trocas entre (\S+) e (\S+) em (\d+) (minutos?|segundos)\.$/,(m,n,a,b,t,u)=>'Do '+n+' changes between '+a+' and '+b+' in '+t+' '+({minuto:'minute',minutos:'minutes',segundos:'seconds'})[u]+'.'],
+[/^Pratique o (.+) a (\d+) BPM ou mais por (\d+) minutos?\.$/,(m,r,b,n)=>'Practice '+(D[r]||r)+' at '+b+' BPM or more for '+n+(n==='1'?' minute.':' minutes.')],
+[/^Pratique (\d+) ritmos diferentes por 3 minutos cada\.$/,(m,n)=>'Practice '+n+' different rhythms for 3 minutes each.'],
+[/^Pratique (.+) por (\d+) minutos? cada\.$/,(m,l,n)=>'Practice '+l+' for '+n+(n==='1'?' minute':' minutes')+' each.'],
+[/^Some (\d+) minutos de prática\.$/,(m,n)=>'Add up '+n+' minutes of practice.'],[/^Pratique em (\d+) dias diferentes\.$/,(m,n)=>'Practice on '+n+' different days.'],
+[/^Mantenha uma sequência de (\d+) dias\.$/,(m,n)=>'Keep a streak of '+n+' days.'],[/^Próximo andamento: (\d+) BPM$/,(m,n)=>'Next tempo: '+n+' BPM'],[/^Próximo: (\d+) trocas$/,(m,n)=>'Next: '+n+' changes'],
+[/^para (.+)$/,(m,x)=>'for '+x],[/^Conquista: (.+)$/,(m,x)=>'Achievement: '+(D[x]||x)],[/^Novo desafio: (.+)$/,(m,x)=>'New challenge: '+x],
+[/^(\d+) aulas? no YouTube$/,(m,n)=>n+(n==='1'?' lesson':' lessons')+' on YouTube'],[/^Trilha (Iniciante|Intermediário|Avançado)$/,(m,l)=>D[l]+' track'],[/^Aperte (.+) em qualquer tela para achar um acorde, um ritmo, uma música ou uma ação\.$/,(m,k)=>'Press '+k+' on any screen to find a chord, a rhythm, a song or an action.'],[/^Primeira música: (.+)$/,(m,x)=>'First song: '+x],
 [/^Em (\d+) dias$/,(m,n)=>'In '+n+' days'],[/^Em (\d+) meses$/,(m,n)=>'In '+n+' months'],
 [/^Fundamental na (\d)ª corda$/,(m,n)=>'Root on '+ORD(+n)+' string'],
 [/^Pestana em ([IVX]+)$/,(m,r)=>'Barre at '+r],
@@ -5394,6 +5409,13 @@ button.efsx-li:hover,button.efsx-li:focus-visible{padding-left:6px;color:#fff}
 .efsx-ch u{display:block;height:1px;margin-top:6px;background:rgba(255,255,255,.1);position:relative;text-decoration:none}
 .efsx-ch u::after{content:"";position:absolute;left:0;top:0;height:1px;width:calc(var(--p)*100%);background:var(--n);box-shadow:0 0 8px var(--n)}
 .efsx-ch em{font-style:normal;font-size:12px;color:#8f8d87}
+/* Rafael 26/12: dias/contagem dos desafios mais visiveis */
+.efsx-ch u{height:5px!important;border-radius:3px;margin-top:10px!important;background:rgba(255,255,255,.12)!important}
+.efsx-ch u::after{height:5px!important;border-radius:3px;box-shadow:0 0 10px var(--n)!important}
+.efsx-ch>div>em{font:500 14px Inter,system-ui,sans-serif;color:#d8d6d0;font-variant-numeric:tabular-nums}
+.efsx-ch>div>em strong{font:700 22px Inter,system-ui,sans-serif;color:var(--n);margin-right:2px;vertical-align:-2px}
+.efsx-li:has(>u)>em{font:600 14px Inter,system-ui,sans-serif;color:#e8e6e1;font-variant-numeric:tabular-nums}
+.efsx-li>u{height:3px!important;border-radius:2px}.efsx-li>u::after{height:3px!important;border-radius:2px}
 .efsx-ch nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:4px}
 .efsx-ch nav button{appearance:none;background:none;border:0;padding:0;color:#cfcdc8;font:600 13px Inter,system-ui,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.25)}
 .efsx-ch nav button.pri{height:36px;padding:0 16px;border-radius:999px;background:var(--efw,#FAF9F5);color:#1f1e1b;text-decoration:none}
@@ -5826,6 +5848,43 @@ html[data-dock=left] #efrole,html[data-dock=right] #efrole{bottom:22px}
  html body .efh-lv .sel{font-size:14px!important;padding:0 16px!important}
 }
 </style>
+<style id="efsame">
+/* Rafael 26/12: Pestanas, CAGED, Ritmos e Dedilhado com as mesmas medidas da pagina Acordes:
+   titulo no mesmo lugar, cartoes de 4 colunas com o mesmo desenho, video na coluna da direita (469px) */
+.eftt{margin:0;font:500 19px/20.52px Inter,-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif;letter-spacing:-.38px;color:#f4f4f2}
+/* Pestanas: titulo + casa da pestana na mesma linha; desenhos do tamanho dos acordes */
+#v-pestanas .bgrid>.panel.sub{position:relative}
+@media (min-width:600px){#v-pestanas .bgrid>.panel.sub>.controls{position:absolute;top:6px;right:0;min-height:0;margin:0;padding:0;height:auto;z-index:2}
+#v-pestanas .bgrid>.panel.sub>.controls label.f{margin:0;height:32px;align-items:center}#v-pestanas .bgrid>.panel.sub>.controls select{height:32px!important;min-height:0!important;padding-top:0!important;padding-bottom:0!important}}
+#v-pestanas #shapes .shape svg,#v-caged #cg-shapes .shape svg{max-width:150px}
+/* CAGED: cartoes primeiro, depois o tom e o braco */
+#v-caged>.efbar{order:0}#v-caged>.eftt{order:1;margin-top:6px}#v-caged>.acgrid{order:2}#v-caged>.controls{order:3}#v-caged>.cg-neck{order:4}#v-caged>*:not(.efbar):not(.eftt):not(.acgrid):not(.controls):not(.cg-neck){order:5}
+@media (min-width:901px){#v-caged #cg-shapes{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media (max-width:900px){#v-caged #cg-shapes{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media (min-width:1100px){
+ /* Ritmos e Dedilhado: padrao a esquerda (lugar dos cartoes), video + Apreciacao a direita */
+ #v-ritmos.efcmp:not([hidden]){display:grid!important;grid-template-columns:minmax(0,1fr) 469px;column-gap:18px;row-gap:10px;align-content:start;align-items:start}
+ #v-ritmos.efcmp:not([hidden])>*{grid-column:1/-1}
+ #v-ritmos.efcmp:not([hidden])>.eftt{grid-row:3;margin-top:8px}
+ #v-ritmos.efcmp:not([hidden])>#stage{grid-column:1;grid-row:4;margin-top:0!important;padding-top:0!important;align-self:start}
+ #v-ritmos.efcmp:not([hidden])>.cols>.panel.sub:not(.rsugg){grid-column:2;grid-row:4 / span 3;padding:0!important;margin:0!important}
+ #v-ritmos.efcmp:not([hidden])>.cols{display:contents}
+ #v-ritmos.efcmp:not([hidden]) .vapr{grid-template-columns:minmax(0,1fr)!important;gap:18px!important;width:auto!important;max-width:none!important;margin:0!important}
+ #v-ritmos.efcmp:not([hidden]) .vapr>.vcol,#v-ritmos.efcmp:not([hidden]) .vapr>.acol{width:auto!important;max-width:none!important}
+ #v-ritmos.efcmp:not([hidden])>#stage>.shead{justify-content:flex-start}
+ #v-ritmos.efcmp:not([hidden]) #stage #bar{justify-content:start!important}
+ #v-ritmos.efcmp:not([hidden]) .vapr>.vcol>.vah{display:none!important}
+ #v-ritmos.efcmp:not([hidden]) .vapr>.acol>.vah,#v-ritmos.efcmp:not([hidden]) .vapr>.acol>h3{font:600 11px/1.4 Inter,system-ui,sans-serif!important;letter-spacing:.14em;text-transform:uppercase;color:#8f8d87!important;text-align:left!important;margin:0 0 8px 2px!important}
+}
+</style>
+<script id="efsame-js">
+/* titulo de pagina no lugar do "Lista de Acordes 1" (Pestanas, CAGED, Ritmos, Dedilhado) */
+(function(){const T=(v,txt,where)=>{if(!v)return;let h=v.querySelector('.eftt');if(!h){h=document.createElement('h3');h.className='eftt';where(h)}if(h.dataset.pt!==txt){h.dataset.pt=txt;h.textContent=txt}};
+ const up=()=>{const P=document.getElementById('v-pestanas');if(P){const pn=P.querySelector('.bgrid>.panel.sub');if(pn)T(P,'Pestanas',h=>pn.insertBefore(h,pn.firstChild))}
+  const C=document.getElementById('v-caged');if(C){const k=C.querySelector('#cg-keys .chip.on,#cg-keys .chip[aria-pressed=true]');T(C,'CAGED'+(k?' · '+k.textContent.trim():''),h=>C.appendChild(h))}
+  const R=document.getElementById('v-ritmos');if(R&&matchMedia('(min-width:1100px)').matches){const n=document.getElementById('sname');const t=n?(window.EFPT?window.EFPT(n):n.textContent).trim():'';if(t)T(R,t,h=>R.appendChild(h))}};
+ up();setInterval(up,700);addEventListener('resize',up)})();
+</script>
 <script id="efir">
 /* Rafael 25/12: QR codes da apostila abrem o app direto na parte a estudar: https://everfinger.com.br/app/#ir=ID
    IDs = ids das TRILHAS (l1, l2, c7, pest, country...) + secoes (acordes, ritmos, escalas, repertorio, trilhas...) + extras abaixo.
@@ -6018,7 +6077,7 @@ function vDesafios(B){const pf=isProf();if(!pf)edit=false;const D=PD();const who
   side:list(edit?'Tipos de desafio':'Em andamento',edit?Object.values(CHK).slice(0,6).map(t=>({t})):run.map(([c,p])=>({t:esc(c.t),s:esc(chDesc(c)),r:p?Math.min(p[0],p[1])+' de '+p[1]:'',p:p?p[0]/p[1]:null}))),more:'Todos os desafios'})+
  (edit&&edId==='new'?sec('Novo desafio',chForm(null)):'')+
  sec('Todos os desafios','<div class="efsx-chs">'+CHS.map((c,i)=>{if(edit&&edId===c.id)return '<div class="efsx-ch ed">'+chForm(c)+'</div>';const ok=medals[c.id];const p=chAuto(c);
-  return '<div class="efsx-ch'+(ok?' ok':'')+'" data-id="'+c.id+'"><i>'+(ok?I.medal:n2(i))+'</i><div><small>'+CHK[c.k]+(c.al&&who(c.al)?' · para '+esc(who(c.al)):'')+'</small><b>'+esc(c.t)+'</b><span>'+esc(chDesc(c))+'</span>'+(p?'<u style="--p:'+Math.min(1,p[0]/p[1])+'"></u><em>'+Math.min(p[0],p[1])+' de '+p[1]+'</em>':'')+
+  return '<div class="efsx-ch'+(ok?' ok':'')+'" data-id="'+c.id+'"><i>'+(ok?I.medal:n2(i))+'</i><div><small>'+CHK[c.k]+(c.al&&who(c.al)?' · para '+esc(who(c.al)):'')+'</small><b>'+esc(c.t)+'</b><span>'+esc(chDesc(c))+'</span>'+(p?'<u style="--p:'+Math.min(1,p[0]/p[1])+'"></u><em>'+'<strong>'+Math.min(p[0],p[1])+'</strong> de '+p[1]+'</em>':'')+
   (edit?'<nav><button type="button" data-ed="'+c.id+'">Editar</button><button type="button" data-dl="'+c.id+'">Apagar</button></nav>':
    '<nav>'+(c.k==='troca'&&!ok?'<button type="button" class="pri" data-run="'+c.id+'">Começar '+(c.s%60===0?c.s/60+' min':c.s+' s')+'</button>':'')+(c.k==='livre'&&!ok?'<button type="button" class="pri" data-done="'+c.id+'">Marcar como feito</button>':'')+(ok?'<em class="okt">Conquistado'+(nextTxt(c)?' · '+esc(nextTxt(c)):'')+'</em>'+(pf&&chNext(c)?'<button type="button" data-nx="'+c.id+'">Criar o próximo</button>':''):'')+'</nav>')+'</div></div>'}).join('')+'</div>'+(edit?'<p class="efsx-note">Os desafios ficam salvos neste aparelho.</p>':''),edit?'modo de edição':'');
  const q=s=>B.querySelectorAll(s);
