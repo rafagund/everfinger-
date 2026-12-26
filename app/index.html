@@ -5935,6 +5935,12 @@ const fix=()=>{if(v.hidden||!v.classList.contains('efcmp'))return;const f=v.quer
 setInterval(fix,600);addEventListener('resize',()=>setTimeout(fix,60));v.addEventListener('animationend',fix)})();</script>
 <style id="efnotim">/* Rafael 26/12: funcao Timbre excluida (som unico OM-28) */html body .side .tmbox.tmin,html body .tmbox,.timrow,.tim{display:none!important}</style>
 <style id="efwastep">.efwa-step{display:grid;gap:8px;padding:14px 16px;border-radius:14px;background:rgba(127,227,165,.1);border:1px solid rgba(127,227,165,.45);color:#e6e6e2;animation:efringin .5s ease both}.efwa-step b{color:#7fe3a5;font-size:15px}.efwa-step span{font-size:14px;line-height:1.5}.efwa-step kbd,.efcard-side p kbd{display:inline-block;padding:1px 7px;border-radius:6px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);font:600 13px Inter,system-ui,sans-serif;color:#FAF9F5}.efwa-step .efsec2{justify-self:start;padding:6px 14px;font-size:13px}</style>
+<script id="efcasaleft-js">/* Rafael 26/12: "Casa da pestana" sempre alinhada a esquerda do primeiro cartao (F), em qualquer layout */
+(()=>{const fix=()=>{const v=document.getElementById('v-pestanas');if(!v||v.hidden)return;const sel=v.querySelector('#sfret');const L=sel&&sel.closest('label');if(!L||!L.offsetHeight)return;
+ const card=[...v.querySelectorAll('.shape')].find(c=>c.offsetHeight);if(!card)return;const P=L.parentElement,pr=P.getBoundingClientRect(),pl=parseFloat(getComputedStyle(P).paddingLeft)||0;
+ const dx=Math.round(card.getBoundingClientRect().left-pr.left-pl);if(Math.abs((parseFloat(L.style.marginLeft)||-999)-dx)<1)return;
+ L.style.setProperty('margin-left',dx+'px','important');L.style.setProperty('margin-right','auto','important')};
+setInterval(fix,500);addEventListener('resize',()=>setTimeout(fix,80))})();</script>
 <script id="efir">
 /* Rafael 25/12: QR codes da apostila abrem o app direto na parte a estudar: https://everfinger.com.br/app/#ir=ID
    IDs = ids das TRILHAS (l1, l2, c7, pest, country...) + secoes (acordes, ritmos, escalas, repertorio, trilhas...) + extras abaixo.
