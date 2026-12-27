@@ -541,6 +541,13 @@ main.content .view.efcmp:not(#v-repertorio):not(#v-ritmos)>.head{visibility:hidd
 .dq-play{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:rgba(0,0,0,.28);cursor:pointer;transition:background .3s}
 .dq-play:hover{background:rgba(0,0,0,.16)}.dq-play:hover .fc-play{transform:scale(1.07)}
 .dq-vid.on .dq-play{display:none}
+/* Rafael 27/12: os numeros ficam ao lado do video */
+.dq-grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(20px,2.6vw,36px);align-items:stretch}
+.dq-grid .dq-vid{width:100%;align-self:center}
+.dq-num{display:flex;flex-direction:column;gap:16px}
+.dq-num h3{margin:0;font-size:clamp(20px,1.9vw,26px);letter-spacing:-.02em;text-align:left}
+.dq-num .fc-stats{flex:1;grid-auto-rows:1fr}.dq-num .fc-st{align-content:space-between}
+@media (max-width:1000px){.dq-grid{grid-template-columns:minmax(0,1fr);gap:28px}.dq-num h3{text-align:center}}
 @media (max-width:560px){.dq-vid{border-radius:14px}.dq-play .fc-play{transform:scale(.8)}.dq-play:hover .fc-play{transform:scale(.8)}}
 .fc-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .fc-st{padding:18px;border:1px solid #262626;border-radius:16px;display:grid;gap:4px}
@@ -677,17 +684,15 @@ img{-webkit-user-drag:none}
 
 <section class="band" id="destaques"><div class="wrap">
   <div class="sec-h fc-rv" style="text-align:center;justify-items:center"><h2>Veja o Everfinger por dentro.</h2></div>
+  <div class="dq-grid">
   <div class="dq-vid fc-rv"><video src="img/vendas/destaques.mp4" poster="img/vendas/destaques.jpg" preload="none" playsinline width="1920" height="1080" aria-label="Vídeo curto com os destaques do Everfinger"></video><button type="button" class="dq-play" aria-label="Assistir ao vídeo com os destaques"><span class="fc-play"></span></button></div>
-</div></section>
-
-<section class="band fc-ver fc-novid" id="ver"><div class="wrap">
-  <div class="sec-h fc-rv" style="text-align:center;justify-items:center"><h2>O Everfinger em números.</h2></div>
-  <div class="fc-rv"><div class="fc-stats">
+  <div class="dq-num fc-rv" id="ver"><h3>O Everfinger em números.</h3><div class="fc-stats">
       <div class="fc-st"><b>3</b><span>níveis de conteúdo, do primeiro acorde ao avançado</span></div>
       <div class="fc-st"><b>13</b><span>ritmos com bateria real e metrônomo</span></div>
       <div class="fc-st"><b>400+</b><span>músicas no repertório, por ritmo e nível</span></div>
       <div class="fc-st"><b>12+</b><span>anos de experiência dando aula de violão</span></div>
     </div></div>
+  </div>
 </div></section>
 
 <section class="band alt" id="tour"><div class="wrap">
