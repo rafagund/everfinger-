@@ -535,6 +535,13 @@ main.content .view.efcmp:not(#v-repertorio):not(#v-ritmos)>.head{visibility:hidd
 .fc-vid:hover .fc-play{transform:scale(1.07)}
 .fc-play::after{content:"";margin-left:5px;border-left:20px solid #111;border-top:12px solid transparent;border-bottom:12px solid transparent}
 .fc-vcap{position:absolute;left:18px;bottom:16px;font-size:13px;color:#e8e6e1;background:rgba(0,0,0,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.12)}
+/* Rafael 26/12: video curto so com os destaques */
+.dq-vid{position:relative;max-width:960px;margin:0 auto;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#0a0a0a;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.dq-vid video{display:block;width:100%;height:100%;object-fit:cover;background:#0a0a0a}
+.dq-play{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:rgba(0,0,0,.28);cursor:pointer;transition:background .3s}
+.dq-play:hover{background:rgba(0,0,0,.16)}.dq-play:hover .fc-play{transform:scale(1.07)}
+.dq-vid.on .dq-play{display:none}
+@media (max-width:560px){.dq-vid{border-radius:14px}.dq-play .fc-play{transform:scale(.8)}.dq-play:hover .fc-play{transform:scale(.8)}}
 .fc-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .fc-st{padding:18px;border:1px solid #262626;border-radius:16px;display:grid;gap:4px}
 .fc-st b{font:500 clamp(30px,3.4vw,44px)/1 Inter,system-ui,sans-serif;letter-spacing:-.04em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -666,6 +673,11 @@ img{-webkit-user-drag:none}
   </div>
   <figure class="pic" style="margin:0" role="img" aria-label="Rafael Fagundes tocando violão clássico">
   </figure>
+</div></section>
+
+<section class="band" id="destaques"><div class="wrap">
+  <div class="sec-h fc-rv" style="text-align:center;justify-items:center"><h2>Veja o Everfinger por dentro.</h2></div>
+  <div class="dq-vid fc-rv"><video src="img/vendas/destaques.mp4" poster="img/vendas/destaques.jpg" preload="none" playsinline width="1920" height="1080" aria-label="Vídeo curto com os destaques do Everfinger"></video><button type="button" class="dq-play" aria-label="Assistir ao vídeo com os destaques"><span class="fc-play"></span></button></div>
 </div></section>
 
 <section class="band fc-ver fc-novid" id="ver"><div class="wrap">
@@ -1243,6 +1255,7 @@ if(tabs.length){show(0);
   (function loop(now){if(auto&&vis){var f=Math.min(1,(now-t0)/DUR);tabs[cur].querySelector('.bar').style.width=(f*100)+'%';if(f>=1)show((cur+1)%tabs.length)}else if(auto){t0=now-(parseFloat(tabs[cur].querySelector('.bar').style.width)||0)/100*DUR}requestAnimationFrame(loop)})(performance.now());
 }
 document.querySelectorAll('.fc-shot').forEach(function(s){s.addEventListener('pointermove',function(e){var r=s.getBoundingClientRect();s.style.setProperty('--mx',(e.clientX-r.left)+'px');s.style.setProperty('--my',(e.clientY-r.top)+'px')})});
+document.querySelectorAll('.dq-vid').forEach(function(d){var m=d.querySelector('video');d.querySelector('.dq-play').addEventListener('click',function(){d.classList.add('on');m.controls=true;m.play();m.focus()});m.addEventListener('ended',function(){m.controls=false;d.classList.remove('on');m.load()})});
 var v=document.querySelector('.fc-vid');
 if(v)v.addEventListener('click',function(){if(v.querySelector('iframe'))return;var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+v.dataset.yt+'?autoplay=1&rel=0&modestbranding=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.title='Vídeo do professor';v.appendChild(f)});
 var rv=[].slice.call(document.querySelectorAll('.fc-rv'));
