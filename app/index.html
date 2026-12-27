@@ -6528,7 +6528,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('.side .tabs [rol
 
 /* barra do Modo Aula recolhe sozinha para nao cobrir o conteudo; volta com o mouse embaixo ou um toque */
 let amT=0;function aulaMin(bar,wake){clearTimeout(amT);if(wake)bar.classList.remove('min');amT=setTimeout(()=>{if(!bar.matches(':hover,:focus-within')||!bar.matches(':hover')&&document.activeElement&&!document.activeElement.matches(':focus-visible'))bar.classList.add('min');else aulaMin(bar)},2600)}
-document.addEventListener('pointermove',e=>{const bar=$('#efaulabar');if(!bar||e.pointerType!=='mouse')return;if(e.clientY>innerHeight-110&&bar.classList.contains('min'))aulaMin(bar,1)},{passive:true});
+/* Rafael 27/12: a barra do Modo Aula só abre com o mouse em cima da chavinha (ou um toque nela), não mais ao chegar perto do rodapé */
 
 /* v4b Modo Aula: mesma tela em computador, iPad e TV - o conteúdo cresce na proporção da tela (base 1440x900) */
 (function(){const set=()=>{const s=Math.max(1,Math.min(innerWidth/1440,innerHeight/900,2.4));document.documentElement.style.setProperty('--efaz',s.toFixed(3))};set();addEventListener('resize',set)})();
