@@ -1392,6 +1392,8 @@ section.view>.head .hdesc{margin-left:auto;margin-right:auto}
 
 </div>
 
+<script id="efpolls">/* Rafael 28/12 ("bug da tela", em todas as telas): many small scripts decorate the screen on timers (every 0.5 to 1.5 s), so a screen first showed undecorated and then jumped. Keep a list of them so a screen change can run them all before the first paint. */
+(()=>{const si=window.setInterval;window.EFPolls=[];window.setInterval=function(f,ms,...a){if(typeof f==='function'&&ms>=300&&ms<=1600)window.EFPolls.push(f);return si.call(this,f,ms,...a)}})();</script>
 <script id="lsnum">/* Rafael 24/12: listas de acordes com números (1, 2, 3) no lugar de I, II, III; atualiza valores já salvos */(()=>{try{const R={I:'1',II:'2',III:'3'},re=/\b(Lista (?:de Acordes )?)(III|II|I)\b/g;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i),v=localStorage.getItem(k);if(v&&re.test(v)){re.lastIndex=0;localStorage.setItem(k,v.replace(re,(m,a,b)=>a+R[b]))}re.lastIndex=0}}catch(e){}})();</script>
 <script>
 window.RTB=window.DTB=window.STB=window.CTB={ending:false,started(){},paused(){},done(){return false},end(){},sync(){}};
@@ -4933,7 +4935,10 @@ if(document.readyState==='loading')addEventListener('DOMContentLoaded',()=>setTi
 (function(){const SKIP=['v-inicio','v-trilhas'];let busy=false;
 const vis=()=>[...document.querySelectorAll('main.content>.view')].find(x=>!x.hidden);
 const ok=r=>r&&r.offsetHeight&&!r.querySelector('.chip[data-lv]');
-function compact(V,fromResize){if(!V||SKIP.includes(V.id))return;const hd=V.querySelector(':scope>.head');if(!hd)return;
+/* Rafael 28/12 ("bug da tela"): the fit was measured while the entrance animation was still moving things, so each re-measure (60/450/1000/1500 ms) moved the page again. Measure as if the animations had ended, then put them back, all before the next paint. */
+function efFreeze(V){const out=[];try{for(const a of document.getAnimations()){const t=a.effect&&a.effect.target;if(!t||a.playState!=='running')continue;if(!(V.contains(t)||t.contains(V)))continue;const ct=a.effect.getComputedTiming();if(!isFinite(ct.endTime))continue;out.push([a,a.currentTime]);a.currentTime=Math.max(0,ct.endTime-0.5)}}catch(e){}return()=>{for(const[a,c]of out){try{a.currentTime=c}catch(e){}}}}
+function compact(V,fromResize){if(!V||SKIP.includes(V.id))return;const un=efFreeze(V);try{compact0(V,fromResize)}finally{un()}if(V.id==='v-repertorio'&&window.EFRpFix)window.EFRpFix()}
+function compact0(V,fromResize){if(!V||SKIP.includes(V.id))return;const hd=V.querySelector(':scope>.head');if(!hd)return;
  const T=window.EFTOP?EFTOP():20,REP=V.id==='v-repertorio'||(V.id==='v-ritmos'&&document.documentElement.dataset.vt!=='arpejo');
  const bar=V.querySelector(':scope>.efbar'),rows=[...V.querySelectorAll('.mmrow')];let row;
  if(REP){row=rows.find(r=>r.offsetHeight)}else{const L=V.querySelector('.mmrow.mmlast');row=ok(L)?L:rows.filter(ok).pop()}
@@ -5946,8 +5951,10 @@ html[data-ui=light] .side .tabs button[role=tab][aria-selected=true]{outline-col
 window.EFDocTop=el=>{let y=0,e=el;while(e){y+=e.offsetTop;e=e.offsetParent}return y};
 (()=>{const v=document.getElementById('v-repertorio');if(!v)return;
 const fix=()=>{if(v.hidden||!v.classList.contains('efcmp'))return;const f=v.querySelector(':scope>.rp-filt'),rc=v.querySelector('#rp-rit .chip');if(!f||!rc||!rc.offsetHeight)return;
- const T=(window.EFTOP?EFTOP():20)+4,d=EFDocTop(rc)-T;if(Math.abs(d)<2)return;const cur=parseFloat(f.style.marginTop)||0;f.style.setProperty('margin-top',Math.min(0,cur-d)+'px','important')};
-setInterval(fix,600);addEventListener('resize',()=>setTimeout(fix,60));v.addEventListener('animationend',fix)})();</script>
+ const T=(window.EFTOP?EFTOP():20)+4,ps=f.style.getPropertyValue('position'),pp=f.style.getPropertyPriority('position');f.style.setProperty('position','static','important');
+ for(let k=0;k<5;k++){const d=EFDocTop(rc)-T;if(Math.abs(d)<1)break;const cur=parseFloat(f.style.marginTop)||0;const nv=Math.min(0,cur-d);if(nv===cur)break;f.style.setProperty('margin-top',nv+'px','important')}
+ if(ps)f.style.setProperty('position',ps,pp);else f.style.removeProperty('position')};
+window.EFRpFix=fix;setInterval(fix,600);addEventListener('resize',()=>setTimeout(fix,60));v.addEventListener('animationend',fix)})();</script>
 <style id="efnotim">/* Rafael 26/12: funcao Timbre excluida (som unico OM-28) */html body .side .tmbox.tmin,html body .tmbox,.timrow,.tim{display:none!important}</style>
 <style id="efwastep">.efwa-step{display:grid;gap:8px;padding:14px 16px;border-radius:14px;background:rgba(127,227,165,.1);border:1px solid rgba(127,227,165,.45);color:#e6e6e2;animation:efringin .5s ease both}.efwa-step b{color:#7fe3a5;font-size:15px}.efwa-step span{font-size:14px;line-height:1.5}.efwa-step kbd,.efcard-side p kbd{display:inline-block;padding:1px 7px;border-radius:6px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);font:600 13px Inter,system-ui,sans-serif;color:#FAF9F5}.efwa-step .efsec2{justify-self:start;padding:6px 14px;font-size:13px}</style>
 <script id="efcasaleft-js">/* Rafael 26/12: "Casa da pestana" sempre alinhada a esquerda do primeiro cartao (F), em qualquer layout */
@@ -6140,6 +6147,14 @@ button.efnt-d:hover em,button.efnt-d:focus-visible em{opacity:1}
 @media(hover:none){button.efnt-d em{display:none}}
 </style>
 <style id="efbnew-fix">b.efbnew,.efsx b.efbnew{color:#fff!important}</style>
+<script id="efsettle">/* Rafael 28/12: when the visible screen changes, settle it before the first paint: decorations, fit to the top, decorations again */
+(()=>{const M=document.querySelector('main.content');if(!M)return;let cur=null;const vis=()=>[...M.querySelectorAll(':scope>.view')].find(x=>!x.hidden);
+const run=()=>{(window.EFPolls||[]).forEach(f=>{try{f()}catch(e){}})};
+const settle=()=>{const v=vis();if(!v||v===cur)return;cur=v;run();try{window.EFCompact&&window.EFCompact()}catch(e){}try{v.id==='v-repertorio'&&window.EFRpFix&&window.EFRpFix()}catch(e){}run();try{window.EFCompact&&window.EFCompact()}catch(e){}try{v.id==='v-repertorio'&&window.EFRpFix&&window.EFRpFix()}catch(e){}};
+new MutationObserver(settle).observe(M,{attributes:true,subtree:true,attributeFilter:['hidden']});
+new MutationObserver(()=>{cur=null;settle()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-vt']});cur=vis();
+/* Repertório: the "Pronta para você" / "Falta praticar" tags came up to 1.2 s after the list was redrawn, so the cards shrank and grew. Tag them right away. */
+const out=document.getElementById('rp-out');if(out){const g=()=>(window.EFPolls||[]).filter(f=>f.name==='guide');new MutationObserver(()=>{g().forEach(f=>{try{f()}catch(e){}})}).observe(out,{childList:true})}})();</script>
 <script id="efir">
 /* Rafael 25/12: QR codes da apostila abrem o app direto na parte a estudar: https://everfinger.com.br/app/#ir=ID
    IDs = ids das TRILHAS (l1, l2, c7, pest, country...) + secoes (acordes, ritmos, escalas, repertorio, trilhas...) + extras abaixo.
