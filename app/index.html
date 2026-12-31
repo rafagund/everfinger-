@@ -1916,6 +1916,7 @@ const CLA=[
 {n:'Dsus4',full:'Ré com 4ª suspensa',fr:[null,null,0,2,3,3],fg:['','','',1,3,4],bass:2,ima:[3,4,5],root:[2]},
 {n:'Asus2',full:'Lá com 2ª suspensa',fr:[null,0,2,2,0,0],fg:['','',1,2,'',''],bass:1,ima:[3,4,5],root:[1]},
 {n:'Asus4',full:'Lá com 4ª suspensa',fr:[null,0,2,2,3,0],fg:['','',1,2,3,''],bass:1,ima:[3,4,5],root:[1]},
+{n:'Esus2',full:'Mi com 2ª suspensa',fr:[0,2,4,4,0,0],fg:['',1,3,4,'',''],bass:0,ima:[3,4,5],root:[0]},
 {n:'Esus4',full:'Mi com 4ª suspensa',fr:[0,2,2,2,0,0],fg:['',2,3,4,'',''],bass:0,ima:[3,4,5],root:[0]}]}];
 const CLS=CLA[5].L;
 /* Acordes Abertos (Rafael 16/12): formas abertas desenhadas por ele */
@@ -3273,7 +3274,7 @@ up();addEventListener('resize',up);new ResizeObserver(up).observe(m);document.ad
   l2:{t:'Lista de Acordes 2',L:CL2,cb:['C G','G C','C Am','Am F','F G','C F','G D7','D7 G','A7 D7','Bm G','C Am F G','G C D7 G','C C9 F C','Bm G D A7']},
   l3:{t:'Lista de Acordes 3',L:CL3,cb:['Dm G7','G7 C','Am Dm','Am E7','E7 Am','Em B7','B7 Em','A E7','E7 A','C Dm G7 C','Am Dm E7 Am','Em Am B7 Em','A D E7 A','C F','F C','D Bm','Bm D','C F G C','D Bm G A']},
   l9:{t:'Acordes com 9',L:CL9,cb:['C9 G9','G9 C9','C9 F9','F9 G9','D9 A9','A9 D9','D9 G9','E9 A9','A9 E9','B9 E9','C9 F9 G9 C9','D9 G9 A9 D9','E9 A9 B9 E9']},
-  ls:{t:'Acordes Suspensos',L:CLS,cb:['D Dsus4','Dsus4 D','D Dsus2','Dsus2 D','A Asus4','Asus4 A','A Asus2','Asus2 A','E Esus4','Esus4 E','D Dsus4 Dsus2 D','A Asus4 Asus2 A','E Esus4 E A']}};
+  ls:{t:'Acordes Suspensos',L:CLS,cb:['D Dsus4','Dsus4 D','D Dsus2','Dsus2 D','A Asus4','Asus4 A','A Asus2','Asus2 A','E Esus4','Esus4 E','E Esus2','Esus2 E','D Dsus4 Dsus2 D','A Asus4 Asus2 A','E Esus4 Esus2 E','E Esus4 E A']}};
  Object.defineProperty(LS,'la',{get(){const g=CLA[claG],N=g.L.map(c=>c.n),cb=[];for(let i=0;i<N.length;i++){const a=N[i],b=N[(i+1)%N.length];if(N.length>2||i===0)cb.push(a+' '+b)}
   for(let i=0;i<N.length;i+=4){const q=N.slice(i,i+4);if(q.length<2)continue;while(q.length<4)q.push(N[(q.length+i)%N.length]===q[q.length-1]?N[0]:N[(q.length+i)%N.length]);cb.push(q.join(' '))}
   return {t:'Acordes Abertos · '+g.t,L:g.L,cb}}});
