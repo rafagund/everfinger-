@@ -1842,7 +1842,7 @@ const key=c=>JSON.stringify(c.fr),out=[];L.forEach(x=>{const d=out.find(y=>key(y
 /* formas móveis com a fundamental na 6ª, 5ª ou 4ª corda (índice 0, 1, 2) */
 const RSV=[{'':[[0,2,2,1,0,0],[1,3,4,2,1,1],1],'m':[[0,2,2,0,0,0],[1,3,4,1,1,1],1],'7':[[0,2,0,1,0,0],[1,3,1,2,1,1],1],'m7':[[0,2,0,0,0,0],[1,3,1,1,1,1],1],'7M':[[0,null,1,1,0,null],[1,'',3,4,2,'']],'m7(♭5)':[[0,null,0,0,-1,null],[2,'',3,4,1,'']],'°7':[[0,null,-1,0,-1,null],[3,'',1,4,2,'']],'°':[[0,1,2,0,null,null],[1,2,3,1,'','']],'+':[[0,3,2,1,1,null],[1,4,3,2,2,'']],'m(7M)':[[0,null,1,0,0,null],[1,'',3,2,2,'']],'7M(♯5)':[[0,null,1,1,1,null],[1,'',2,3,4,'']]},
 {'':[[null,0,2,2,2,0],['',1,2,3,4,1],1],'m':[[null,0,2,2,1,0],['',1,3,4,2,1],1],'7':[[null,0,2,0,2,0],['',1,3,1,4,1],1],'m7':[[null,0,2,0,1,0],['',1,3,1,2,1],1],'7M':[[null,0,2,1,2,null],['',1,3,2,4,'']],'m7(♭5)':[[null,0,1,0,1,null],['',1,3,2,4,'']],'°7':[[null,0,1,-1,1,null],['',2,3,1,4,'']],'°':[[null,0,1,2,1,null],['',1,2,4,3,'']],'+':[[null,0,-1,-2,-2,null],['',4,3,1,1,'']],'m(7M)':[[null,0,2,1,1,null],['',1,4,2,3,'']],'7M(♯5)':[[null,0,3,1,2,null],['',1,4,2,3,'']]},
-{'':[[null,null,0,2,3,2],['','',1,2,4,3]],'m':[[null,null,0,2,3,1],['','',1,3,4,2]],'7':[[null,null,0,2,1,2],['','',1,3,2,4]],'m7':[[null,null,0,2,1,1],['','',1,3,2,2]],'7M':[[null,null,0,2,2,2],['','',1,3,3,3]],'m7(♭5)':[[null,null,0,1,1,1],['','',1,2,2,2]],'°7':[[null,null,0,1,0,1],['','',1,3,2,4]],'°':[[null,null,0,1,3,1],['','',1,2,4,3]],'+':[[null,null,0,3,3,2],['','',1,3,4,2]],'m(7M)':[[null,null,0,2,2,1],['','',1,3,4,2]],'7M(♯5)':[[null,null,0,3,2,2],['','',1,4,2,3]]}];
+{'':[[null,null,0,2,3,2],['','',1,2,4,3]],'m':[[null,null,0,2,3,1],['','',1,3,4,2]],'7':[[null,null,0,2,1,2],['','',1,3,2,4]],'m7':[[null,null,0,2,1,1],['','',1,3,2,2]],'7M':[[null,null,0,2,2,2],['','',1,2,3,4]],'m7(♭5)':[[null,null,0,1,1,1],['','',1,2,2,2]],'°7':[[null,null,0,1,0,1],['','',1,3,2,4]],'°':[[null,null,0,1,3,1],['','',1,2,4,3]],'+':[[null,null,0,3,3,2],['','',1,3,4,2]],'m(7M)':[[null,null,0,2,2,1],['','',1,3,4,2]],'7M(♯5)':[[null,null,0,3,2,2],['','',1,4,2,3]]}];
 function rsQ(q){q=String(q).replace(/b/g,'♭').replace(/#/g,'♯').replace(/^maj7$|^M7$/,'7M').replace(/^dim7?$/,'°').replace(/^aug$/,'+');return q}
 function rsVoice(p,si){let q=rsQ(p.q);const T=RSV[si];let v=T[q];if(!v&&q==='°'&&si===0)v=T['°'];if(!v)return null;
  const [rel,fg,bar]=v;let r=((p.pc-OPEN[si])%12+12)%12;const mn=Math.min(...rel.filter(x=>x!==null));while(r+mn<1)r+=12;if(r+Math.max(...rel.filter(x=>x!==null))>15)r-=12;if(r+mn<1)r+=12;
@@ -1945,7 +1945,7 @@ const C7S=[
 {q:'7',full:'Sétima (dominante)',rs:5,rel:[null,0,2,0,2,null],fg:['',1,3,1,4,''],root:[1],sev:[3],bass:1,ima:[2,3,4]},
 {q:'m7(b5)',full:'Meio-diminuto',rs:5,rel:[null,0,1,0,1,null],fg:['',1,3,2,4,''],root:[1],sev:[3],bass:1,ima:[2,3,4]},
 {q:'°',full:'Diminuto',rs:5,rel:[null,0,1,-1,1,null],fg:['',2,3,1,4,''],root:[1],sev:[3],bass:1,ima:[2,3,4]},
-{q:'7M',full:'Sétima maior',rs:4,rel:[null,null,0,2,2,2],fg:['','',1,3,3,3],root:[2],sev:[4],bass:2,ima:[3,4,5]},
+{q:'7M',full:'Sétima maior',rs:4,rel:[null,null,0,2,2,2],fg:['','',1,2,3,4],root:[2],sev:[4],bass:2,ima:[3,4,5]},
 {q:'m7',full:'Menor com sétima',rs:4,rel:[null,null,0,2,1,1],fg:['','',1,3,2,2],root:[2],sev:[4],bass:2,ima:[3,4,5]},
 {q:'7',full:'Sétima (dominante)',rs:4,rel:[null,null,0,2,1,2],fg:['','',1,3,2,4],root:[2],sev:[4],bass:2,ima:[3,4,5]},
 {q:'m7(b5)',full:'Meio-diminuto',rs:4,rel:[null,null,0,1,1,1],fg:['','',1,2,2,2],root:[2],sev:[4],bass:2,ima:[3,4,5]},
