@@ -1803,9 +1803,11 @@ s+='<rect x="'+(x0-1)+'" y="'+(y0-(st===1?6:2))+'" width="'+(x1-x0+2)+'" height=
 for(let i=1;i<=NF;i++){const y=y0+i*fh;s+='<line x1="'+x0+'" x2="'+x1+'" y1="'+y+'" y2="'+y+'" stroke="#8a8a8a" stroke-width="1.4"/><text x="17" y="'+(y-fh/2+5)+'" text-anchor="middle" class="rn" font-size="13" font-weight="700" fill="#ef5b77">'+ROM[st+i-1]+'</text>'}
 for(let k=0;k<6;k++)s+='<line x1="'+X(k)+'" x2="'+X(k)+'" y1="'+y0+'" y2="'+y1+'" stroke="#c9c9c9" stroke-width="'+(1.9-k*.18)+'" stroke-linecap="square"/>';
 if(c.barre){const y=y0+(c.barre.f-st+.5)*fh;s+='<rect x="'+(X(c.barre.a)-7)+'" y="'+(y-6)+'" width="'+(X(c.barre.b)-X(c.barre.a)+8)+'" height="12" rx="6" fill="rgba(239,230,218,.18)" stroke="rgba(239,230,218,.45)"/>'}
+/* Rafael 01/01: na pestana, um único 1 (vermelho quando for a tônica) e a faixa da pestana */
+let bK=-1,bS=null;if(c.barre){const B=c.barre,ks=[];c.fr.forEach((f,k)=>{if(k>=B.a&&k<=B.b&&f===B.f&&(c.fg[k]===1||c.fg[k]==='1'||c.fg[k]===''||c.fg[k]==null))ks.push(k)});if(ks.length){bS=new Set(ks);bK=ks.find(k=>(c.root||[]).includes(k));if(bK===undefined)bK=ks.find(k=>c.fg[k]===1||c.fg[k]==='1');if(bK===undefined)bK=ks[0]}}
 c.fr.forEach((fr,k)=>{const x=X(k);
 if(fr===null)return;
-if(fr<=0)return;const y=y0+(fr-st+.5)*fh,fg=c.fg[k],rt=(c.root||[]).includes(k),sv=(c.sev||[]).includes(k);
+if(fr<=0)return;if(bS&&bS.has(k)&&k!==bK)return;const y=y0+(fr-st+.5)*fh,fg=(bS&&k===bK)?1:c.fg[k],rt=(c.root||[]).includes(k),sv=(c.sev||[]).includes(k);
 if(fg===''||fg==null)return;
 s+='<g class="fgn" data-m="'+(OPEN[k]+fr)+'"><circle cx="'+x+'" cy="'+y+'" r="11" fill="transparent"/><circle cx="'+x+'" cy="'+y+'" r="9.6" fill="'+(rt?'#b3343e':sv?'#dcc49c':'#f2f2f2')+'"/>';
 s+='<text x="'+x+'" y="'+(y+4.8)+'" text-anchor="middle" font-size="13.5" font-weight="800" fill="'+(rt?'#fff':'#141414')+'">'+fg+'</text></g>'});
