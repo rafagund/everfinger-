@@ -7114,6 +7114,24 @@ html[data-ui=light] .mp{filter:invert(1) hue-rotate(180deg)}html[data-ui=light] 
 .efh-type.efnv .efvm button{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border:0;border-radius:10px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);color:rgba(255,255,255,.82);font:500 14px Inter,system-ui,sans-serif;cursor:pointer;transition:background .2s}
 .efh-type.efnv .efvm button::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--n)}
 .efh-type.efnv .efvm button:hover{background:rgba(255,255,255,.1)}
+/* Rafael 01/01: Seu nível com a mesma pílula e o mesmo menu */
+.efh-lv .sel>svg{display:none!important}
+.efh-lv .sel .eflist{display:inline-flex;align-items:center;gap:7px;margin-left:auto;padding:7px 11px 7px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.04));box-shadow:inset 0 1px 0 rgba(255,255,255,.12);color:#FAF9F5;font:500 13px/1 Inter,system-ui,sans-serif;letter-spacing:.01em;white-space:nowrap;transition:background .2s,border-color .2s;flex:none}
+.efh-lv .sel .eflist svg{width:15px!important;height:15px!important;flex:none;display:block!important;color:inherit!important;opacity:1!important;transform:none!important;margin:0!important}
+.efh-lv .sel .eflist svg.cv{width:11px;height:11px;opacity:.7;transition:transform .25s}
+.efh-lv .sel:hover .eflist{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.07));border-color:rgba(255,255,255,.26)}
+.efh-lv.open .sel .eflist{background:#FAF9F5;color:#111;border-color:#FAF9F5}
+.efh-lv .sel .eflist svg.cv{width:11px!important;height:11px!important;opacity:.7!important}.efh-lv.open .sel .eflist svg.cv{transform:rotate(180deg)!important}
+.efh-lv .menu{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px 14px;border-radius:14px;min-width:300px;transition:opacity .25s,transform .35s var(--efe,cubic-bezier(.16,.84,.32,1))}
+.efh-lv .menu::before{content:"Seu nível";flex-basis:100%;margin:8px 2px 4px;font:600 11px Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#77776f}
+html[lang=en] .efh-lv .menu::before{content:"Your level"}
+.efh-lv .menu button{display:inline-flex;width:auto;height:36px;padding:0 14px;gap:8px;border-radius:10px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);color:rgba(255,255,255,.82);font:500 14px Inter,system-ui,sans-serif}
+.efh-lv .menu button:hover{background:rgba(255,255,255,.1);color:#fff}
+.efh-lv .menu button.on{background:var(--n);color:#1f1e1b;box-shadow:none}
+.efh-lv .menu button.on::before{background:#1f1e1b}
+.efh-lv .menu button small{display:none}
+.efh-lv .sel b[data-e]{display:none!important}
+.efh-lv .menu p{flex-basis:100%;margin:4px 2px 0}
 </style>
 <script id="efaulanv-js">
 (function(){
@@ -7133,7 +7151,8 @@ html[data-ui=light] .mp{filter:invert(1) hue-rotate(180deg)}html[data-ui=light] 
   const lab=()=>'Aula · <b>'+(document.documentElement.lang==='en'?'Welcome':'Boas Vindas')+'</b>';const fix=()=>{if(t.innerHTML!==lab())t.innerHTML=lab()};fix();
   new MutationObserver(fix).observe(t,{childList:true,characterData:true,subtree:true});
   vid.addEventListener('click',e=>{if(e.target.closest('.ch'))return;const v=(window.EF_VIDEOAULAS||[])[0];if(!v||!window.EFopenVA)return;e.stopImmediatePropagation();e.preventDefault();window.EFopenVA(v)},true)}
- run();bv();setInterval(()=>{run();bv()},1000);
+ function lv(){document.querySelectorAll('.efh-lv .sel:not([data-efl])').forEach(b=>{b.dataset.efl=1;const bb=b.querySelector('b');if(bb){const e=()=>{const x=bb.textContent.trim().toLowerCase();if(x==='escolha'||x==='choose')bb.setAttribute('data-e','');else bb.removeAttribute('data-e')};e();new MutationObserver(e).observe(bb,{childList:true,characterData:true,subtree:true})}const p=document.createElement('span');p.className='eflist';p.innerHTML=LI+'<span>Níveis</span>'+CV;b.appendChild(p)})}
+ run();bv();lv();setInterval(()=>{run();bv();lv()},1000);
 })();
 </script>
 </body></html>
