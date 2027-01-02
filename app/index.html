@@ -6172,7 +6172,34 @@ html body main.content #v-acordes #c7root{height:34px!important;padding:0 34px 0
 html body main.content #v-acordes .controls:has(#c7rsel){gap:16px!important}
 html body main.content #v-caged .cg-ctl>.f{gap:14px!important;height:46px!important;padding:0 6px 0 18px!important;border-radius:14px!important;font-size:14px!important}
 html body main.content #v-caged #cg-keys .chip{min-width:36px!important;height:34px!important;padding:0 9px!important;font-size:13px!important}
-</style><script id="efir">
+</style><style id="efchvid">/* 02/01 Rafael: botão Videoaulas no Campo Harmônico, lista das 8 aulas, abre no teatro */
+.chvbtn{margin-left:10px!important}
+.chvmenu{min-width:300px!important;max-height:calc(100vh - 24px);overflow:auto}
+.chvmenu .chvg{font:600 11px Inter,system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#77776f;padding:10px 10px 4px}
+.chvmenu .chvg:first-of-type{padding-top:4px}
+.chvmenu button.matit{width:100%;border:0;background:none;font:inherit;text-align:left;cursor:pointer}
+.chvmenu button.matit:hover{background:rgba(255,255,255,.05)}
+.chvmenu button.matit.cur{background:rgba(255,255,255,.07)}
+.chvmenu .matit{padding:6px 10px!important}.chvmenu .mati{width:28px!important;height:28px!important}.chvmenu .chvg{padding:8px 10px 2px!important}
+.chvmenu .mati svg{fill:currentColor;stroke:none;width:13px;height:13px;margin-left:2px}
+.eflw.efsolo{aspect-ratio:16/9}
+</style>
+<script id="efchvid-js">
+(()=>{const U='https://everfinger.com.br/app/aulas/',M=[['M','Maior','campo-maior','Dó maior'],['mn','Menor natural','campo-menor','Lá menor'],['mh','Menor harmônico','campo-menor-harmonico','Lá menor harmônico'],['mm','Menor melódico','campo-menor-melodico','Lá menor melódico']],K=[['3','Tríades','triades'],['4','Tétrades','tetrades']];
+ const PL='<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>';let menu=null;
+ const cur=()=>{const m=document.querySelector('#v-quintas #ch-modes [aria-pressed=true]'),k=document.querySelector('#v-quintas #ch-kind [aria-pressed=true]');return (m?m.dataset.m:'M')+(k?k.dataset.k:'3')};
+ const close=()=>{if(menu){menu.remove();menu=null}};
+ function open(b){close();const c=cur();menu=document.createElement('div');menu.className='matmenu chvmenu';menu.setAttribute('role','menu');
+  menu.innerHTML='<div class="math">Videoaulas · Campo harmônico</div>'+M.map(m=>'<div class="chvg">'+m[1]+'</div>'+K.map(k=>'<button type="button" role="menuitem" class="matit'+(c===m[0]+k[0]?' cur':'')+'" data-f="'+m[2]+'-'+k[2]+'"><span class="mati">'+PL+'</span><span><b>'+m[1]+' · '+k[1]+'</b><small>Exemplo em '+m[3]+'</small></span></button>').join('')).join('');
+  document.body.appendChild(menu);W0=innerWidth;Y0=scrollY;const r=b.getBoundingClientRect(),mw=menu.offsetWidth,mh=menu.offsetHeight;let x=Math.min(r.left,innerWidth-mw-12),y=r.bottom+8;if(y+mh>innerHeight-12)y=Math.max(12,r.top-mh-8);menu.style.left=Math.max(12,x)+'px';menu.style.top=y+'px';
+  menu.addEventListener('click',e=>{const it=e.target.closest('[data-f]');if(!it)return;const f=it.dataset.f;close();window.EFteatro&&EFteatro({src:U+f+'-v1.mp4',poster:U+f+'-capa.jpg'})})}
+ document.addEventListener('click',e=>{const b=e.target.closest('.chvbtn');if(b){e.stopPropagation();menu?close():open(b);return}if(menu&&!e.target.closest('.chvmenu'))close()},true);
+ addEventListener('keydown',e=>{if(e.key==='Escape')close()});let W0=innerWidth,Y0=0;addEventListener('resize',()=>{if(Math.abs(innerWidth-W0)>40)close()});addEventListener('scroll',()=>{if(menu&&Math.abs(scrollY-Y0)>60)close()},true);
+ function add(){const v=document.getElementById('v-quintas');if(!v)return;const mb=v.querySelector('.matrow .matbtn');if(!mb||mb.parentElement.querySelector('.chvbtn'))return;const b=document.createElement('button');b.type='button';b.className='matbtn chvbtn';b.innerHTML='<svg viewBox="0 0 20 20"><path d="M6 3.5l11 6.5-11 6.5z" fill="currentColor" stroke="none"/></svg><span>Videoaulas</span>';mb.after(b)}
+ add();setInterval(add,1000);
+})();
+</script>
+<script id="efir">
 /* Rafael 25/12: QR codes da apostila abrem o app direto na parte a estudar: https://everfinger.com.br/app/#ir=ID
    IDs = ids das TRILHAS (l1, l2, c7, pest, country...) + secoes (acordes, ritmos, escalas, repertorio, trilhas...) + extras abaixo.
    Sem login: guarda o ID, mostra o login e vai para a parte depois de entrar. ID desconhecido: Inicio. O cadeado de nivel continua valendo. */
@@ -7274,6 +7301,8 @@ addEventListener('resize',()=>setTimeout(fit,60));setInterval(fit,1200);setTimeo
   v.addEventListener('webkitbeginfullscreen',()=>{try{v.webkitExitFullscreen()}catch(e){}});
   bar.oninput=()=>{drag=true;bar.style.setProperty('--p',(bar.value/10)+'%');if(v.duration)tm.textContent=tf(bar.value/1000*v.duration)+' / '+tf(v.duration)};bar.onchange=()=>{if(v.duration)v.currentTime=bar.value/1000*v.duration;drag=false};bar.onclick=e=>e.stopPropagation();up()}
  function big(w,on){let bg=document.getElementById('efthbg'),x=document.getElementById('efthx');if(on){if(!bg){bg=document.createElement('div');bg.id='efthbg';bg.onclick=()=>big(document.querySelector('.eflw.efbig'),false);document.body.appendChild(bg)}if(!x){x=document.createElement('button');x.id='efthx';x.type='button';x.setAttribute('aria-label','Fechar');x.textContent='×';x.onclick=()=>big(document.querySelector('.eflw.efbig'),false);document.body.appendChild(x)}if(!w._home){w._home=document.createComment('eflw');w.before(w._home);w._home.parentNode.dataset.efbig='1'}document.body.appendChild(w);w.classList.add('efbig');const v=w.querySelector('video');try{const pr=v.play();pr&&pr.catch(()=>{})}catch(e){}}else{if(w){w.classList.remove('efbig');{const v=w.querySelector('video');try{v.pause();v.currentTime=0;v.load()}catch(e){}}if(w._home){const a=w._home.parentNode;w._home.replaceWith(w);w._home=null;if(a)delete a.dataset.efbig}}if(bg)bg.remove();if(x)x.remove()}}
+ /* 02/01 Rafael: telas sem cartão de vídeo (Campo Harmônico) abrem a aula direto no teatro */
+ window.EFteatro=V=>{let h=document.getElementById('efthhold');if(!h){h=document.createElement('div');h.id='efthhold';h.hidden=true;document.body.appendChild(h)}h.innerHTML='';const w=document.createElement('div');w.className='eflw efsolo';w.innerHTML='<video class="efl" playsinline preload="metadata" controlslist="nofullscreen nodownload noremoteplayback" disablepictureinpicture></video>'+EFCTL;h.appendChild(w);ctl(w);const v=w.firstChild;v.poster=V.poster;v.src=V.src;big(w,true)};
  addEventListener('keydown',e=>{if(e.key==='Escape'){const w=document.querySelector('.eflw.efbig');if(w){e.stopPropagation();big(w,false)}}},true);
  /* 02/01 Rafael (print Pestanas): subtítulo dos acordes numa linha só, reduzindo a letra só quando não cabe */
  function fitSub(){document.querySelectorAll('#v-pestanas .shape small').forEach(e=>{if(!e.offsetWidth)return;e.style.fontSize='';let f=parseFloat(getComputedStyle(e).fontSize),k=0;while(e.scrollWidth>e.clientWidth+1&&f>9&&k++<12){f-=.5;e.style.fontSize=f+'px'}})}
