@@ -7203,12 +7203,18 @@ html .view .acp.efteatro .acvid,html.haslv .view .acp.efteatro .acvid{border:0!i
 }
 /* telas grandes/TV: o conteúdo cresce junto com o topo (mesmo zoom das pílulas) */
 @media (min-width:1800px){html:not(.efaula) main.content:has(>#v-acordes:not([hidden]) .acp.efteatro){max-width:calc(1320px * 1.08)!important}.acp.efteatro .acgrid{zoom:1.08}}
-@media (min-width:2300px){html:not(.efaula) main.content:has(>#v-acordes:not([hidden]) .acp.efteatro){max-width:calc(1320px * 1.4)!important}.acp.efteatro .acgrid{zoom:1.4}}
-@media (min-width:2300px) and (max-height:1199px){.acp.efteatro .acgrid{zoom:1.2}}
-@media (min-width:3000px){html:not(.efaula) main.content:has(>#v-acordes:not([hidden]) .acp.efteatro){max-width:calc(1320px * 1.8)!important}.acp.efteatro .acgrid{zoom:1.8}}
 
 @media (max-width:900px){.acp.efteatro .acgrid{grid-template-columns:1fr!important}.acp.efteatro .acmain,.acp.efteatro .acsug{grid-column:1!important;grid-row:auto!important}.acp.efteatro .efth h2{font-size:24px}}
 </style>
+<style id="efbigscale">/* Rafael 01/01 (monitor ultrawide/TV grande): em telas de 2300px ou mais a página inteira cresce por igual (como um MacBook ampliado), em vez de só o topo crescer e desalinhar */
+@media (min-width:2300px){html:not(.efaula) .efbar,html:not(.efaula) .efh-type,html:not(.efaula) .topbar{zoom:1!important}
+html:not(.efaula) main.content:not(:is(:has(>#v-inicio:not([hidden])),:has(>#v-trilhas:not([hidden])))){zoom:var(--efbz,1.2)}
+/* Início e Trilhas usam a altura da tela (rack 3D): só o topo cresce, com largura para caber */
+html:not(.efaula) main.content:is(:has(>#v-inicio:not([hidden])),:has(>#v-trilhas:not([hidden]))){max-width:calc(1320px * var(--efbz,1.2))!important}
+html:not(.efaula) main.content:is(:has(>#v-inicio:not([hidden])),:has(>#v-trilhas:not([hidden]))) :is(.topbar,.efh-type,.efbar){zoom:var(--efbz,1.2)!important}
+html:not(.efaula) .side{zoom:var(--efbz,1.2)!important}}
+</style>
+<script id="efbigscale-js">(function(){const set=()=>{const z=Math.max(1,Math.min(innerWidth/1440,innerHeight/900,2.4));document.documentElement.style.setProperty('--efbz',z.toFixed(3))};set();addEventListener('resize',set)})();</script>
 <script id="efl1fit-js">/* Rafael 01/01: a largura do vídeo (16:9) é calculada para a altura dele bater com acordes + sugestões, sem faixa preta */
 (function(){let busy=0;function fit(){if(busy)return;busy=1;try{const g=document.querySelector('#v-acordes:not([hidden]) .acp.efteatro .acgrid');if(!g)return;
 const m=g.querySelector('.acmain'),s=g.querySelector('.acsug');if(!m||!s)return;
@@ -7221,16 +7227,36 @@ addEventListener('resize',()=>setTimeout(fit,60));setInterval(fit,1200);setTimeo
 </script>
 <script id="efl1teatro-js">
 (function(){
- window.EF_LISTAVID=window.EF_LISTAVID||{'ac-l1':{src:'https://everfinger.com.br/app/aulas/lista-acordes-1-v1.mp4',poster:'https://everfinger.com.br/app/aulas/lista-acordes-1-capa.jpg',nv:0,k:'Iniciante · Lista 1 de 3'}};
+ window.EF_LISTAVID=window.EF_LISTAVID||{'ac-l1':{src:'https://everfinger.com.br/app/aulas/lista-acordes-1-v1.mp4',poster:'https://everfinger.com.br/app/aulas/lista-acordes-1-capa.jpg',nv:0,k:'Iniciante · Lista 1 de 3'},
+  'ac-l2':{src:'https://everfinger.com.br/app/aulas/lista-acordes-2-v1.mp4',poster:'https://everfinger.com.br/app/aulas/lista-acordes-2-capa.jpg',nv:0,k:'Iniciante · Lista 2 de 3'},
+  'ac-l3':{src:'https://everfinger.com.br/app/aulas/lista-acordes-3-v1.mp4',poster:'https://everfinger.com.br/app/aulas/lista-acordes-3-capa.jpg',nv:1,k:'Intermediário · Lista 3 de 3'},
+  'ac-ab':{src:'https://everfinger.com.br/app/aulas/acordes-abertos-v1.mp4',poster:'https://everfinger.com.br/app/aulas/acordes-abertos-capa.jpg',nv:1,k:'Intermediário'},
+  'ac-9':{src:'https://everfinger.com.br/app/aulas/acordes-9-v1.mp4',poster:'https://everfinger.com.br/app/aulas/acordes-9-capa.jpg',nv:1,k:'Intermediário'},
+  'ac-sus':{src:'https://everfinger.com.br/app/aulas/acordes-sus-v1.mp4',poster:'https://everfinger.com.br/app/aulas/acordes-sus-capa.jpg',nv:1,k:'Intermediário'},
+  'ac-7':{sel:'#c7rsel [aria-pressed=true]',at:'rs',def:'6',v:{'6':{src:'https://everfinger.com.br/app/aulas/setima-6-v1.mp4',poster:'https://everfinger.com.br/app/aulas/setima-6-capa.jpg',nv:2,k:'Avançado · Tônica na 6ª corda'},'5':{src:'https://everfinger.com.br/app/aulas/setima-5-v1.mp4',poster:'https://everfinger.com.br/app/aulas/setima-5-capa.jpg',nv:2,k:'Avançado · Tônica na 5ª corda'},'4':{src:'https://everfinger.com.br/app/aulas/setima-4-v1.mp4',poster:'https://everfinger.com.br/app/aulas/setima-4-capa.jpg',nv:2,k:'Avançado · Tônica na 4ª corda'}}},
+  'pe-mov':{sel:'#sform [aria-pressed=true]',at:'v',def:'Mi',v:{'Mi':{src:'https://everfinger.com.br/app/aulas/pestana-mi-v1.mp4',poster:'https://everfinger.com.br/app/aulas/pestana-mi-capa.jpg',nv:1,k:'Pestanas',t:'Forma de Mi'},'Lá':{src:'https://everfinger.com.br/app/aulas/pestana-la-v1.mp4',poster:'https://everfinger.com.br/app/aulas/pestana-la-capa.jpg',nv:1,k:'Pestanas',t:'Forma de Lá'}}},
+  'pe-caged':{src:'https://everfinger.com.br/app/aulas/caged-v1.mp4',poster:'https://everfinger.com.br/app/aulas/caged-capa.jpg',nv:2,k:'Avançado',t:'CAGED'}};
  const _DL='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10M6 9l4 4 4-4M4 16h12"/></svg>';
  const _PR='<svg viewBox="0 0 20 20"><path d="M6 3.5l11 6.5-11 6.5z" fill="currentColor"/></svg>';
  const NC=['#7fe3a5','#3fa8e8','#ef5b77'];
- function run(){Object.keys(window.EF_LISTAVID).forEach(id=>{const V=window.EF_LISTAVID[id],slot=document.querySelector('.video[data-vslot="'+id+'"]');if(!slot)return;const P=slot.closest('.acp'),G=slot.closest('.acgrid');if(!P||!G)return;
+ function pick(V){if(!V.v)return V;const c=document.querySelector(V.sel),k=(c&&c.dataset[V.at]in V.v)?c.dataset[V.at]:V.def;return V.v[k]}
+ /* 02/01 Rafael: o formato teatro saiu; em todas as telas (Lista 1 também) o vídeo entra no cartão "Exemplo dos acordes", no mesmo lugar (acordes e sugestões não mudam) */
+ function card(id,V,slot){const a=slot.parentElement;let w=a.querySelector(':scope>.eflw');if(!w){w=document.createElement('div');w.className='eflw';w.innerHTML='<video class="efl" controls playsinline preload="metadata"></video>';a.insertBefore(w,slot)}
+  const v=w.firstChild;if(v.dataset.src!==V.src){v.dataset.src=V.src;if(!v.paused)v.pause();v.poster=V.poster;v.src=V.src}}
+ function run(){Object.keys(window.EF_LISTAVID).forEach(id=>{const V=pick(window.EF_LISTAVID[id]),slot=document.querySelector('.video[data-vslot="'+id+'"]');if(!slot||!V)return;card(id,V,slot);return;const P=slot.closest('.acp'),G=slot.closest('.acgrid');if(!P||!G)return;
   P.classList.add('efteatro');
   if(!slot.querySelector('video.efl')){const v=document.createElement('video');v.className='efl';v.controls=true;v.playsInline=true;v.preload='metadata';v.poster=V.poster;v.src=V.src;slot.appendChild(v)}
   if(!G.querySelector('.efth')){const h=document.createElement('div');h.className='efth';h.style.setProperty('--n',NC[V.nv||0]);const t=(P.querySelector(':scope>h3')||{}).textContent||'';
    h.innerHTML='<div><small>'+V.k+'</small><h2>'+t+'</h2></div><div class="bt matrow" data-dyn="vs:'+id+'"><button type="button" class="matbtn">'+_DL+'<span>Áudio e PDF</span></button></div>';G.insertBefore(h,G.querySelector('.acmain'))}})}
+ document.addEventListener('click',e=>{if(e.target.closest('#c7rsel,#sform'))setTimeout(run,30)});
  if(document.readyState==='loading')addEventListener('DOMContentLoaded',run);else run();setInterval(run,1200);
 })();
 </script>
+<style id="efcardvid">/* 02/01: vídeo no cartão "Exemplo dos acordes" (16:9, sem faixa preta) */
+.acvid>.eflw{width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;margin:6px 0 10px}
+.acvid>.eflw>video{display:block;width:100%;height:100%;object-fit:cover;background:#000}
+.acvid:has(>.eflw)>.video[data-vslot]{display:none!important}
+.acvid:has(>.eflw){height:auto!important;max-height:none!important;align-self:start!important}
+.acvid>.eflw{flex:none!important;min-height:0}
+</style>
 </body></html>
