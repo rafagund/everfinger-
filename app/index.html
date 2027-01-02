@@ -6207,6 +6207,26 @@ html body main.content .view .matbtn.chvbtn:hover{background:#fff!important;box-
  add();setInterval(add,1000);
 })();
 </script>
+<style id="efbonhi">/* 02/01 Rafael: Aulas bônus com o mesmo destaque do "Assistir às aulas" (branco sólido + brilho ao abrir) */
+html body .topbar .tbR .efbon{background:#FAF9F5!important;color:#1f1e1b!important;font-weight:600!important;box-shadow:0 0 0 1px rgba(255,255,255,.9),0 6px 22px rgba(255,255,255,.12)!important;margin-right:6px}
+html body .topbar .tbR .efbon:hover{background:#fff!important;color:#000!important}
+html body .topbar .tbR .efbon svg{opacity:1!important}
+.efbon::after,.efbonm::after,.efbontab .efbtic::after{content:"";position:absolute;inset:0;border-radius:inherit;animation:chvpulse 2.2s ease-out .8s 4;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.efbon::after,.efbonm::after,.efbontab .efbtic::after{animation:none}}
+.efbonm{display:none;position:relative;width:30px;height:30px;border-radius:50%;border:0;background:#FAF9F5;color:#1f1e1b;place-items:center;padding:0;cursor:pointer;flex:none;box-shadow:0 4px 16px rgba(255,255,255,.14)}
+.efbonm svg{width:12px;height:12px;margin-left:2px;fill:currentColor}
+@media (max-width:600px){.side>.brand>.efbonm{display:grid;margin-left:auto;margin-right:8px}.side>.brand>.efbonm+.lgbtn{margin-left:0!important}}
+</style>
+<script id="efbonhi-js">
+(()=>{const add=()=>{const br=document.querySelector('.side>.brand'),lg=br&&br.querySelector('.lgbtn');if(!br||!lg||br.querySelector('.efbonm'))return;const b=document.createElement('button');b.type='button';b.className='efbonm';b.title='Aulas bônus';b.setAttribute('aria-label','Aulas bônus');b.innerHTML='<svg viewBox="0 0 20 20"><path d="M6 3.5l11 6.5-11 6.5z"/></svg>';b.addEventListener('click',e=>{e.stopPropagation();const o=document.querySelector('.topbar .tbR .efbon');o&&o.click()});lg.before(b)};add();setInterval(add,1500)})();
+</script>
+<style id="efbontab">/* opção B: Aulas bônus também no menu principal, logo depois do Início */
+.tabs>.efbontab .efbtic{position:relative;width:30px;height:30px;border-radius:50%;background:#FAF9F5;color:#1f1e1b;display:grid;place-items:center;flex:none}
+.tabs>.efbontab .efbtic svg{width:12px!important;height:12px!important;margin-left:2px;fill:currentColor!important;stroke:none!important}
+</style>
+<script id="efbontab-js">
+(()=>{const add=()=>{const T=document.querySelector('.tabs'),ini=T&&T.querySelector('[data-tab=inicio]');if(!ini||T.querySelector('.efbontab'))return;const b=document.createElement('button');b.type='button';b.className='efbontab';b.setAttribute('role','tab');b.setAttribute('aria-selected','false');b.title='Aulas bônus';b.innerHTML='<span class="efbtic"><svg viewBox="0 0 20 20"><path d="M6 3.5l11 6.5-11 6.5z"/></svg></span><span class="tl">Bônus</span>';b.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();const o=document.querySelector('.topbar .tbR .efbon');o&&o.click()},true);const nx=ini.nextElementSibling&&ini.nextElementSibling.id==='rlist'?ini.nextElementSibling:ini;nx.after(b)};add();setInterval(add,1500)})();
+</script>
 <script id="efir">
 /* Rafael 25/12: QR codes da apostila abrem o app direto na parte a estudar: https://everfinger.com.br/app/#ir=ID
    IDs = ids das TRILHAS (l1, l2, c7, pest, country...) + secoes (acordes, ritmos, escalas, repertorio, trilhas...) + extras abaixo.
