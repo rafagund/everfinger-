@@ -6234,6 +6234,24 @@ html[data-ui=light] .tabs>.efbontab .efbtw svg .efbtp{fill:#c8900a;stroke:#c8900
 <script id="efbontab-js">
 (()=>{const add=()=>{const T=document.querySelector('.tabs'),ini=T&&T.querySelector('[data-tab=inicio]');if(!ini||T.querySelector('.efbontab'))return;const b=document.createElement('button');b.type='button';b.className='efbontab';b.setAttribute('role','tab');b.setAttribute('aria-selected','false');b.title='Aulas bônus';b.innerHTML='<span class="efbtw"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3.2"/><path class="efbtp" d="M10.3 9.3v5.4l4.5-2.7z" stroke-width="1.2"/></svg><i class="efbtdot"></i></span><span class="tl">Bônus</span>';b.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();const o=document.querySelector('.topbar .tbR .efbon');o&&o.click()},true);const nx=ini.nextElementSibling&&ini.nextElementSibling.id==='rlist'?ini.nextElementSibling:ini;nx.after(b)};add();setInterval(add,1500)})();
 </script>
+<style id="efded">/* 02/01 Rafael: nos dedilhados o vídeo ocupa a área de cima (capa + Assistir, abre no teatro) e a fórmula fica embaixo */
+html[data-vt=arpejo] #v-ritmos .vapr:has(.efded){grid-template-columns:minmax(0,640px)!important;justify-content:center}
+html[data-vt=arpejo] #v-ritmos .vcol:has(.efded)>h3.vah{display:none}
+.video>.efded{position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;border:1px solid var(--line,rgba(255,255,255,.1));cursor:pointer;box-sizing:border-box}
+html.haslv .video>.efded{border-bottom:3px solid var(--lvc)}
+.video>.efded>img{display:block;width:100%;height:100%;object-fit:cover}
+.video>.efded>.efplay{position:absolute;left:50%;transform:translateX(-50%);bottom:16px;height:38px;padding:0 16px 0 12px;border-radius:999px;display:flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.22);background:rgba(12,12,12,.55);color:#fff;font:600 13px/1 Inter,system-ui,sans-serif;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer;transition:background .2s}
+.video>.efded:hover>.efplay{background:rgba(255,255,255,.92);color:#111}
+.video>.efded>.efplay svg{width:16px;height:16px}
+</style>
+<script id="efded-js">
+(()=>{const U='https://everfinger.com.br/app/aulas/',M={arpejo4:'dedilhado-p-i-m-a',arpejo3:'dedilhado-3-4',arpejopmai:'dedilhado-corda-dupla',dedilhado:'dedilhado-variacao-1'};
+ const fix=()=>{if(document.documentElement.dataset.vt!=='arpejo')return;const el=document.getElementById('video');if(!el)return;const f=M[el.dataset.vid];if(!f)return;const c=el.querySelector(':scope>.efded');if(c&&c.dataset.f===f)return;
+  el.innerHTML='<div class="efded" data-f="'+f+'" role="button" tabindex="0" aria-label="Assistir ao vídeo"><img alt="" src="'+U+f+'-capa.jpg"><button type="button" class="efplay" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><span>Assistir</span></button></div>'};
+ document.addEventListener('click',e=>{const c=e.target.closest('.video>.efded');if(!c)return;e.preventDefault();e.stopPropagation();window.EFteatro&&EFteatro({src:U+c.dataset.f+'-v1.mp4',poster:U+c.dataset.f+'-capa.jpg'})},true);
+ document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.video>.efded')){e.preventDefault();e.target.click()}});
+ const go=()=>{const el=document.getElementById('video');if(!el){setTimeout(go,500);return}new MutationObserver(fix).observe(el,{childList:true,attributes:true,attributeFilter:['data-vid']});new MutationObserver(fix).observe(document.documentElement,{attributes:true,attributeFilter:['data-vt']});fix()};go();setInterval(fix,1500)})();
+</script>
 <script id="efir">
 /* Rafael 25/12: QR codes da apostila abrem o app direto na parte a estudar: https://everfinger.com.br/app/#ir=ID
    IDs = ids das TRILHAS (l1, l2, c7, pest, country...) + secoes (acordes, ritmos, escalas, repertorio, trilhas...) + extras abaixo.
