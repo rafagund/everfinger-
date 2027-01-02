@@ -4954,8 +4954,8 @@ function compact0(V,fromResize){if(!V||SKIP.includes(V.id))return;const hd=V.que
  if(V.id==='v-ritmos'){if(hd.style.height)hd.style.cssText='';const nx=hd.nextElementSibling;if(nx)nx.style.marginTop=''}
  V.style.marginTop='';const el=hd,cur=()=>parseFloat(el.style.marginTop)||0;
  for(let k=0;k<4;k++){const want=bar?bar.getBoundingClientRect().bottom+(row?22:4):30;
-  const at=row?row.getBoundingClientRect().top:hd.getBoundingClientRect().bottom;const d=at-want;if(Math.abs(d)<1)break;el.style.marginTop=(cur()-d)+'px'}
- if(bar&&bar.offsetHeight){const cv=()=>parseFloat(V.style.marginTop)||0;for(let k=0;k<3;k++){const d=bar.getBoundingClientRect().top+scrollY-T;if(Math.abs(d)<1)break;V.style.marginTop=(cv()-d)+'px'}const tb=document.querySelector('.topbar');if(tb)tb.classList.add('tbhide')}
+  const at=row?row.getBoundingClientRect().top:hd.getBoundingClientRect().bottom;const d=at-want;if(Math.abs(d)<1)break;el.style.marginTop=(cur()-d/(+getComputedStyle(document.querySelector('main.content')).zoom||1))+'px'}
+ if(bar&&bar.offsetHeight){const cv=()=>parseFloat(V.style.marginTop)||0;for(let k=0;k<3;k++){const d=bar.getBoundingClientRect().top+scrollY-T;if(Math.abs(d)<1)break;V.style.marginTop=(cv()-d/(+getComputedStyle(document.querySelector('main.content')).zoom||1))+'px'}const tb=document.querySelector('.topbar');if(tb)tb.classList.add('tbhide')}
  V.classList.add('efcmp');if(!bar){const tb=document.querySelector('.topbar');if(tb)tb.classList.add('tbhide')}document.documentElement.style.setProperty('--efbg',getComputedStyle(document.body).backgroundColor);
  if(!fromResize&&!busy){busy=true;dispatchEvent(new Event('resize'));busy=false}}
 window.EFCompact=()=>compact(vis());window.EFDirect=()=>[420,1000,1400].forEach(t=>setTimeout(window.EFCompact,t));
@@ -5960,7 +5960,7 @@ window.EFDocTop=el=>{let y=0,e=el;while(e){y+=e.offsetTop;e=e.offsetParent}retur
 (()=>{const v=document.getElementById('v-repertorio');if(!v)return;
 const fix=()=>{if(v.hidden||!v.classList.contains('efcmp'))return;const f=v.querySelector(':scope>.rp-filt'),rc=v.querySelector('#rp-rit .chip');if(!f||!rc||!rc.offsetHeight)return;
  const T=(window.EFTOP?EFTOP():20)+4,ps=f.style.getPropertyValue('position'),pp=f.style.getPropertyPriority('position');f.style.setProperty('position','static','important');
- for(let k=0;k<5;k++){const d=EFDocTop(rc)-T;if(Math.abs(d)<1)break;const cur=parseFloat(f.style.marginTop)||0;const nv=Math.min(0,cur-d);if(nv===cur)break;f.style.setProperty('margin-top',nv+'px','important')}
+ for(let k=0;k<5;k++){const d=EFDocTop(rc)-T;if(Math.abs(d)<1)break;const cur=parseFloat(f.style.marginTop)||0;const nv=Math.min(0,cur-d/(+getComputedStyle(document.querySelector('main.content')).zoom||1));if(nv===cur)break;f.style.setProperty('margin-top',nv+'px','important')}
  if(ps)f.style.setProperty('position',ps,pp);else f.style.removeProperty('position')};
 window.EFRpFix=fix;setInterval(fix,600);addEventListener('resize',()=>setTimeout(fix,60));v.addEventListener('animationend',fix)})();</script>
 <style id="efnotim">/* Rafael 26/12: funcao Timbre excluida (som unico OM-28) */html body .side .tmbox.tmin,html body .tmbox,.timrow,.tim{display:none!important}</style>
@@ -7212,7 +7212,10 @@ html:not(.efaula) main.content:not(:is(:has(>#v-inicio:not([hidden])),:has(>#v-t
 /* Início e Trilhas usam a altura da tela (rack 3D): só o topo cresce, com largura para caber */
 html:not(.efaula) main.content:is(:has(>#v-inicio:not([hidden])),:has(>#v-trilhas:not([hidden]))){max-width:calc(1320px * var(--efbz,1.2))!important}
 html:not(.efaula) main.content:is(:has(>#v-inicio:not([hidden])),:has(>#v-trilhas:not([hidden]))) :is(.topbar,.efh-type,.efbar){zoom:var(--efbz,1.2)!important}
-html:not(.efaula) .side{zoom:var(--efbz,1.2)!important}}
+html:not(.efaula) .side{zoom:var(--efbz,1.2)!important}
+/* 02/01: Metrônomo e Afinador cabem na tela com o zoom (100vh não desconta o zoom) */
+html:not(.efaula) .mp{height:clamp(380px,calc(100vh/var(--efbz,1.2) - 262px),700px)!important}
+html:not(.efaula) .hs{--hh:clamp(400px,calc(100vh/var(--efbz,1.2) - 262px),720px)!important}}
 </style>
 <script id="efbigscale-js">(function(){const set=()=>{const z=Math.max(1,Math.min(innerWidth/1440,innerHeight/900,2.4));document.documentElement.style.setProperty('--efbz',z.toFixed(3))};set();addEventListener('resize',set)})();</script>
 <script id="efl1fit-js">/* Rafael 01/01: a largura do vídeo (16:9) é calculada para a altura dele bater com acordes + sugestões, sem faixa preta */
