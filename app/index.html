@@ -2802,7 +2802,7 @@ v.innerHTML='<div class="head"><div style="display:grid;gap:8px"><div class="eyb
 '<div class="prrow"><button class="practice" id="cgpract"><svg viewBox="0 0 20 20"><path d="M6 3.5l11 6.5-11 6.5z" fill="currentColor"/></svg>Praticar</button></div>';
 main.appendChild(v);
 const $c=q=>v.querySelector(q);
-function neck(){const W=1100,FR=15,ML=58,MR=2,top=58,sh=34,H=top+5*sh+58,fw=(W-ML-MR)/(FR+.6),X=f=>f===0?ML+fw*.3:ML+fw*.6+(f-.5)*fw,Y=k=>top+k*sh,XF=f=>ML+fw*.6+f*fw;
+function neck(){const W=1100,FR=15,ML=58,MR=2,top=58,sh=28,H=top+5*sh+58,fw=(W-ML-MR)/(FR+.6),X=f=>f===0?ML+fw*.3:ML+fw*.6+(f-.5)*fw,Y=k=>top+k*sh,XF=f=>ML+fw*.6+f*fw;
  const RN=['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV'];const G={id:'rvc',n:ML+fw*.6,f:FR,fw,y:top,sh,m:17,a:ML-4,z:W};let o=rvWood(G);
  const L=list().filter(x=>sel<0||x.i===sel),occ=[];L.forEach(x=>{(sel>=0?[x.n]:[x.n,x.n+12]).forEach(n=>{const fr=x.s.rel.map(r=>r===null?null:n+r);if(Math.max(...fr.filter(y=>y!==null))<=FR)occ.push({...x,n,fr,dup:n!==x.n})})});
  occ.forEach(o2=>{const v2=o2.fr.filter(y=>y!==null),lo=Math.min(...v2),hi=Math.max(...v2),x0=lo===0?ML-4:XF(Math.max(0,lo-1))+2,x1=XF(hi)-2,on=sel===o2.i;
@@ -6164,7 +6164,15 @@ new MutationObserver(()=>{cur=null;settle()}).observe(document.documentElement,{
 /* Repertório: the "Pronta para você" / "Falta praticar" tags came up to 1.2 s after the list was redrawn, so the cards shrank and grew. Tag them right away. */
 const out=document.getElementById('rp-out');if(out){const g=()=>(window.EFPolls||[]).filter(f=>f.name==='guide');new MutationObserver(()=>{g().forEach(f=>{try{f()}catch(e){}})}).observe(out,{childList:true})}})();</script>
 <style id="eflapract">/* Rafael 30/12: Praticar nos Acordes Abertos; no celular, espaço no fim para o botão não ficar sobre o vídeo */@media (max-width:900px){#v-acordes .acp:has(#lapract){padding-bottom:84px}}</style>
-<script id="efir">
+<style id="efc7pill">/* Rafael 02/01: barras Tônica e Tônica na corda na mesma altura da pílula Aula de cima */
+html body main.content #v-acordes .controls>.f:has(>#c7rsel),html body main.content #v-acordes .controls:has(#c7rsel)>label.f:has(#c7root){gap:14px!important;height:46px!important;padding:0 6px 0 18px!important;border-radius:14px!important;font-size:14px!important}
+html body main.content #v-acordes .controls>.f:has(>#c7rsel)>.mmlab{font-size:14px!important}
+html body main.content #v-acordes #c7rsel .chip{min-width:42px!important;height:34px!important;padding:0 11px!important;font-size:13px!important}
+html body main.content #v-acordes #c7root{height:34px!important;padding:0 34px 0 14px!important;font-size:13px!important}
+html body main.content #v-acordes .controls:has(#c7rsel){gap:16px!important}
+html body main.content #v-caged .cg-ctl>.f{gap:14px!important;height:46px!important;padding:0 6px 0 18px!important;border-radius:14px!important;font-size:14px!important}
+html body main.content #v-caged #cg-keys .chip{min-width:36px!important;height:34px!important;padding:0 9px!important;font-size:13px!important}
+</style><script id="efir">
 /* Rafael 25/12: QR codes da apostila abrem o app direto na parte a estudar: https://everfinger.com.br/app/#ir=ID
    IDs = ids das TRILHAS (l1, l2, c7, pest, country...) + secoes (acordes, ritmos, escalas, repertorio, trilhas...) + extras abaixo.
    Sem login: guarda o ID, mostra o login e vai para a parte depois de entrar. ID desconhecido: Inicio. O cadeado de nivel continua valendo. */
@@ -7287,7 +7295,7 @@ html.haslv .view .acgrid>.acsug{box-shadow:inset 0 -3px 0 var(--lvc),inset 0 0 0
 html.haslv[data-ui=light] .view .acgrid>.acsug{box-shadow:inset 0 -3px 0 var(--lvc),inset 0 0 0 1px rgba(0,0,0,.08)!important}
 .eflw>video{display:block;width:100%;height:100%;object-fit:cover;background:#000}
 .eflw:not(.efbig){cursor:pointer}
-.eflw>.efplay{position:absolute;left:16px;bottom:16px;height:38px;padding:0 16px 0 12px;border-radius:999px;display:flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.22);background:rgba(12,12,12,.55);color:#fff;font-family:inherit;font-size:13px;font-weight:600;line-height:1;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer;transition:background .2s,color .2s,border-color .2s;z-index:2}
+.eflw>.efplay{position:absolute;left:50%;transform:translateX(-50%);bottom:16px;height:38px;padding:0 16px 0 12px;border-radius:999px;display:flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.22);background:rgba(12,12,12,.55);color:#fff;font-family:inherit;font-size:13px;font-weight:600;line-height:1;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer;transition:background .2s,color .2s,border-color .2s;z-index:2}
 .eflw>.efplay svg{width:16px;height:16px}
 .eflw:not(.efbig):hover>.efplay{background:#fff;color:#000;border-color:#fff}
 .eflw.efbig>.efplay{display:none}
