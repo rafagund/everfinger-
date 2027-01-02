@@ -6265,11 +6265,17 @@ html[data-vt=ritmos] #v-ritmos .vapr:has(.efded) .vcol>h3.vah{display:none}
 html[data-vt=ritmos] #v-ritmos .vapr:has(.efded) .aprc .at small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.35}
 html.haslv[data-vt=ritmos] #v-ritmos .vapr:has(.efded)>.acol>.aprc{border-right-width:1px;border-bottom:3px solid var(--lvc)}
 @media(max-width:900px){html[data-vt=ritmos] #v-ritmos .vapr:has(.efded){grid-template-columns:minmax(0,1fr)!important}}
+html[data-vt=ritmos] .video>.efded{container-type:inline-size}
+.video>.efded>.efrnm{position:absolute;left:0;right:0;top:62.5%;height:17%;background:#0a0a0a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.3cqw;pointer-events:none}
+.video>.efded>.efrnm>b{font:800 6.6cqw/1 Inter,system-ui,sans-serif;letter-spacing:.01em;color:#fff;text-shadow:0 0 3cqw color-mix(in srgb,var(--lvc,#f5c542) 45%,transparent)}
+@container (max-width:520px){.video>.efded>.efrnm{top:60%;height:15%;gap:1cqw}.video>.efded>.efrnm>b{font-size:6cqw}.video>.efded>.efplay{bottom:7px;height:30px;font-size:12px;padding:0 12px 0 9px}}
+html[data-ui=light] .video>.efded>.efrnm{filter:invert(1) hue-rotate(180deg)}
+.video>.efded>.efrnm>i{display:block;width:7cqw;height:.55cqw;min-height:3px;border-radius:9px;background:var(--lvc,#f5c542)}
 </style>
 <script id="efrit-js">
-(()=>{const U='https://everfinger.com.br/app/aulas/',M={country:'ritmo-country',valsa:'ritmo-valsa',guarania:'ritmo-guarania',rock:'ritmo-rock',worship:'ritmo-pop',fox:'ritmo-fox',funk:'ritmo-funk',reggae:'ritmo-reggae',balada:'ritmo-balada',baiao:'ritmo-baiao',vanera:'ritmo-vanera-2',arrocha:'ritmo-arrocha',bossa:'ritmo-bossa-nova'};
+(()=>{const N={country:'Country',valsa:'Valsa',guarania:'Guarânia',rock:'Rock',worship:'Pop',fox:'Fox',funk:'Funk',reggae:'Reggae',balada:'Balada',baiao:'Baião',vanera:'Vanera',arrocha:'Arrocha',bossa:'Bossa Nova'};const U='https://everfinger.com.br/app/aulas/',M={country:'ritmo-country',valsa:'ritmo-valsa',guarania:'ritmo-guarania',rock:'ritmo-rock',worship:'ritmo-pop',fox:'ritmo-fox',funk:'ritmo-funk',reggae:'ritmo-reggae',balada:'ritmo-balada',baiao:'ritmo-baiao',vanera:'ritmo-vanera-2',arrocha:'ritmo-arrocha',bossa:'ritmo-bossa-nova'};
  const fix=()=>{if(document.documentElement.dataset.vt!=='ritmos')return;const el=document.getElementById('video');if(!el)return;const f=M[el.dataset.vid];if(!f)return;const c=el.querySelector(':scope>.efded');if(c&&c.dataset.f===f)return;
-  el.innerHTML='<div class="efded" data-f="'+f+'" role="button" tabindex="0" aria-label="Assistir ao vídeo"><img alt="" src="'+U+f+'-capa.jpg"><button type="button" class="efplay" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><span>Assistir</span></button></div>'};
+  el.innerHTML='<div class="efded" data-f="'+f+'" role="button" tabindex="0" aria-label="Assistir ao vídeo"><img alt="" src="'+U+f+'-capa.jpg"><div class="efrnm" data-noi18n><b>'+N[el.dataset.vid]+'</b><i></i></div><button type="button" class="efplay" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><span>Assistir</span></button></div>'};
  const go=()=>{const el=document.getElementById('video');if(!el){setTimeout(go,500);return}new MutationObserver(fix).observe(el,{childList:true,attributes:true,attributeFilter:['data-vid']});new MutationObserver(fix).observe(document.documentElement,{attributes:true,attributeFilter:['data-vt']});fix()};go();setInterval(fix,1500)})();
 </script>
 <script id="efir">
