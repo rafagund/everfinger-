@@ -6173,7 +6173,7 @@ html body main.content #v-acordes .controls:has(#c7rsel){gap:16px!important}
 html body main.content #v-caged .cg-ctl>.f{gap:14px!important;height:46px!important;padding:0 6px 0 18px!important;border-radius:14px!important;font-size:14px!important}
 html body main.content #v-caged #cg-keys .chip{min-width:36px!important;height:34px!important;padding:0 9px!important;font-size:13px!important}
 </style><style id="efchvid">/* 02/01 Rafael: botão Videoaulas no Campo Harmônico, lista das 8 aulas, abre no teatro */
-.chvbtn{margin-left:10px!important}
+.chvbtn{margin-right:10px!important}
 .chvmenu{min-width:300px!important;max-height:calc(100vh - 24px);overflow:auto}
 .chvmenu .chvg{font:600 11px Inter,system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#77776f;padding:10px 10px 4px}
 .chvmenu .chvg:first-of-type{padding-top:4px}
@@ -6183,6 +6183,14 @@ html body main.content #v-caged #cg-keys .chip{min-width:36px!important;height:3
 .chvmenu .matit{padding:6px 10px!important}.chvmenu .mati{width:28px!important;height:28px!important}.chvmenu .chvg{padding:8px 10px 2px!important}
 .chvmenu .mati svg{fill:currentColor;stroke:none;width:13px;height:13px;margin-left:2px}
 .eflw.efsolo{aspect-ratio:16/9}
+/* 02/01 Rafael: mais destaque no botão Videoaulas (é o caminho direto para a aula) */
+html body main.content .view .matbtn.chvbtn{position:relative;background:#FAF9F5!important;color:#1f1e1b!important;box-shadow:0 0 0 1px rgba(255,255,255,.9),0 6px 22px rgba(255,255,255,.12)!important;font-weight:600;padding:0 20px 0 14px}
+html body main.content .view .matbtn.chvbtn:hover{background:#fff!important;box-shadow:0 0 0 1px #fff,0 8px 28px rgba(255,255,255,.22)!important}
+.chvbtn .chvpl{width:22px;height:22px;border-radius:50%;background:#1f1e1b;color:#FAF9F5;display:grid;place-items:center;flex:none}
+.chvbtn .chvpl svg{width:10px!important;height:10px!important;margin-left:1px;fill:currentColor!important;stroke:none!important}
+.chvbtn::after{content:"";position:absolute;inset:-1px;border-radius:inherit;box-shadow:0 0 0 0 rgba(250,249,245,.55);animation:chvpulse 2.2s ease-out 0.6s 4;pointer-events:none}
+@keyframes chvpulse{0%{box-shadow:0 0 0 0 rgba(250,249,245,.5)}80%,100%{box-shadow:0 0 0 12px rgba(250,249,245,0)}}
+@media (prefers-reduced-motion:reduce){.chvbtn::after{animation:none}}
 </style>
 <script id="efchvid-js">
 (()=>{const U='https://everfinger.com.br/app/aulas/',M=[['M','Maior','campo-maior','Dó maior'],['mn','Menor natural','campo-menor','Lá menor'],['mh','Menor harmônico','campo-menor-harmonico','Lá menor harmônico'],['mm','Menor melódico','campo-menor-melodico','Lá menor melódico']],K=[['3','Tríades','triades'],['4','Tétrades','tetrades']];
@@ -6195,7 +6203,7 @@ html body main.content #v-caged #cg-keys .chip{min-width:36px!important;height:3
   menu.addEventListener('click',e=>{const it=e.target.closest('[data-f]');if(!it)return;const f=it.dataset.f;close();window.EFteatro&&EFteatro({src:U+f+'-v1.mp4',poster:U+f+'-capa.jpg'})})}
  document.addEventListener('click',e=>{const b=e.target.closest('.chvbtn');if(b){e.stopPropagation();menu?close():open(b);return}if(menu&&!e.target.closest('.chvmenu'))close()},true);
  addEventListener('keydown',e=>{if(e.key==='Escape')close()});let W0=innerWidth,Y0=0;addEventListener('resize',()=>{if(Math.abs(innerWidth-W0)>40)close()});addEventListener('scroll',()=>{if(menu&&Math.abs(scrollY-Y0)>60)close()},true);
- function add(){const v=document.getElementById('v-quintas');if(!v)return;const mb=v.querySelector('.matrow .matbtn');if(!mb||mb.parentElement.querySelector('.chvbtn'))return;const b=document.createElement('button');b.type='button';b.className='matbtn chvbtn';b.innerHTML='<svg viewBox="0 0 20 20"><path d="M6 3.5l11 6.5-11 6.5z" fill="currentColor" stroke="none"/></svg><span>Videoaulas</span>';mb.after(b)}
+ function add(){const v=document.getElementById('v-quintas');if(!v)return;const mb=v.querySelector('.matrow .matbtn');if(!mb||mb.parentElement.querySelector('.chvbtn'))return;const b=document.createElement('button');b.type='button';b.className='matbtn chvbtn';b.innerHTML='<span class="chvpl"><svg viewBox="0 0 20 20"><path d="M6 3.5l11 6.5-11 6.5z"/></svg></span><span>Assistir às aulas</span>';mb.before(b)}
  add();setInterval(add,1000);
 })();
 </script>
