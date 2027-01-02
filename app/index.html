@@ -7175,8 +7175,43 @@ html .view .acp.efteatro .acvid,html.haslv .view .acp.efteatro .acvid{border:0!i
 .acp.efteatro .efth .bt svg{width:16px;height:16px}
 .acp.efteatro .acmain{grid-column:1!important;grid-row:3!important;align-self:stretch}
 .acp.efteatro .acsug{grid-column:2!important;grid-row:3!important;align-self:stretch!important;margin:0!important}
+/* Rafael 01/01 (monitor grande): as pílulas do topo cabem na largura do conteúdo quando o topo recebe zoom */
+@media (min-width:1800px){html body .efh-type.efbar>.efh-vid,html body .efh-type.efbar>.efh-lv{width:min(calc(var(--efW,430px)*.86),calc(50% - 8px))!important}}
+/* Rafael 01/01: acordes + sugestões à esquerda, vídeo à direita com a mesma altura dos dois (topo e base alinhados). Uma página só, sem camadas */
+@media (min-width:901px){
+.acp.efteatro .acgrid{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)!important;grid-template-rows:auto auto 1fr!important;gap:18px 22px!important;align-items:start!important}
+.acp.efteatro .acvid{grid-column:2!important;grid-row:2/4!important;width:100%!important;align-self:start!important;margin-top:0!important;height:auto!important}
+.acp.efteatro .acvid video{object-fit:cover!important}
+.acp.efteatro .acsug{padding-top:14px!important;padding-bottom:6px!important}
+.acp.efteatro .acsug .arow{padding-top:4px!important;padding-bottom:4px!important}
+.acp.efteatro .acmain .shape{padding-top:12px!important;padding-bottom:10px!important}
+.acp.efteatro .acmain .shape>b{font-size:25px!important}
+.acp.efteatro .acsug .ai{width:30px!important;height:30px!important;flex-basis:30px!important}
+.acp.efteatro .efth{grid-column:1!important;grid-row:1!important;width:100%!important;align-self:start!important;margin-top:0!important}
+.acp.efteatro .acmain{grid-column:1!important;grid-row:2!important;align-self:start!important}
+.acp.efteatro .acsug{grid-column:1!important;grid-row:3!important;align-self:start!important}
+.acp.efteatro .acmain .shapes{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important}
+.acp.efteatro .acmain .shape{padding-left:10px!important;padding-right:10px!important;min-width:0!important}
+.acp.efteatro .acmain .shape svg{width:100%!important;max-width:82px!important;height:auto!important;justify-self:center!important}
+}
+/* telas grandes/TV: o conteúdo cresce junto com o topo (mesmo zoom das pílulas) */
+@media (min-width:1800px){html:not(.efaula) main.content:has(>#v-acordes:not([hidden]) .acp.efteatro){max-width:calc(1320px * 1.08)!important}.acp.efteatro .acgrid{zoom:1.08}}
+@media (min-width:2300px){html:not(.efaula) main.content:has(>#v-acordes:not([hidden]) .acp.efteatro){max-width:calc(1320px * 1.4)!important}.acp.efteatro .acgrid{zoom:1.4}}
+@media (min-width:2300px) and (max-height:1199px){.acp.efteatro .acgrid{zoom:1.2}}
+@media (min-width:3000px){html:not(.efaula) main.content:has(>#v-acordes:not([hidden]) .acp.efteatro){max-width:calc(1320px * 1.8)!important}.acp.efteatro .acgrid{zoom:1.8}}
+
 @media (max-width:900px){.acp.efteatro .acgrid{grid-template-columns:1fr!important}.acp.efteatro .acmain,.acp.efteatro .acsug{grid-column:1!important;grid-row:auto!important}.acp.efteatro .efth h2{font-size:24px}}
 </style>
+<script id="efl1fit-js">/* Rafael 01/01: a largura do vídeo (16:9) é calculada para a altura dele bater com acordes + sugestões, sem faixa preta */
+(function(){let busy=0;function fit(){if(busy)return;busy=1;try{const g=document.querySelector('#v-acordes:not([hidden]) .acp.efteatro .acgrid');if(!g)return;
+const m=g.querySelector('.acmain'),s=g.querySelector('.acsug');if(!m||!s)return;
+if(innerWidth<901){g.style.removeProperty('grid-template-columns');const v0=g.querySelector('.acvid .video');if(v0){v0.style.removeProperty('height');v0.style.removeProperty('aspect-ratio')}return}
+const gw=g.clientWidth,gap=parseFloat(getComputedStyle(g).columnGap)||22;let W=0;
+for(let i=0;i<5;i++){const H=(s.offsetTop+s.offsetHeight)-m.offsetTop;let w=Math.round(H*16/9);w=Math.max(Math.round((gw-gap)*.45),Math.min(w,Math.round((gw-gap)*.64)));if(Math.abs(w-W)<2)break;W=w;g.style.setProperty('grid-template-columns','minmax(0,1fr) '+W+'px','important')}
+const vb=g.querySelector('.acvid .video');if(vb){const H=(s.offsetTop+s.offsetHeight)-m.offsetTop;vb.style.setProperty('height',H+'px','important');vb.style.setProperty('aspect-ratio','auto','important')}
+}finally{busy=0}}
+addEventListener('resize',()=>setTimeout(fit,60));setInterval(fit,1200);setTimeout(fit,400);window.EFl1fit=fit})();
+</script>
 <script id="efl1teatro-js">
 (function(){
  window.EF_LISTAVID=window.EF_LISTAVID||{'ac-l1':{src:'https://everfinger.com.br/app/aulas/lista-acordes-1-v1.mp4',poster:'https://everfinger.com.br/app/aulas/lista-acordes-1-capa.jpg',nv:0,k:'Iniciante · Lista 1 de 3'}};
